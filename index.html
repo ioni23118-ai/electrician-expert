@@ -91,13 +91,11 @@ async function finishQuiz(){const score=quizAnswers.filter(a=>a.correct).length;
 $('startQuiz').addEventListener('click',startQuiz);$('quizNext').addEventListener('click',()=>{quizIndex++;if(quizIndex>=activeQuiz.length)finishQuiz();else renderQuizQuestion();});$('quizAgain').addEventListener('click',()=>{$('quizResult').classList.add('hidden');$('quizStart').classList.remove('hidden');});
 
 const videoLessons=[
-{id:'circuit',title:'Circuite electrice – noțiuni teoretice',desc:'Ce este un circuit, componentele conceptuale și diferența dintre curent continuu și alternativ.',level:'Începător',source:'Industry & Technology · YouTube',url:'https://www.youtube.com/watch?v=9BFnrCJs1TM',embed:'9BFnrCJs1TM'},
-{id:'ohm',title:'Legea lui Ohm',desc:'Relația teoretică dintre tensiune, intensitate și rezistență.',level:'Începător',source:'EDUCRED Gimnaziu · YouTube',url:'https://www.youtube.com/watch?v=qmLDC5LXtpM',embed:'qmLDC5LXtpM'},
-{id:'ohm2',title:'Legea lui Ohm – explicație și exemple',desc:'Lecție video pentru fizică, cu explicații și probleme școlare.',level:'Mediu',source:'EduBoom · Fizică',url:'https://eduboom.ro/video/2695/legea-lui-ohm-pentru-o-por-iune-de-circuit'},
-{id:'alternativ',title:'Producerea curentului alternativ',desc:'Principii de inducție electromagnetică, prezentate ca noțiuni de fizică.',level:'Avansat',source:'Resurse educaționale deschise – UCV',url:'https://digiprof.ucv.ro/materiale/producerea-curentului-alternativ/'},
-{id:'siguranta',title:'Siguranța electrică – prevenirea riscurilor',desc:'Reguli de prevenție și recunoașterea situațiilor care cer ajutorul unui adult și al unui specialist.',level:'Începător',source:'Educație Online',url:'https://educatieonline.md/Video?class=17&discipline=35'},
-{id:'curent',title:'Curentul electric și fenomenele electrice',desc:'Materiale educaționale despre curent, tensiune și fenomene electrice.',level:'Mediu',source:'Educație Online',url:'https://educatieonline.md/Video?class=8&discipline=5'}
-];
+{id:'ohm-eduboom',title:'Legea lui Ohm pentru o porțiune de circuit',desc:'Lecție video de fizică pentru clasa a VIII-a; pagina confirmă lecția și durata de 06:06.',level:'Începător',source:'EduBoom · Fizică, clasa a VIII-a',url:'https://eduboom.ro/video/2695/legea-lui-ohm-pentru-o-por-iune-de-circuit'},
+{id:'educatieonline-clasa8',title:'Electricitate – lecții filmate, clasa a VIII-a',desc:'Colecție de lecții despre câmp electric, curent continuu, conexiuni serie și paralel, rezistență și motoare electrice.',level:'Începător',source:'Educație Online · Fizică, clasa a VIII-a',url:'https://educatieonline.md/Video?class=8&discipline=5'},
+{id:'educatieonline-clasa11',title:'Curent electric și semiconductoare – clasa a XI-a',desc:'Colecție de lecții filmate despre curentul în metale, electroliți, gaze și semiconductoare.',level:'Mediu',source:'Educație Online · Fizică, clasa a XI-a',url:'https://educatieonline.md/Video?class=11&discipline=5'},
+{id:'educatieonline-clasa12',title:'Magnetism și inducție electromagnetică – clasa a XII-a',desc:'Lecții despre câmp magnetic, flux magnetic, inducție electromagnetică și legea Faraday.',level:'Avansat',source:'Educație Online · Fizică, clasa a XII-a',url:'https://educatieonline.md/Video?class=12&discipline=5'}
+;
 function renderVideoLibrary(){
  const q=($('videoSearch')?.value||'').toLocaleLowerCase('ro'),level=$('videoLevel')?.value||'';
  const items=videoLessons.filter(v=>(!level||v.level===level)&&(!q||(v.title+' '+v.desc+' '+v.source).toLocaleLowerCase('ro').includes(q)));
