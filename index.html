@@ -86,7 +86,7 @@ function videoSearchUrl(q){return 'https://www.youtube.com/results?search_query=
 function renderVideoLibrary(){
  const q=($('videoSearch')?.value||'').toLocaleLowerCase('ro'),level=$('videoLevel')?.value||'';
  const items=videoLessons.filter(v=>(!level||v.level===level)&&(!q||(v.title+' '+v.desc).toLocaleLowerCase('ro').includes(q)));
- $('videoList').innerHTML=items.map(v=>'<article class="course"><span class="tag">'+esc(v.level)+'</span><h3>'+esc(v.title)+'</h3><p>'+esc(v.desc)+'</p><a class="btn" href="'+videoSearchUrl(v.query)+'" target="_blank" rel="noopener noreferrer">Caută videoclipuri în română ↗</a><label style="display:flex;gap:9px;align-items:center;margin-top:12px"><input type="checkbox" data-video-done="'+v.id+'"> Marchează lecția ca parcursă</label></article>').join('')||'<div class="empty">Nu am găsit lecții pentru căutarea aceasta.</div>';
+ $('videoList').innerHTML=items.map(v=>'<article class="course"><span class="tag">'+esc(v.level)+'</span><h3>'+esc(v.title)+'</h3><p>'+esc(v.desc)+'</p><span class="tag">Lecție teoretică · fără demonstrații practice</span><label style="display:flex;gap:9px;align-items:center;margin-top:12px"><input type="checkbox" data-video-done="'+v.id+'"> Marchează lecția ca parcursă</label></article>').join('')||'<div class="empty">Nu am găsit lecții pentru căutarea aceasta.</div>';
  document.querySelectorAll('[data-video-done]').forEach(c=>{c.checked=localStorage.getItem('ee-video-'+c.dataset.videoDone)==='1';c.onchange=()=>{localStorage.setItem('ee-video-'+c.dataset.videoDone,c.checked?'1':'0');updateVideoProgress();};});
  updateVideoProgress();
 }
