@@ -128,6 +128,11 @@ function calculate(){const u=Number($('u').value),r=Number($('r').value),p=Numbe
 $('calculate').onclick=calculate;calculate();
 db.auth.onAuthStateChange(()=>{setTimeout(refreshUser,0)});
 await loadData();await refreshUser();await loadQuiz();
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-window.addEventListener('load',()=>setTimeout(()=>$('splash')?.classList.add('done'),1900));
+// Inițializarea nu trebuie să depindă de evenimentul load, care poate fi deja declanșat după încărcarea asincronă din Supabase.
+const onPageReady=()=>{
+ if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('Service worker:',err));
+ setTimeout(()=>$('splash')?.classList.add('done'),900);
+};
+if(document.readyState==='complete')onPageReady();
+else window.addEventListener('load',onPageReady,{once:true});
 </script></body></html>
