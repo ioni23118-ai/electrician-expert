@@ -81,7 +81,7 @@ const videoLessons=[
 {id:'scheme',title:'Citirea și interpretarea schemelor',desc:'Cum se urmăresc simbolurile și relațiile grafice dintr-o schemă, fără instrucțiuni de execuție.',level:'Mediu',query:'interpretarea teoretică a schemelor electrice română'},
 {id:'componente',title:'Componente electrice – denumiri și roluri',desc:'Identificarea conceptuală a componentelor și rolul lor general.',level:'Mediu',query:'componente electrice denumiri roluri teoretice română'},
 {id:'siguranta',title:'Siguranță electrică și prevenirea riscurilor',desc:'Reguli de protecție, semne de avertizare și când trebuie chemat un specialist.',level:'Începător',query:'siguranță electrică prevenirea riscurilor lecție română'}
-;
+];
 function videoSearchUrl(q){return 'https://www.youtube.com/results?search_query='+encodeURIComponent(q);}
 function renderVideoLibrary(){
  const q=($('videoSearch')?.value||'').toLocaleLowerCase('ro'),level=$('videoLevel')?.value||'';
