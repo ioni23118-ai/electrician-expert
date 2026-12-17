@@ -101,7 +101,7 @@ const videoLessons=[
 function renderVideoLibrary(){
  const q=($('videoSearch')?.value||'').toLocaleLowerCase('ro'),level=$('videoLevel')?.value||'';
  const items=videoLessons.filter(v=>(!level||v.level===level)&&(!q||(v.title+' '+v.desc+' '+v.source).toLocaleLowerCase('ro').includes(q)));
- $('videoList').innerHTML=items.map(v=>'<article class="course"><span class="tag">'+esc(v.level)+'</span><h3>'+esc(v.title)+'</h3><p>'+esc(v.desc)+'</p><p class="muted" style="font-size:12px">'+esc(v.source)+'</p>'+(v.embed?'<iframe class="videoFrame" src="https://www.youtube-nocookie.com/embed/'+v.embed+'" title="'+esc(v.title)+'" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>':'<a class="btn primary" href="'+esc(v.url)+'" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none">Deschide lecția ↗</a>')+'<label style="display:flex;gap:9px;align-items:center;margin-top:12px"><input type="checkbox" data-video-done="'+v.id+'"> Marchează ca parcursă</label></article>').join('')||'<div class="empty">Nu am găsit cursuri pentru căutarea aceasta.</div>';
+ $('videoList').innerHTML=items.map(v=>'<article class="course"><span class="tag">'+esc(v.level)+'</span><h3>'+esc(v.title)+'</h3><p>'+esc(v.desc)+'</p><p class="muted" style="font-size:12px">'+esc(v.source)+'</p>'+(v.embed?'<iframe class="videoFrame" src="https://www.youtube-nocookie.com/embed/'+v.embed+'" title="'+esc(v.title)+'" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><a class="btn primary" href="'+esc(v.url)+'" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none">Dacă videoclipul nu pornește, deschide pe YouTube ↗</a>':'<a class="btn primary" href="'+esc(v.url)+'" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none">Deschide lecția video ↗</a>')+'<label style="display:flex;gap:9px;align-items:center;margin-top:12px"><input type="checkbox" data-video-done="'+v.id+'"> Marchează ca parcursă</label></article>').join('')||'<div class="empty">Nu am găsit cursuri pentru căutarea aceasta.</div>';
  document.querySelectorAll('[data-video-done]').forEach(c=>{c.checked=localStorage.getItem('ee-video-'+c.dataset.videoDone)==='1';c.onchange=()=>{localStorage.setItem('ee-video-'+c.dataset.videoDone,c.checked?'1':'0');updateVideoProgress();};});
  updateVideoProgress();
 }
@@ -127,12 +127,8 @@ $('librarySearch').addEventListener('input',renderTheory);$('libraryLevel').addE
 function calculate(){const u=Number($('u').value),r=Number($('r').value),p=Number($('p').value),h=Number($('hours').value);if(!(u>=0&&r>0&&p>=0&&h>=0)){ $('currentResult').textContent='Verifică valorile introduse';$('energyResult').textContent='Folosește numere pozitive și R mai mare decât zero.';return;} $('currentResult').textContent='I = '+(u/r).toLocaleString('ro-RO',{maximumFractionDigits:4})+' A';$('energyResult').textContent='Energie = '+((p*h)/1000).toLocaleString('ro-RO',{maximumFractionDigits:4})+' kWh';}
 $('calculate').onclick=calculate;calculate();
 db.auth.onAuthStateChange(()=>{setTimeout(refreshUser,0)});
+// Pornim interfața și PWA independent de răspunsul serverului de date.
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('Service worker:',err));
+setTimeout(()=>$('splash')?.classList.add('done'),1200);
 await loadData();await refreshUser();await loadQuiz();
-// Inițializarea nu trebuie să depindă de evenimentul load, care poate fi deja declanșat după încărcarea asincronă din Supabase.
-const onPageReady=()=>{
- if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('Service worker:',err));
- setTimeout(()=>$('splash')?.classList.add('done'),900);
-};
-if(document.readyState==='complete')onPageReady();
-else window.addEventListener('load',onPageReady,{once:true});
 </script></body></html>
