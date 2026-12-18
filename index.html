@@ -662,7 +662,6 @@ async function loadProgress(){
 async function refreshUser(){const {data}=await db.auth.getSession();user=data.session?.user||null;$('userLabel').textContent=user?(user.email||'Conectat'):'Vizitator';$('authBtn').textContent=user?'Contul meu':'Autentificare';await loadProgress();}
 $('authBtn').onclick=()=>$('authModal').classList.remove('hidden');$('closeAuth').onclick=()=>$('authModal').classList.add('hidden');
 $('signIn').onclick=async()=>{const {error}=await db.auth.signInWithPassword({email:$('authEmail').value,password:$('authPassword').value});$('authMessage').textContent=error?.message||'Autentificare reușită.';if(!error){await refreshUser();$('authModal').classList.add('hidden');}};
-$('signUp').onclick=as
 // Profesorul AI: interfață publică; cheia furnizorului AI rămâne exclusiv în Edge Function.
 const aiConversation=[];
 function aiAddMessage(role,text,type=''){
