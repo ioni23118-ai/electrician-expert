@@ -249,33 +249,54 @@ window.addEventListener('unhandledrejection',function(){
 </div>
 <div class="panel"><h3>Glosar de documentație</h3><div class="symbols"><span>Plan – reprezentare spațială</span><span>Schemă – relații funcționale/electrice</span><span>Legendă – explicarea simbolurilor</span><span>Cartuș – datele planșei</span><span>Revizie – versiunea documentului</span><span>Referință – legătură către altă foaie</span></div></div>
 
+
 <div class="panel" id="realEquipmentPhotoGallery">
- <div class="eyebrow">Galerie foto · echipamente reale</div>
- <h2>Fotografii reale cu echipamente electrice</h2>
- <p class="muted">Fotografii documentare de pe Unsplash. Sunt exemple vizuale pentru recunoașterea echipamentelor, nu instrucțiuni de montaj, conectare sau intervenție.</p>
- <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px">
+ <div class="eyebrow">Galerie explicativă · instalații electrice</div>
+ <h2>Cum este organizată o instalație electrică</h2>
+ <p class="muted">Diagrame didactice care explică elementele și relațiile dintre ele. Nu sunt planuri de execuție și nu arată conexiuni, dimensiuni sau pași de montaj.</p>
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px">
   <figure class="topic" style="margin:0">
-   <img src="https://images.unsplash.com/photo-1544724569-5f546fd6f2b5?auto=format&fit=crop&w=900&q=80" alt="Fotografie reală cu un tablou electric și întreruptoare" loading="lazy" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:10px">
-   <figcaption><b>Tablou electric</b><br><span class="muted">Fotograf: Markus Spiske</span><br><a href="https://unsplash.com/photos/electrical-switch-box-with-circuit-breakers-kK7uPfb2YWU" target="_blank" rel="noopener">Vezi fotografia originală</a></figcaption>
+   <svg viewBox="0 0 520 300" role="img" aria-label="Diagramă conceptuală: alimentare, distribuție, circuite și consumatori" style="display:block;width:100%;height:auto;background:#101d35;border-radius:12px;padding:10px">
+    <g fill="#f4c542" font-size="17" font-weight="700" text-anchor="middle"><text x="260" y="30">Structura funcțională</text></g>
+    <g stroke="#9bb6d8" stroke-width="3" fill="none"><path d="M260 83V112M260 157V184M260 229V250"/></g>
+    <g fill="#18365b" stroke="#6da9e8" stroke-width="2"><rect x="150" y="48" width="220" height="36" rx="8"/><rect x="150" y="112" width="220" height="45" rx="8"/><rect x="150" y="184" width="220" height="45" rx="8"/><rect x="150" y="250" width="220" height="36" rx="8"/></g>
+    <g fill="#fff" font-size="15" text-anchor="middle"><text x="260" y="72">Alimentare</text><text x="260" y="140">Distribuție și protecție</text><text x="260" y="212">Circuite ale clădirii</text><text x="260" y="274">Consumatori</text></g>
+   </svg>
+   <figcaption><b>1. De la alimentare la consumatori</b><br><span class="muted">Vedere de ansamblu: energia este distribuită printr-un sistem proiectat și protejat corespunzător.</span></figcaption>
   </figure>
   <figure class="topic" style="margin:0">
-   <img src="https://images.unsplash.com/photo-1563456019498-843e11bdaae0?auto=format&fit=crop&w=900&q=80" alt="Fotografie reală cu un motor electric industrial" loading="lazy" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:10px">
-   <figcaption><b>Motor electric</b><br><span class="muted">Fotograf: Mika Baumeister</span><br><a href="https://unsplash.com/photos/brown-and-gray-metal-part-close-up-photography-1p1CM7_2Sak" target="_blank" rel="noopener">Vezi fotografia originală</a></figcaption>
+   <svg viewBox="0 0 520 300" role="img" aria-label="Diagramă conceptuală a componentelor unei prize: ramă, suport, mecanism și doză" style="display:block;width:100%;height:auto;background:#101d35;border-radius:12px;padding:10px">
+    <text x="260" y="30" fill="#f4c542" font-size="18" font-weight="700" text-anchor="middle">Componentele unei prize</text>
+    <g stroke="#8eb9e8" stroke-width="2" fill="#18365b"><rect x="35" y="70" width="95" height="130" rx="12"/><rect x="155" y="70" width="95" height="130" rx="12"/><rect x="275" y="70" width="95" height="130" rx="12"/><rect x="395" y="70" width="90" height="130" rx="12"/></g>
+    <g fill="#fff" text-anchor="middle" font-size="14"><text x="82" y="222">Ramă</text><text x="202" y="222">Suport</text><text x="322" y="222">Mecanism</text><text x="440" y="222">Doză</text></g>
+    <g fill="#f4c542"><circle cx="82" cy="118" r="8"/><circle cx="82" cy="153" r="8"/><rect x="183" y="105" width="38" height="55" rx="5"/><rect x="298" y="105" width="48" height="55" rx="5"/><rect x="414" y="100" width="52" height="65" rx="7"/></g>
+    <g stroke="#9bb6d8" stroke-width="2"><path d="M130 135H155M250 135H275M370 135H395"/></g>
+    <text x="260" y="266" fill="#c5d5ea" font-size="13" text-anchor="middle">Reprezentare simplificată, fără borne sau conexiuni</text>
+   </svg>
+   <figcaption><b>2. Din ce este alcătuită o priză</b><br><span class="muted">Recunoașterea părților principale. Modelele și construcția diferă între producători.</span></figcaption>
   </figure>
   <figure class="topic" style="margin:0">
-   <img src="https://images.unsplash.com/photo-1761479373576-ad4c1c5bb9af?auto=format&fit=crop&w=900&q=80" alt="Fotografie reală cu priză și întrerupător" loading="lazy" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:10px">
-   <figcaption><b>Priză și întrerupător</b><br><span class="muted">Fotograf: Sebastian Puskeiler</span><br><a href="https://unsplash.com/photos/a-black-electrical-outlet-and-switch-on-a-wall-aGXefExMOXw" target="_blank" rel="noopener">Vezi fotografia originală</a></figcaption>
+   <svg viewBox="0 0 520 300" role="img" aria-label="Plan conceptual al unei locuințe cu tablou și zone de consum, fără trasee de cabluri" style="display:block;width:100%;height:auto;background:#101d35;border-radius:12px;padding:10px">
+    <text x="260" y="30" fill="#f4c542" font-size="18" font-weight="700" text-anchor="middle">Plan conceptual al locuinței</text>
+    <g fill="#18365b" stroke="#8eb9e8" stroke-width="3"><rect x="40" y="55" width="440" height="205" rx="5"/><path d="M260 55V260M40 160H260M260 160H480"/></g>
+    <g fill="#f4c542"><rect x="57" y="72" width="20" height="20" rx="3"/><rect x="277" y="72" width="20" height="20" rx="3"/><rect x="57" y="177" width="20" height="20" rx="3"/></g>
+    <g fill="#fff" font-size="15" text-anchor="middle"><text x="155" y="125">Cameră</text><text x="370" y="125">Cameră</text><text x="155" y="220">Bucătărie</text><text x="370" y="220">Hol / baie</text></g>
+    <text x="67" y="287" fill="#c5d5ea" font-size="12">Zone funcționale – nu trasee reale de cabluri</text>
+   </svg>
+   <figcaption><b>3. Cum se citește distribuția pe încăperi</b><br><span class="muted">Planul arată zonele funcționale, nu poziții de montaj sau trasee care pot fi copiate într-o locuință.</span></figcaption>
   </figure>
   <figure class="topic" style="margin:0">
-   <img src="https://images.unsplash.com/photo-1750667019926-49092940365f?auto=format&fit=crop&w=900&q=80" alt="Fotografie reală cu corpuri de iluminat suspendate" loading="lazy" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:10px">
-   <figcaption><b>Corpuri de iluminat</b><br><span class="muted">Fotograf: Harmeet Singh</span><br><a href="https://unsplash.com/photos/modern-lights-hanging-from-a-ceiling-KYJHufdN2Nk" target="_blank" rel="noopener">Vezi fotografia originală</a></figcaption>
-  </figure>
-  <figure class="topic" style="margin:0">
-   <img src="https://images.unsplash.com/photo-1545209575-704d1434f9cd?auto=format&fit=crop&w=900&q=80" alt="Fotografie reală cu panouri fotovoltaice" loading="lazy" style="display:block;width:100%;height:190px;object-fit:cover;border-radius:10px">
-   <figcaption><b>Panouri fotovoltaice</b><br><span class="muted">Fotograf: Mariana Proença</span><br><a href="https://unsplash.com/photos/solar-panels-during-daytime-mG8sgwkMhCY" target="_blank" rel="noopener">Vezi fotografia originală</a></figcaption>
+   <svg viewBox="0 0 520 300" role="img" aria-label="Diagramă conceptuală care diferențiază priza, întrerupătorul și corpul de iluminat" style="display:block;width:100%;height:auto;background:#101d35;border-radius:12px;padding:10px">
+    <text x="260" y="30" fill="#f4c542" font-size="18" font-weight="700" text-anchor="middle">Elemente întâlnite într-o cameră</text>
+    <g stroke="#8eb9e8" stroke-width="3" fill="#18365b"><rect x="35" y="75" width="130" height="135" rx="12"/><rect x="195" y="75" width="130" height="135" rx="12"/><rect x="355" y="75" width="130" height="135" rx="12"/></g>
+    <g fill="#f4c542"><circle cx="88" cy="130" r="9"/><circle cx="112" cy="130" r="9"/><rect x="247" y="112" width="26" height="48" rx="5"/><path d="M405 125Q420 88 435 125L430 150H410Z"/></g>
+    <g fill="#fff" font-size="15" text-anchor="middle"><text x="100" y="238">Priză</text><text x="260" y="238">Întrerupător</text><text x="420" y="238">Corp de iluminat</text></g>
+    <text x="260" y="277" fill="#c5d5ea" font-size="13" text-anchor="middle">Simboluri ilustrative, nu desen tehnic de execuție</text>
+   </svg>
+   <figcaption><b>4. Prize, întrerupătoare și iluminat</b><br><span class="muted">Rolul fiecărui element în utilizarea unei încăperi.</span></figcaption>
   </figure>
  </div>
- <p class="muted" style="margin-top:12px">Fotografiile sunt folosite ca exemple vizuale. Nu deschide tablouri și nu manipula echipamente electrice; activitățile practice aparțin specialiștilor calificați.</p>
+ <div class="notice" style="margin-top:14px">Important: galeria te ajută să înțelegi componentele și organizarea generală. Nu oferă pași pentru montarea prizelor, tragerea cablurilor sau realizarea conexiunilor. Aceste lucrări se execută numai de electricieni calificați, conform proiectului și normelor aplicabile.</div>
 </div>
 </section>
 <section id="symbols" class="view">
