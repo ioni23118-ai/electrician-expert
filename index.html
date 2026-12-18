@@ -603,6 +603,23 @@ window.addEventListener('unhandledrejection',function(){
 <div class="topic"><b>3. Ce descrie frecvența unui semnal periodic?</b><div class="quizOptions"><button class="quizOption" data-lab-q="2" data-lab-a="0">Numărul de cicluri pe secundă</button><button class="quizOption" data-lab-q="2" data-lab-a="1">Masa conductorului</button><button class="quizOption" data-lab-q="2" data-lab-a="2">Rezistența mecanică</button></div><p class="muted" id="labQuizFeedback2" aria-live="polite"></p></div>
 <p id="labQuizScore" class="muted" aria-live="polite">Scor: 0 din 3.</p><button class="btn" id="labQuizReset" type="button">Reia testul</button>
 </div>
+<div class="panel" id="planLearningLab">
+<div class="eyebrow">Atelier de interpretare · nivel 1</div><h3>Planșă conceptuală: apartament cu trei camere</h3>
+<p class="muted">Explorează încăperile și identifică rolul simbolurilor dintr-un plan didactic. Desenul nu indică poziții de montaj, trasee, conexiuni sau soluții pentru o instalație reală.</p>
+<div class="topic">
+<svg viewBox="0 0 520 300" role="img" aria-label="Plan conceptual cu trei camere, hol, bucătărie și baie" style="width:100%;height:auto;background:#0b1726;border-radius:12px">
+<g fill="#142a40" stroke="#8ba5bf" stroke-width="3"><rect x="12" y="12" width="240" height="132" rx="4"/><rect x="268" y="12" width="240" height="132" rx="4"/><rect x="12" y="156" width="150" height="132" rx="4"/><rect x="178" y="156" width="160" height="132" rx="4"/><rect x="354" y="156" width="154" height="132" rx="4"/></g>
+<g fill="#f4c84a" font-size="16" font-weight="700" text-anchor="middle"><text x="132" y="75">CAMERA 1</text><text x="388" y="75">CAMERA 2</text><text x="87" y="225">BAIE</text><text x="258" y="225">HOL</text><text x="431" y="225">BUCĂTĂRIE</text></g>
+<g fill="#a9bfd5" font-size="11" text-anchor="middle"><text x="132" y="96">spațiu de locuit</text><text x="388" y="96">spațiu de locuit</text><text x="87" y="246">spațiu sanitar</text><text x="258" y="246">circulație</text><text x="431" y="246">spațiu funcțional</text></g>
+</svg>
+</div>
+<div class="topic"><b>Legendă de studiu</b><p class="muted">○ punct luminos · □ priză reprezentată simbolic · S comandă de iluminat · L corp de iluminat. Forma și legenda exactă pot varia între proiecte; consultă întotdeauna legenda documentației.</p></div>
+<div class="topic"><b>Exercițiul 1. Ce document explică semnificația simbolurilor folosite într-un proiect?</b><div class="quizOptions"><button class="quizOption" data-plan-q="0" data-plan-a="0">Legenda proiectului</button><button class="quizOption" data-plan-q="0" data-plan-a="1">Fotografia clădirii</button><button class="quizOption" data-plan-q="0" data-plan-a="2">Lista de mobilier</button></div><p class="muted" id="planFeedback0" aria-live="polite"></p></div>
+<div class="topic"><b>Exercițiul 2. Ce faci când un simbol din plan nu este definit în legendă?</b><div class="quizOptions"><button class="quizOption" data-plan-q="1" data-plan-a="0">Presupui ce înseamnă</button><button class="quizOption" data-plan-q="1" data-plan-a="1">Semnalezi neclaritatea pentru clarificare de către proiectant</button><button class="quizOption" data-plan-q="1" data-plan-a="2">Îl ignori</button></div><p class="muted" id="planFeedback1" aria-live="polite"></p></div>
+<div class="topic"><b>Exercițiul 3. Planul de iluminat și planul prizelor sunt:</b><div class="quizOptions"><button class="quizOption" data-plan-q="2" data-plan-a="0">Documente cu informații diferite</button><button class="quizOption" data-plan-q="2" data-plan-a="1">Întotdeauna identice</button><button class="quizOption" data-plan-q="2" data-plan-a="2">Documente fără legendă</button></div><p class="muted" id="planFeedback2" aria-live="polite"></p></div>
+<p class="muted" id="planScore" aria-live="polite">Progres: 0 din 3 răspunsuri corecte.</p><button class="btn" id="planReset" type="button">Reia exercițiile</button>
+<p class="muted" id="planSaved">Progresul acestui atelier se păstrează pe dispozitiv.</p>
+</div>
 <div class="notice">Toate valorile și reprezentările sunt didactice și ipotetice. Pentru instalații reale, interpretarea și orice activitate practică aparțin exclusiv personalului calificat, în condiții de instruire și siguranță adecvate.</div>
 </section>
 <section id="safety" class="view"><div class="sectionHead"><div><div class="eyebrow">Prioritatea numărul unu</div><h2>Siguranță electrică</h2></div></div><div class="panel"><h3>Reguli esențiale de prevenție</h3><ul><li>Nu atinge cabluri deteriorate, conductoare expuse sau echipamente electrice deschise.</li><li>Păstrează distanța față de zonele cu pericol electric și avertizează persoanele din apropiere.</li><li>Nu încerca reparații, montaj, măsurători sau intervenții asupra instalațiilor.</li><li>Anunță un adult responsabil și contactează un electrician autorizat.</li><li>În caz de urgență, îndepărtează-te în siguranță și solicită ajutorul serviciilor de urgență.</li></ul><div class="notice danger">Nu deschide tablouri electrice și nu manipula conductoare sau echipamente sub tensiune.</div></div></section>
@@ -1081,7 +1098,25 @@ function initVirtualLab(){
  }));
  $('labQuizReset').addEventListener('click',reset);
 }
-initVirtualLab();
+function initPlanLearningLab(){
+ const key='ee-plan-lab-v1',answers=[0,1,0],explanations=['Legenda descrie convențiile și simbolurile utilizate în documentație.','O neclaritate se transmite proiectantului pentru clarificare; nu se fac presupuneri.','Planurile au scopuri diferite și trebuie citite împreună cu documentația aferentă.'];
+ let done=new Set(JSON.parse(localStorage.getItem(key)||'[]'));
+ const render=()=>{
+  document.querySelectorAll('[data-plan-q]').forEach(b=>{const q=Number(b.dataset.planQ),a=Number(b.dataset.planA);b.disabled=done.has(q);b.classList.toggle('correct',done.has(q)&&a===answers[q]);});
+  const score=[...done].filter(q=>q>=0&&q<3).length;
+  $('planScore').textContent='Progres: '+score+' din 3 răspunsuri corecte.';
+  $('planSaved').textContent=score===3?'Atelier încheiat. Progres salvat pe acest dispozitiv.':'Răspunsurile corecte sunt salvate automat pe acest dispozitiv.';
+ };
+ document.querySelectorAll('[data-plan-q]').forEach(b=>b.addEventListener('click',()=>{
+  const q=Number(b.dataset.planQ),a=Number(b.dataset.planA);if(done.has(q))return;
+  if(a===answers[q]){done.add(q);localStorage.setItem(key,JSON.stringify([...done]));$('planFeedback'+q).textContent='Corect. '+explanations[q];}
+  else $('planFeedback'+q).textContent='Mai încearcă. Recitește explicația și legenda de studiu.';
+  render();
+ }));
+ $('planReset').addEventListener('click',()=>{done.clear();localStorage.removeItem(key);[0,1,2].forEach(q=>$('planFeedback'+q).textContent='');render();});
+ render();
+}
+initVirtualLab();\ninitPlanLearningLab();
 function calculate(){const u=Number($('u').value),r=Number($('r').value),p=Number($('p').value),h=Number($('hours').value);if(!(u>=0&&r>0&&p>=0&&h>=0)){ $('currentResult').textContent='Verifică valorile introduse';$('energyResult').textContent='Folosește numere pozitive și R mai mare decât zero.';return;} $('currentResult').textContent='I = '+(u/r).toLocaleString('ro-RO',{maximumFractionDigits:4})+' A';$('energyResult').textContent='Energie = '+((p*h)/1000).toLocaleString('ro-RO',{maximumFractionDigits:4})+' kWh';}
 $('calculate').onclick=calculate;calculate();
 db.auth.onAuthStateChange(()=>{setTimeout(refreshUser,0)});
