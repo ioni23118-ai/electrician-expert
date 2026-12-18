@@ -1106,8 +1106,7 @@ function initPlanLearningLab(){
 }
 initVirtualLab();
 initPlanLearningLab();
-function calculate(){const u=Number($('u').value),r=Number($('r').value),p=Number($('p').value),h=Number($('hours').value);if(!(u>=0&&r>0&&p>=0&&h>=0)){ $('currentResult').textContent='Verifică valorile introduse';$('energyResult').textContent='Folosește numere pozitive și R mai mare decât zero.';return;} $('currentResult').textContent='I = '+(u/r).toLocaleString('ro-RO',{maximumFractionDigits:4})+' A';$('energyResult').textContent='Energie = '+((p*h)/1000).toLocaleString('ro-RO',{maximumFractionDigits:4})+' kWh';}
-$('calculate').onclick=calculate;calculate();
+// Nu există un formular de calcul separat în interfață; evităm inițializarea unor câmpuri inexistente.
 db.auth.onAuthStateChange(()=>{setTimeout(refreshUser,0)});
 // Instalarea PWA: afișăm dialogul nativ când browserul îl oferă și instrucțiuni în rest.
 let deferredInstallPrompt=null;
