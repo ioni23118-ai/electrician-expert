@@ -682,7 +682,7 @@ async function aiAsk(question){
  $('aiQuestion').value='';$('aiSend').disabled=true;$('aiStatus').textContent='Profesorul pregătește explicația…';
  aiAddMessage('user',q);aiConversation.push({role:'user',content:q});
  try{
-  const response=await fetch(SUPABASE_URL+'/functions/v1/ai-tutor',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY},body:JSON.stringify({question:q,history:aiConversation.slice(-8),lesson_context:aiLessonContext(q)})});
+  const response=await fetch(SUPABASE_URL+'/functions/v1/ai-tutor',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY},body:JSON.stringify({question:q,history:aiConversation.slice(-8),lesson_context:aiLessonContext(q)})});
   const data=await response.json().catch(()=>({}));
   if(!response.ok)throw new Error(data.error==='ai_not_configured'?'Profesorul AI nu este încă activat. Administratorul trebuie să configureze cheia furnizorului AI în Supabase.':(data.message||'Serviciul AI nu este disponibil momentan. Încearcă din nou mai târziu.'));
   const answer=String(data.answer||'Nu am putut formula un răspuns. Încearcă o întrebare mai precisă.');
