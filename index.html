@@ -53,6 +53,16 @@
 <div class="topic"><b>Exercițiul 3 · Tipul documentului</b><p>Ce diferențiază, în general, un plan de amplasare de o schemă funcțională?</p><div class="quizOptions"><button class="quizOption" data-doc="2" data-answer="0">Planul indică poziționarea în spațiu; schema explică relații sau funcții</button><button class="quizOption" data-doc="2" data-answer="1">Ambele au întotdeauna același scop</button><button class="quizOption" data-doc="2" data-answer="2">Schema este doar o fotografie</button></div><p class="muted" id="doc-feedback-2" aria-live="polite"></p></div>
 <p class="muted" id="doc-score" aria-live="polite">Progres atelier: 0 din 3 răspunsuri corecte.</p>
 
+<div class="panel" id="docErrorQuiz" style="margin-top:18px">
+<div class="eyebrow">Test interactiv · Nivel intermediar</div><h3>Detectează neconcordanțele din documente</h3>
+<p class="muted">Analizează situații fictive de documentație. Alege ce trebuie semnalat pentru verificare, nu încerca să corectezi sau să modifici singur un proiect.</p>
+<div class="topic"><b>Scenariul 1 · Date de identificare</b><p>Pe copertă apare revizia C, iar pe pagina de detalii apare revizia A. Ce observi?</p><div class="quizOptions"><button class="quizOption" data-errorquiz="0" data-choice="0">Există o neconcordanță de revizie care trebuie clarificată</button><button class="quizOption" data-errorquiz="0" data-choice="1">Documentele pot fi combinate fără confirmare</button><button class="quizOption" data-errorquiz="0" data-choice="2">Revizia nu contează</button></div><p class="muted" id="error-feedback-0" aria-live="polite"></p></div>
+<div class="topic"><b>Scenariul 2 · Legendă incompletă</b><p>Un marcaj din desen nu apare în legenda furnizată. Care este observația potrivită?</p><div class="quizOptions"><button class="quizOption" data-errorquiz="1" data-choice="0">Îi atribuim sensul care pare cel mai probabil</button><button class="quizOption" data-errorquiz="1" data-choice="1">Semnalăm marcajul neexplicat și cerem clarificare</button><button class="quizOption" data-errorquiz="1" data-choice="2">Ignorăm legenda</button></div><p class="muted" id="error-feedback-1" aria-live="polite"></p></div>
+<div class="topic"><b>Scenariul 3 · Pagini lipsă</b><p>Lista documentelor menționează o anexă care nu se află în setul primit. Ce faci?</p><div class="quizOptions"><button class="quizOption" data-errorquiz="2" data-choice="0">Presupui conținutul anexei</button><button class="quizOption" data-errorquiz="2" data-choice="1">Continui folosind o anexă găsită online</button><button class="quizOption" data-errorquiz="2" data-choice="2">Notezi lipsa și soliciți setul complet, verificat</button></div><p class="muted" id="error-feedback-2" aria-live="polite"></p></div>
+<p class="muted" id="error-score" aria-live="polite">Rezultat: 0 din 3 răspunsuri corecte.</p>
+<button class="btn" id="error-reset" type="button">Reia testul</button>
+<div class="notice">În documentația reală, orice neconcordanță se transmite proiectantului sau responsabilului autorizat. Acest test nu este o metodă de verificare tehnică a unei instalații.</div>
+</div>
 <div class="panel" id="visualDocs" style="margin-top:18px">
 <div class="eyebrow">Exemple vizuale · Nivel intermediar</div><h3>Cum arată documentele tehnice?</h3>
 <p class="muted">Modele fictive și simplificate pentru orientare. Nu sunt planuri de instalații și nu pot fi folosite la proiectare sau execuție.</p>
@@ -262,6 +272,32 @@ function renderDocumentPractice(){
  }));
 }
 renderDocumentPractice();
+
+const documentErrorQuestions=[
+{correct:0,why:'Reviziile diferite pot indica pagini din versiuni diferite. Este necesară confirmarea setului aprobat.'},
+{correct:1,why:'Nu se ghicește sensul unui simbol. Se cere legenda corectă sau clarificarea responsabilului de proiect.'},
+{correct:2,why:'Un document lipsă nu se reconstruiește prin presupuneri. Se solicită setul complet și controlat.'}
+];
+function initDocumentErrorQuiz(){
+ const groups=[0,1,2];
+ function reset(){
+  groups.forEach(id=>{document.querySelectorAll('[data-errorquiz="'+id+'"]').forEach(b=>{b.disabled=false;b.classList.remove('correct','wrong');});$('error-feedback-'+id).textContent='';});
+  $('error-score').textContent='Rezultat: 0 din 3 răspunsuri corecte.';
+ }
+ document.querySelectorAll('[data-errorquiz]').forEach(b=>b.addEventListener('click',()=>{
+  const id=Number(b.dataset.errorquiz),q=documentErrorQuestions[id],group=document.querySelectorAll('[data-errorquiz="'+id+'"]');
+  if(group[0].disabled)return;
+  const ok=Number(b.dataset.choice)===q.correct;
+  group.forEach(x=>{x.disabled=true;if(Number(x.dataset.choice)===q.correct)x.classList.add('correct');});
+  if(!ok)b.classList.add('wrong');
+  $('error-feedback-'+id).textContent=(ok?'Corect. ':'Răspunsul corect este evidențiat. ')+q.why;
+  const done=groups.filter(n=>document.querySelector('[data-errorquiz="'+n+'"]').disabled).length;
+  const score=groups.filter(n=>Number(document.querySelector('[data-errorquiz="'+n+'"].correct')?.dataset.choice)===documentErrorQuestions[n].correct).length;
+  $('error-score').textContent='Rezultat: '+score+' din 3 · '+done+' din 3 scenarii completate.';
+ }));
+ $('error-reset').addEventListener('click',reset);
+}
+initDocumentErrorQuiz();
 
 const symbolItems=[
 {n:'Conductor',c:'Pasive',d:'Linie convențională care reprezintă o legătură electrică într-o schemă.',svg:'<path d="M12 38H108"/>'},
