@@ -245,7 +245,49 @@
 <div class="topic"><b>3. Ce este un PLC?</b><div class="quizOptions"><button class="quizOption" data-maq="2" data-choice="0">Un tip de conductor</button><button class="quizOption" data-maq="2" data-choice="1">Un controler logic programabil pentru procese industriale</button></div><p id="maq-feedback-2" class="muted" aria-live="polite"></p></div>
 <div class="topic"><b>4. Ce trebuie verificat într-o descriere funcțională?</b><div class="quizOptions"><button class="quizOption" data-maq="3" data-choice="0">Doar aspectul grafic</button><button class="quizOption" data-maq="3" data-choice="1">Intrările, stările, rezultatele și comportamentul la erori</button></div><p id="maq-feedback-3" class="muted" aria-live="polite"></p></div>
 <p id="maq-score" class="muted" aria-live="polite">Scor: 0 din 4.</p><button class="btn" id="maq-reset" type="button">Reia testul</button>
-</div></section><section id="lab" class="view"><div class="sectionHead"><div><div class="eyebrow">Simulare teoretică</div><h2>Laborator virtual</h2></div></div><div class="panel"><p class="muted">Calculator pentru exerciții școlare, cu valori ipotetice. Nu reprezintă un instrument de proiectare sau verificare a unei instalații.</p><div class="calc"><label>Tensiune U (V)<input class="field" id="u" type="number" min="0" step="any" value="12"></label><label>Rezistență R (Ω)<input class="field" id="r" type="number" min="0.01" step="any" value="6"></label><label>Putere P (W)<input class="field" id="p" type="number" min="0" step="any" value="24"></label><label>Durată (ore)<input class="field" id="hours" type="number" min="0" step="any" value="2"></label></div><div class="result"><span class="muted">Rezultate teoretice U/R și P×t</span><br><b id="currentResult">I = 2 A</b><p id="energyResult" class="muted">Energie = 0,048 kWh</p></div><button class="btn primary" id="calculate">Calculează</button></div><div class="notice">Folosește doar ca exercițiu matematic. Nu conecta aparate, nu măsura circuite și nu aplica rezultatele unei instalații reale.</div></section>
+</div></section><section id="lab" class="view">
+<div class="sectionHead"><div><div class="eyebrow">Simulări educaționale</div><h2>Laborator virtual</h2></div><span class="tag">Fără echipamente reale</span></div>
+<div class="notice danger"><b>Important:</b> laboratorul este o simulare matematică pentru învățare. Nu reprezintă un circuit real, nu controlează echipamente și nu oferă instrucțiuni de montaj, conectare, măsurare sau reparare. Nu experimenta cu prize, baterii, cabluri ori instalații.</div>
+<div class="panel">
+<div class="eyebrow">Experimentul 1</div><h3>Legea lui Ohm – relația dintre tensiune, rezistență și curent</h3>
+<p class="muted">Modifică valorile ipotetice și observă cum se schimbă rezultatul calculat. Modelul folosește relația I = U / R.</p>
+<div class="calc">
+<label>Tensiune U (V)<input class="field" id="labVoltage" type="range" min="1" max="24" value="12"><b id="labVoltageValue">12 V</b></label>
+<label>Rezistență R (Ω)<input class="field" id="labResistance" type="range" min="1" max="100" value="6"><b id="labResistanceValue">6 Ω</b></label>
+</div>
+<div class="result"><span class="muted">Rezultatul simulării</span><br><b id="labCurrent">I = 2 A</b><p id="labPower" class="muted">Putere calculată: 24 W</p><p id="labExplanation" class="muted">La valorile selectate, curentul calculat este 2 A.</p></div>
+<div class="topic"><b>Ce observi?</b><p id="labInsight" class="muted">Dacă tensiunea rămâne constantă, creșterea rezistenței micșorează curentul în acest model.</p></div>
+</div>
+<div class="panel">
+<div class="eyebrow">Experimentul 2</div><h3>Rezistențe echivalente – comparație matematică</h3>
+<p class="muted">Compară rezultatul formulelor pentru două rezistențe ipotetice. Nu reprezintă o schemă de conectare sau un ghid de realizare a unui montaj.</p>
+<div class="calc">
+<label>Valoarea R₁ (Ω)<input class="field" id="labR1" type="number" min="1" max="1000" value="10"></label>
+<label>Valoarea R₂ (Ω)<input class="field" id="labR2" type="number" min="1" max="1000" value="20"></label>
+</div>
+<div class="grid" style="margin-top:12px">
+<div class="result"><span class="muted">Model matematic – serie</span><br><b id="labSeries">30 Ω</b><p class="muted">Rₑ = R₁ + R₂</p></div>
+<div class="result"><span class="muted">Model matematic – paralel</span><br><b id="labParallel">6,67 Ω</b><p class="muted">Rₑ = (R₁ × R₂) / (R₁ + R₂)</p></div>
+</div>
+<p id="labResMessage" class="muted" aria-live="polite">Valorile sunt rezultate teoretice pentru un model ideal.</p>
+</div>
+<div class="panel">
+<div class="eyebrow">Experimentul 3</div><h3>Curent continuu și curent alternativ</h3>
+<p class="muted">Compară reprezentările conceptuale ale celor două tipuri de semnal.</p>
+<div class="grid">
+<div class="topic"><span class="tag">CC / DC</span><h3>Curent continuu</h3><svg viewBox="0 0 300 100" role="img" aria-label="Reprezentare conceptuală a unui semnal constant" style="width:100%;height:auto"><path d="M10 50 H290 M10 15 V85" stroke="#60758d" fill="none"/><path d="M10 30 H290" stroke="#4bd3a1" stroke-width="3" fill="none"/></svg><p class="muted">În modelul ideal, polaritatea rămâne constantă.</p></div>
+<div class="topic"><span class="tag">CA / AC</span><h3>Curent alternativ</h3><svg viewBox="0 0 300 100" role="img" aria-label="Reprezentare conceptuală sinusoidală" style="width:100%;height:auto"><path d="M10 50 H290 M10 15 V85" stroke="#60758d" fill="none"/><path d="M10 50 C30 5 50 5 70 50 S110 95 130 50 S170 5 190 50 S230 95 250 50 S270 5 290 50" stroke="#25a8ff" stroke-width="3" fill="none"/></svg><p class="muted">Valoarea și sensul se modifică periodic.</p></div>
+</div>
+</div>
+<div class="panel" id="virtualLabQuiz">
+<div class="eyebrow">Verifică ce ai învățat</div><h3>Mini-test de laborator</h3>
+<div class="topic"><b>1. În modelul lui Ohm, ce se întâmplă cu intensitatea curentului dacă tensiunea rămâne constantă, iar rezistența crește?</b><div class="quizOptions"><button class="quizOption" data-lab-q="0" data-lab-a="0">Curentul calculat scade</button><button class="quizOption" data-lab-q="0" data-lab-a="1">Curentul calculat crește</button><button class="quizOption" data-lab-q="0" data-lab-a="2">Curentul este mereu zero</button></div><p class="muted" id="labQuizFeedback0" aria-live="polite"></p></div>
+<div class="topic"><b>2. Care este unitatea de măsură pentru rezistență?</b><div class="quizOptions"><button class="quizOption" data-lab-q="1" data-lab-a="0">Volt</button><button class="quizOption" data-lab-q="1" data-lab-a="1">Ohm</button><button class="quizOption" data-lab-q="1" data-lab-a="2">Watt</button></div><p class="muted" id="labQuizFeedback1" aria-live="polite"></p></div>
+<div class="topic"><b>3. Ce descrie frecvența unui semnal periodic?</b><div class="quizOptions"><button class="quizOption" data-lab-q="2" data-lab-a="0">Numărul de cicluri pe secundă</button><button class="quizOption" data-lab-q="2" data-lab-a="1">Masa conductorului</button><button class="quizOption" data-lab-q="2" data-lab-a="2">Rezistența mecanică</button></div><p class="muted" id="labQuizFeedback2" aria-live="polite"></p></div>
+<p id="labQuizScore" class="muted" aria-live="polite">Scor: 0 din 3.</p><button class="btn" id="labQuizReset" type="button">Reia testul</button>
+</div>
+<div class="notice">Toate valorile și reprezentările sunt didactice și ipotetice. Pentru instalații reale, interpretarea și orice activitate practică aparțin exclusiv personalului calificat, în condiții de instruire și siguranță adecvate.</div>
+</section>
 <section id="safety" class="view"><div class="sectionHead"><div><div class="eyebrow">Prioritatea numărul unu</div><h2>Siguranță electrică</h2></div></div><div class="panel"><h3>Reguli esențiale de prevenție</h3><ul><li>Nu atinge cabluri deteriorate, conductoare expuse sau echipamente electrice deschise.</li><li>Păstrează distanța față de zonele cu pericol electric și avertizează persoanele din apropiere.</li><li>Nu încerca reparații, montaj, măsurători sau intervenții asupra instalațiilor.</li><li>Anunță un adult responsabil și contactează un electrician autorizat.</li><li>În caz de urgență, îndepărtează-te în siguranță și solicită ajutorul serviciilor de urgență.</li></ul><div class="notice danger">Nu deschide tablouri electrice și nu manipula conductoare sau echipamente sub tensiune.</div></div></section>
 <section id="about" class="view"><div class="panel"><div class="eyebrow">ELECTRICIAN-EXPERT</div><h2>Despre platformă</h2><p class="muted">O platformă de învățare în limba română, cu materiale despre conceptele de bază ale electricității, simboluri, componente și siguranță.</p><p class="muted">Datele cursurilor sunt preluate din proiectul Supabase existent. Accesul la progresul personal necesită autentificare.</p><div class="notice">Platforma nu oferă autorizare profesională și nu înlocuiește normele oficiale, documentația tehnică sau personalul calificat.</div><p id="connectionState" class="muted">Se verifică conexiunea…</p></div></section>
 </main><footer class="footer">ELECTRICIAN-EXPERT · Educație și responsabilitate</footer></div>
@@ -687,6 +729,38 @@ document.querySelectorAll('[data-plan-answer]').forEach(btn=>btn.addEventListene
  $('planFeedback').textContent=ok?'Corect! Începi prin identificarea documentului și a convențiilor folosite.':'Nu chiar. Înainte de interpretare, verifică titlul, revizia, legenda și notele generale.';
 }));
 document.querySelectorAll('[data-academy]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-academy]').forEach(b=>{b.disabled=true;b.classList.remove('correct','wrong');});const ok=btn.dataset.academy==='1';btn.classList.add(ok?'correct':'wrong');$('academyFeedback').textContent=ok?'Corect: I = U/R = 12/6 = 2 A.':'Formula este I = U/R. Recalculează folosind valorile date.';}));
+function initVirtualLab(){
+ const updateOhm=()=>{
+  const u=Number($('labVoltage').value),r=Number($('labResistance').value),i=u/r,p=u*i;
+  $('labVoltageValue').textContent=u+' V';$('labResistanceValue').textContent=r+' Ω';
+  $('labCurrent').textContent='I = '+i.toLocaleString('ro-RO',{maximumFractionDigits:3})+' A';
+  $('labPower').textContent='Putere calculată: '+p.toLocaleString('ro-RO',{maximumFractionDigits:3})+' W';
+  $('labExplanation').textContent='Pentru U = '+u+' V și R = '+r+' Ω, relația I = U/R oferă '+i.toLocaleString('ro-RO',{maximumFractionDigits:3})+' A.';
+  $('labInsight').textContent=r>12?'În acest model, o rezistență mai mare corespunde unui curent calculat mai mic la aceeași tensiune.':'În acest model, curentul calculat variază invers proporțional cu rezistența atunci când tensiunea este constantă.';
+ };
+ const updateResistance=()=>{
+  const a=Number($('labR1').value),b=Number($('labR2').value);
+  if(!(a>0&&b>0)){ $('labResMessage').textContent='Introdu valori pozitive pentru ambele rezistențe.';return; }
+  $('labSeries').textContent=(a+b).toLocaleString('ro-RO',{maximumFractionDigits:3})+' Ω';
+  $('labParallel').textContent=(a*b/(a+b)).toLocaleString('ro-RO',{maximumFractionDigits:3})+' Ω';
+  $('labResMessage').textContent='În modelul ideal, rezultatul serie este suma valorilor, iar rezultatul paralel este mai mică decât fiecare dintre cele două valori.';
+ };
+ $('labVoltage').addEventListener('input',updateOhm);$('labResistance').addEventListener('input',updateOhm);
+ $('labR1').addEventListener('input',updateResistance);$('labR2').addEventListener('input',updateResistance);
+ updateOhm();updateResistance();
+ const correct=[0,1,0],why=['Corect. La tensiune constantă, I = U/R, deci o rezistență mai mare înseamnă un curent mai mic în model.','Corect. Rezistența electrică se măsoară în ohmi (Ω).','Corect. Frecvența reprezintă numărul de cicluri într-o secundă și se măsoară în hertzi (Hz).'];
+ const answered=new Set();
+ const reset=()=>{answered.clear();document.querySelectorAll('[data-lab-q]').forEach(b=>{b.disabled=false;b.classList.remove('correct','wrong');});[0,1,2].forEach(i=>$('labQuizFeedback'+i).textContent='');$('labQuizScore').textContent='Scor: 0 din 3.';};
+ document.querySelectorAll('[data-lab-q]').forEach(btn=>btn.addEventListener('click',()=>{
+  const q=Number(btn.dataset.labQ),a=Number(btn.dataset.labA);if(answered.has(q))return;answered.add(q);
+  document.querySelectorAll('[data-lab-q="'+q+'"]').forEach(b=>{b.disabled=true;if(Number(b.dataset.labA)===correct[q])b.classList.add('correct');if(b===btn&&a!==correct[q])b.classList.add('wrong');});
+  $('labQuizFeedback'+q).textContent=(a===correct[q]?'Corect! ':'Nu chiar. ')+why[q];
+  const score=[...answered].filter(i=>document.querySelector('[data-lab-q="'+i+'"][data-lab-a="'+correct[i]+'"]')?.classList.contains('correct')).length;
+  $('labQuizScore').textContent='Scor: '+score+' din 3.';
+ }));
+ $('labQuizReset').addEventListener('click',reset);
+}
+initVirtualLab();
 function calculate(){const u=Number($('u').value),r=Number($('r').value),p=Number($('p').value),h=Number($('hours').value);if(!(u>=0&&r>0&&p>=0&&h>=0)){ $('currentResult').textContent='Verifică valorile introduse';$('energyResult').textContent='Folosește numere pozitive și R mai mare decât zero.';return;} $('currentResult').textContent='I = '+(u/r).toLocaleString('ro-RO',{maximumFractionDigits:4})+' A';$('energyResult').textContent='Energie = '+((p*h)/1000).toLocaleString('ro-RO',{maximumFractionDigits:4})+' kWh';}
 $('calculate').onclick=calculate;calculate();
 db.auth.onAuthStateChange(()=>{setTimeout(refreshUser,0)});
