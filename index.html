@@ -63,6 +63,19 @@
 <button class="btn" id="error-reset" type="button">Reia testul</button>
 <div class="notice">În documentația reală, orice neconcordanță se transmite proiectantului sau responsabilului autorizat. Acest test nu este o metodă de verificare tehnică a unei instalații.</div>
 </div>
+<div class="panel" id="intermediateFinalCheck" style="margin-top:18px">
+<div class="eyebrow">Evaluare de etapă · Nivel intermediar</div><h3>Verifică ce ai învățat</h3>
+<p class="muted">Cinci întrebări despre interpretarea documentației. Testul evaluează noțiuni teoretice, nu competența de proiectare sau executare a instalațiilor.</p>
+<div id="mid-final-questions">
+<div class="topic"><b>1. Unde verifici semnificația unui simbol dintr-un proiect?</b><div class="quizOptions"><button class="quizOption" data-midq="0" data-choice="0">În legenda și notele documentului</button><button class="quizOption" data-midq="0" data-choice="1">Doar după forma desenului</button><button class="quizOption" data-midq="0" data-choice="2">În orice imagine găsită online</button></div><p class="muted" id="midq-feedback-0" aria-live="polite"></p></div>
+<div class="topic"><b>2. Ce informații ajută la identificarea unei pagini?</b><div class="quizOptions"><button class="quizOption" data-midq="1" data-choice="0">Numai culoarea paginii</button><button class="quizOption" data-midq="1" data-choice="1">Titlul, numărul documentului și revizia</button><button class="quizOption" data-midq="1" data-choice="2">Doar numele fișierului descărcat</button></div><p class="muted" id="midq-feedback-1" aria-live="polite"></p></div>
+<div class="topic"><b>3. Ce faci când două pagini au revizii diferite?</b><div class="quizOptions"><button class="quizOption" data-midq="2" data-choice="0">Le unești după presupuneri</button><button class="quizOption" data-midq="2" data-choice="1">O alegi pe cea mai detaliată</button><button class="quizOption" data-midq="2" data-choice="2">Semnalezi diferența și ceri confirmarea versiunii aprobate</button></div><p class="muted" id="midq-feedback-2" aria-live="polite"></p></div>
+<div class="topic"><b>4. Care este rolul general al unui plan de amplasare?</b><div class="quizOptions"><button class="quizOption" data-midq="3" data-choice="0">Să indice poziții în spațiul reprezentat</button><button class="quizOption" data-midq="3" data-choice="1">Să înlocuiască toate celelalte documente</button><button class="quizOption" data-midq="3" data-choice="2">Să confirme automat că lucrarea este sigură</button></div><p class="muted" id="midq-feedback-3" aria-live="polite"></p></div>
+<div class="topic"><b>5. Ce faci dacă o anexă menționată lipsește?</b><div class="quizOptions"><button class="quizOption" data-midq="4" data-choice="0">Îi presupui conținutul</button><button class="quizOption" data-midq="4" data-choice="1">Soliciti setul complet și verificat de la responsabil</button><button class="quizOption" data-midq="4" data-choice="2">Folosești o anexă aleatorie</button></div><p class="muted" id="midq-feedback-4" aria-live="polite"></p></div>
+</div>
+<p class="muted" id="mid-final-score" aria-live="polite">Scor: 0 din 5 · Răspunde la întrebări pentru evaluare.</p>
+<button class="btn" id="mid-final-reset" type="button">Reia evaluarea</button>
+</div>
 <div class="panel" id="visualDocs" style="margin-top:18px">
 <div class="eyebrow">Exemple vizuale · Nivel intermediar</div><h3>Cum arată documentele tehnice?</h3>
 <p class="muted">Modele fictive și simplificate pentru orientare. Nu sunt planuri de instalații și nu pot fi folosite la proiectare sau execuție.</p>
@@ -272,6 +285,35 @@ function renderDocumentPractice(){
  }));
 }
 renderDocumentPractice();
+
+const intermediateFinalAnswers=[
+{correct:0,why:'Legenda și notele documentului sunt referința pentru simbolurile folosite în acel proiect.'},
+{correct:1,why:'Titlul, identificatorul și revizia ajută la recunoașterea paginii și a versiunii.'},
+{correct:2,why:'Diferențele de revizie trebuie clarificate de persoanele responsabile.'},
+{correct:0,why:'Planul de amplasare reprezintă poziționarea în spațiu; scopul exact depinde de document.'},
+{correct:1,why:'O anexă lipsă trebuie solicitată în forma completă și controlată, nu ghicită.'}
+];
+function initIntermediateFinalCheck(){
+ const total=intermediateFinalAnswers.length;
+ function reset(){
+  document.querySelectorAll('[data-midq]').forEach(b=>{b.disabled=false;b.classList.remove('correct','wrong');});
+  for(let i=0;i<total;i++)$('midq-feedback-'+i).textContent='';
+  $('mid-final-score').textContent='Scor: 0 din 5 · Răspunde la întrebări pentru evaluare.';
+ }
+ document.querySelectorAll('[data-midq]').forEach(b=>b.addEventListener('click',()=>{
+  const id=Number(b.dataset.midq),q=intermediateFinalAnswers[id],group=document.querySelectorAll('[data-midq="'+id+'"]');
+  if(group[0].disabled)return;
+  const ok=Number(b.dataset.choice)===q.correct;
+  group.forEach(x=>{x.disabled=true;if(Number(x.dataset.choice)===q.correct)x.classList.add('correct');});
+  if(!ok)b.classList.add('wrong');
+  $('midq-feedback-'+id).textContent=(ok?'Corect! ':'Răspunsul corect este evidențiat. ')+q.why;
+  const answered=[...Array(total).keys()].filter(n=>document.querySelector('[data-midq="'+n+'"]').disabled).length;
+  const score=[...Array(total).keys()].filter(n=>document.querySelector('[data-midq="'+n+'"].correct')).length;
+  $('mid-final-score').textContent='Scor: '+score+' din '+total+' · Completate: '+answered+'/'+total+'.'+(answered===total?(score>=4?' Foarte bine!':' Recitește lecțiile și încearcă din nou.'):'');
+ }));
+ $('mid-final-reset').addEventListener('click',reset);
+}
+initIntermediateFinalCheck();
 
 const documentErrorQuestions=[
 {correct:0,why:'Reviziile diferite pot indica pagini din versiuni diferite. Este necesară confirmarea setului aprobat.'},
