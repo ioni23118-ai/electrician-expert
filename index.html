@@ -286,6 +286,24 @@
 <div class="topic"><b>3. Ce descrie frecvența unui semnal periodic?</b><div class="quizOptions"><button class="quizOption" data-lab-q="2" data-lab-a="0">Numărul de cicluri pe secundă</button><button class="quizOption" data-lab-q="2" data-lab-a="1">Masa conductorului</button><button class="quizOption" data-lab-q="2" data-lab-a="2">Rezistența mecanică</button></div><p class="muted" id="labQuizFeedback2" aria-live="polite"></p></div>
 <p id="labQuizScore" class="muted" aria-live="polite">Scor: 0 din 3.</p><button class="btn" id="labQuizReset" type="button">Reia testul</button>
 </div>
+<div class="panel" id="componentGame">
+<div class="eyebrow">Joc interactiv · Recunoaște componenta</div><h3>Provocarea componentelor electrice</h3>
+<p class="muted">Identifică simbolul sau rolul conceptual al unei componente. Primești feedback după fiecare răspuns și un punct pentru fiecare identificare corectă.</p>
+<div class="notice">Jocul folosește simboluri simplificate pentru studiu. Nu reprezintă scheme de montaj și nu trebuie folosit pentru identificarea sau manipularea componentelor din instalații reale.</div>
+<div class="topic" style="text-align:center">
+<span class="tag" id="componentRound">Întrebarea 1</span>
+<div id="componentSymbol" style="font:700 42px/1.5 ui-monospace,monospace;color:var(--gold);padding:16px 4px" aria-live="polite">[ ]</div>
+<h3 id="componentPrompt">Ce componentă este reprezentată?</h3>
+<p id="componentClue" class="muted"></p>
+<div id="componentOptions"></div>
+<p id="componentFeedback" class="muted" aria-live="polite"></p>
+<div class="quizProgress"><span id="componentProgress" style="width:0%"></span></div>
+<p id="componentScore" class="muted">Scor: 0 din 8</p>
+<button class="btn primary" id="componentNext" type="button" disabled>Următoarea întrebare →</button>
+<button class="btn" id="componentRestart" type="button" style="margin-left:7px">Reia jocul</button>
+<p id="componentBest" class="muted"></p>
+</div>
+</div>
 <div class="notice">Toate valorile și reprezentările sunt didactice și ipotetice. Pentru instalații reale, interpretarea și orice activitate practică aparțin exclusiv personalului calificat, în condiții de instruire și siguranță adecvate.</div>
 </section>
 <section id="safety" class="view"><div class="sectionHead"><div><div class="eyebrow">Prioritatea numărul unu</div><h2>Siguranță electrică</h2></div></div><div class="panel"><h3>Reguli esențiale de prevenție</h3><ul><li>Nu atinge cabluri deteriorate, conductoare expuse sau echipamente electrice deschise.</li><li>Păstrează distanța față de zonele cu pericol electric și avertizează persoanele din apropiere.</li><li>Nu încerca reparații, montaj, măsurători sau intervenții asupra instalațiilor.</li><li>Anunță un adult responsabil și contactează un electrician autorizat.</li><li>În caz de urgență, îndepărtează-te în siguranță și solicită ajutorul serviciilor de urgență.</li></ul><div class="notice danger">Nu deschide tablouri electrice și nu manipula conductoare sau echipamente sub tensiune.</div></div></section>
@@ -759,6 +777,64 @@ function initVirtualLab(){
   $('labQuizScore').textContent='Scor: '+score+' din 3.';
  }));
  $('labQuizReset').addEventListener('click',reset);
+}
+initComponentGame();
+function initComponentGame(){
+ const items=[
+  {name:'Rezistor',symbol:'─[ ]─',clue:'Într-un model de circuit, se opune trecerii curentului și este asociat unei valori în ohmi.'},
+  {name:'Condensator',symbol:'─| |─',clue:'Stochează energie într-un câmp electric; capacitatea se măsoară în farazi.'},
+  {name:'Bobină',symbol:'─∿∿─',clue:'Este formată conceptual din spire și este asociată câmpului magnetic și inductanței.'},
+  {name:'Diodă',symbol:'─|>|─',clue:'Componentă semiconductor cu comportare predominant unidirecțională în condiții nominale.'},
+  {name:'LED',symbol:'─|>|─  ↗',clue:'Este o diodă care emite lumină atunci când funcționează în condițiile specificate.'},
+  {name:'Transformator',symbol:')))‖(((',clue:'Transferă energie între înfășurări prin inducție electromagnetică.'},
+  {name:'Motor electric',symbol:'( M )',clue:'Transformă energia electrică în energie mecanică.'},
+  {name:'Siguranță fuzibilă',symbol:'─[ F ]─',clue:'Element de protecție care întrerupe circuitul în anumite condiții de supracurent.'},
+  {name:'Întrerupător',symbol:'─o/ o─',clue:'Element de comandă reprezentat conceptual prin două stări.'},
+  {name:'Legare la pământ',symbol:'⏚',clue:'Simbol de referință/protecție; sensul exact se verifică în legenda documentului.'}
+ ];
+ const total=8;let round=0,score=0,order=[],current=null,answered=false;
+ const $c=id=>document.getElementById(id);
+ const shuffle=a=>{const x=a.slice();for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;};
+ const bestKey='ee-component-game-best';
+ const showBest=()=>{$c('componentBest').textContent='Cel mai bun rezultat: '+(localStorage.getItem(bestKey)||'0')+' / '+total;};
+ function start(){round=0;score=0;order=shuffle(items).slice(0,total);$c('componentScore').textContent='Scor: 0 din '+total;$c('componentFeedback').textContent='';showBest();next();}
+ function next(){
+  if(round>=total){finish();return;}
+  current=order[round];answered=false;
+  $c('componentRound').textContent='Întrebarea '+(round+1)+' din '+total;
+  $c('componentSymbol').textContent=current.symbol;
+  $c('componentPrompt').textContent='Ce componentă este reprezentată?';
+  $c('componentClue').textContent=current.clue;
+  $c('componentFeedback').textContent='';
+  $c('componentProgress').style.width=(round/total*100)+'%';
+  $c('componentNext').disabled=true;
+  const distractors=shuffle(items.filter(x=>x.name!==current.name)).slice(0,3);
+  const choices=shuffle([current,...distractors]);
+  $c('componentOptions').innerHTML=choices.map(x=>'<button type="button" class="quizOption" data-component-choice="'+x.name.replace(/"/g,'&quot;')+'">'+x.name+'</button>').join('');
+  $c('componentOptions').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>choose(b)));
+ }
+ function choose(btn){
+  if(answered)return;answered=true;
+  const ok=btn.dataset.componentChoice===current.name;if(ok)score++;
+  $c('componentOptions').querySelectorAll('button').forEach(b=>{b.disabled=true;if(b.dataset.componentChoice===current.name)b.classList.add('correct');if(b===btn&&!ok)b.classList.add('wrong');});
+  $c('componentFeedback').textContent=(ok?'Corect! ':'Nu chiar. Răspunsul corect este '+current.name+'. ')+current.clue;
+  $c('componentScore').textContent='Scor: '+score+' din '+total;
+  $c('componentProgress').style.width=((round+1)/total*100)+'%';
+  $c('componentNext').disabled=false;$c('componentNext').textContent=round===total-1?'Vezi rezultatul':'Următoarea întrebare →';
+ }
+ function finish(){
+  const old=Number(localStorage.getItem(bestKey)||0);if(score>old)localStorage.setItem(bestKey,String(score));
+  $c('componentRound').textContent='Joc încheiat';
+  $c('componentSymbol').textContent=score>=7?'★':score>=4?'✓':'↻';
+  $c('componentPrompt').textContent='Ai obținut '+score+' din '+total+' puncte!';
+  $c('componentClue').textContent=score===total?'Excelent! Ai identificat toate componentele.':'Reia jocul pentru a consolida denumirile și rolurile componentelor.';
+  $c('componentOptions').innerHTML='';
+  $c('componentFeedback').textContent='Reține: simbolurile pot varia în funcție de standard și document; legenda proiectului are prioritate.';
+  $c('componentNext').disabled=true;$c('componentProgress').style.width='100%';$c('componentNext').textContent='Joc încheiat';showBest();
+ }
+ $c('componentNext').addEventListener('click',()=>{if(answered){round++;next();}});
+ $c('componentRestart').addEventListener('click',start);
+ start();
 }
 initVirtualLab();
 function calculate(){const u=Number($('u').value),r=Number($('r').value),p=Number($('p').value),h=Number($('hours').value);if(!(u>=0&&r>0&&p>=0&&h>=0)){ $('currentResult').textContent='Verifică valorile introduse';$('energyResult').textContent='Folosește numere pozitive și R mai mare decât zero.';return;} $('currentResult').textContent='I = '+(u/r).toLocaleString('ro-RO',{maximumFractionDigits:4})+' A';$('energyResult').textContent='Energie = '+((p*h)/1000).toLocaleString('ro-RO',{maximumFractionDigits:4})+' kWh';}
