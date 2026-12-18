@@ -1108,30 +1108,36 @@ initVirtualLab();
 initPlanLearningLab();
 // Nu există un formular de calcul separat în interfață; evităm inițializarea unor câmpuri inexistente.
 db.auth.onAuthStateChange(()=>{setTimeout(refreshUser,0)});
-// Instalarea PWA: afișăm dialogul nativ când browserul îl oferă și instrucțiuni în rest.
+// Instalare PWA: prompt nativ unde este disponibil, instrucțiuni în rest.
 let deferredInstallPrompt=null;
 const installButton=$('installBtn');
 const installHelp=$('installHelp');
+const isStandalone=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+const updateInstallState=()=>{
+ if(isStandalone())installButton.textContent='Aplicația este instalată';
+ else if(deferredInstallPrompt){installButton.textContent='Instalează aplicația';installButton.disabled=false;}
+};
 window.addEventListener('beforeinstallprompt',event=>{
- event.preventDefault();
- deferredInstallPrompt=event;
- installButton.textContent='Instalează aplicația';
+ event.preventDefault();deferredInstallPrompt=event;updateInstallState();
 });
 installButton.addEventListener('click',async()=>{
+ if(isStandalone()){installHelp.classList.toggle('hidden');return;}
  if(deferredInstallPrompt){
-  deferredInstallPrompt.prompt();
-  const choice=await deferredInstallPrompt.userChoice;
-  if(choice?.outcome==='accepted')installButton.textContent='Aplicația se instalează…';
-  deferredInstallPrompt=null;
+  const promptEvent=deferredInstallPrompt;deferredInstallPrompt=null;
+  await promptEvent.prompt();
+  const choice=await promptEvent.userChoice;
+  installButton.textContent=choice?.outcome==='accepted'?'Aplicația se instalează…':'Instalarea nu a fost confirmată';
+  setTimeout(updateInstallState,1200);
  }else{
   installHelp.classList.toggle('hidden');
+  if(!installHelp.classList.contains('hidden'))installHelp.scrollIntoView({behavior:'smooth',block:'nearest'});
  }
 });
 window.addEventListener('appinstalled',()=>{
- installButton.textContent='Aplicație instalată';
- installButton.disabled=true;
+ deferredInstallPrompt=null;installButton.textContent='Aplicația este instalată';
  installHelp.classList.add('hidden');
 });
+updateInstallState();
 // Pornim interfața și PWA independent de răspunsul serverului de date.
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('Service worker:',err));
 setTimeout(()=>$('splash')?.classList.add('done'),1200);
