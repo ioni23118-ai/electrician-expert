@@ -41,7 +41,7 @@
 <div class="panel">
 <p class="muted">Alege o lecție video educativă. Materialele sunt selectate pentru înțelegerea conceptelor și prevenirea riscurilor.</p>
 <div class="searchrow"><input class="field" id="videoSearch" placeholder="Caută un curs video…"><select class="field" id="videoLevel"><option value="">Toate nivelurile</option><option value="Începător">Începător</option><option value="Mediu">Mediu</option><option value="Avansat">Avansat</option></select></div>
-<div class="notice">Materialele sunt pentru învățare teoretică. Nu încerca montaje, reparații, măsurători sau intervenții electrice; acestea aparțin personalului calificat.</div>
+<div class="notice">Materialele sunt pentru învățare teoretică. Nu încerca montaje, reparații, măsurători sau intervenții electrice; acestea aparțin personalului calificat. Pentru nivelul intermediar, urmărește numai explicațiile despre simboluri, documente și desenare digitală. Nu reproduce trasee sau scheme ca proiecte reale.</div>
 <div class="topic"><span class="tag">Traseu recomandat · Începător</span><h3>Învață în această ordine</h3><p>1. Sarcină și câmp electric → 2. Curent și intensitate → 3. Tensiune → 4. Rezistență → 5. Legea lui Ohm → 6. Putere și energie → 7. Serie și paralel → 8. Componente și simboluri.</p><p class="muted">După fiecare lecție, notează definițiile și unitățile. Dacă un videoclip nu pornește, deschide pagina sursei. Unele materiale pot necesita cont sau pot avea acces limitat.</p></div>
 <div id="videoList" class="grid"></div>
 <p class="muted" id="videoProgress" style="margin-top:14px"></p>
@@ -170,6 +170,10 @@ const videoLessons=[
 {id:'beginner-power',title:'Începător 6 · Puterea și energia electrică',desc:'Explică diferența dintre putere și energie, unitățile watt și kilowatt-oră și modul în care este descris consumul în teorie.',level:'Începător',source:'EduBoom · Fizică, clasa a VIII-a',url:'https://eduboom.ro/video/2879/energia-i-puterea-electrica-legea-lui-joule'},
 {id:'beginner-series-parallel',title:'Începător 7 · Ce înseamnă serie și paralel',desc:'Compară conceptual cele două tipuri de asociere și urmărește cum se schimbă mărimile electrice în modelele școlare. Nu reproduce montaje.',level:'Începător',source:'Educație Online · Fizică, clasa a VIII-a',url:'https://educatieonline.md/Video?class=8&discipline=5'},
 {id:'beginner-circuit-components',title:'Începător 8 · Componentele unui circuit – roluri și simboluri',desc:'Recunoaște conceptual sursa, receptorul, conductorul și simbolurile din scheme didactice. Simbolurile dintr-un proiect real se interpretează folosind legenda acelui proiect.',level:'Începător',source:'EduBoom · Fizică, clasa a VIII-a',url:'https://eduboom.ro/video/2079/electrocinetica-circuite-electrice-componentele-unui-circuit'}
+ ,
+{id:'intermediate-symbols',title:'Intermediar 1 · Simboluri electrice în desene digitale',desc:'Resurse video ProfiCAD despre tipurile de simboluri și reprezentarea lor într-un desen tehnic digital. Concentrează-te pe recunoașterea simbolurilor și pe legenda desenului, nu pe realizarea unei instalații.',level:'Mediu',source:'ProfiCAD · Tutoriale video',url:'https://ro.proficad.eu/video-tutorials/lista-de-cabluri.aspx'},
+{id:'intermediate-plan',title:'Intermediar 2 · Cum diferă planul de instalație de o schemă',desc:'Galerie de exemple digitale care ajută la deosebirea unui plan de etaj de o schemă funcțională. Exemplele sunt pentru citire și comparație, nu pentru reproducerea traseelor.',level:'Mediu',source:'ProfiCAD · Exemple de desene',url:'https://ro.proficad.eu/screenshots.aspx'},
+{id:'intermediate-documentation',title:'Intermediar 3 · Documentație, simboluri și convenții',desc:'Suport curricular public despre desenul schematic și simbolurile convenționale. Este material de lectură complementar, nu videoclip și nu proiect de execuție.',level:'Mediu',source:'Ministerul Educației și Cercetării · Republica Moldova',url:'https://edu.gov.md/sites/default/files/f.03.o.011_desen_tehnic.pdf'}
 ];
 const beginnerVideoQuizzes={
 'beginner-electrostatics':{q:'Ce descrie câmpul electric?',a:['Influența electrică exercitată în spațiul din jurul sarcinilor','Viteza luminii','Doar temperatura unui material'],ok:0,why:'Câmpul electric descrie influența electrică într-o regiune a spațiului.'},
@@ -179,7 +183,10 @@ const beginnerVideoQuizzes={
 'beginner-ohm':{q:'Care este forma legii lui Ohm pentru un element ohmic?',a:['U = R × I','P = U × I','E = P × t'],ok:0,why:'Legea lui Ohm leagă tensiunea, rezistența și curentul: U = R × I.'},
 'beginner-power':{q:'În ce unitate se exprimă energia electrică folosită pe factură?',a:['Kilowatt-oră (kWh)','Amper (A)','Ohm (Ω)'],ok:0,why:'kWh este o unitate de energie; kW este o unitate de putere.'},
 'beginner-series-parallel':{q:'Într-un model ideal de circuit serie, ce este comun tuturor elementelor?',a:['Curentul electric','Tensiunea pe fiecare element','Rezistența fiecărui element'],ok:0,why:'Într-o asociere serie ideală, același curent trece prin fiecare element.'},
-'beginner-circuit-components':{q:'Ce informație oferă legenda unei scheme?',a:['Explică simbolurile și abrevierile folosite','Indică prețurile componentelor','Înlocuiește documentația tehnică'],ok:0,why:'Legenda explică simbolurile și abrevierile din documentul respectiv.'}
+'beginner-circuit-components':{q:'Ce informație oferă legenda unei scheme?',a:['Explică simbolurile și abrevierile folosite','Indică prețurile componentelor','Înlocuiește documentația tehnică'],ok:0,why:'Legenda explică simbolurile și abrevierile din documentul respectiv.'},
+'intermediate-symbols':{q:'Ce trebuie consultat pentru a înțelege un simbol dintr-un desen?',a:['Legenda și convențiile documentului','Culoarea ecranului','Prețul echipamentului'],ok:0,why:'Legenda documentului precizează semnificația simbolurilor folosite.'},
+'intermediate-plan':{q:'Ce arată în principal un plan de amplasare?',a:['Poziționarea elementelor în spațiul reprezentat','Doar valorile curentului','Doar lista de materiale'],ok:0,why:'Planul arată poziții în spațiu; schema reprezintă relații și funcții electrice.'},
+'intermediate-documentation':{q:'Ce faci dacă două documente au revizii diferite?',a:['Semnalezi diferența și verifici versiunea aprobată','Alegi documentul care pare mai simplu','Combini informațiile fără verificare'],ok:0,why:'Versiunea aplicabilă trebuie confirmată de persoanele responsabile.'}
 };
 function renderVideoLibrary(){
  const q=($('videoSearch')?.value||'').toLocaleLowerCase('ro'),level=$('videoLevel')?.value||'';
@@ -196,7 +203,7 @@ function renderVideoLibrary(){
  document.querySelectorAll('[data-video-done]').forEach(c=>{c.checked=localStorage.getItem('ee-video-'+c.dataset.videoDone)==='1';c.onchange=()=>{localStorage.setItem('ee-video-'+c.dataset.videoDone,c.checked?'1':'0');updateVideoProgress();};});
  updateVideoProgress();
 }
-function updateVideoProgress(){const all=videoLessons.map(v=>v.id);const n=all.filter(id=>localStorage.getItem('ee-video-'+id)==='1').length;const tests=Object.keys(beginnerVideoQuizzes),passed=tests.filter(id=>localStorage.getItem('ee-video-quiz-'+id)==='1').length;$('videoProgress').textContent='Progres: '+n+' din '+all.length+' lecții urmărite · teste pentru începători: '+passed+' din '+tests.length+' trecute.';}
+function updateVideoProgress(){const all=videoLessons.map(v=>v.id);const n=all.filter(id=>localStorage.getItem('ee-video-'+id)==='1').length;const tests=Object.keys(beginnerVideoQuizzes),passed=tests.filter(id=>localStorage.getItem('ee-video-quiz-'+id)==='1').length;$('videoProgress').textContent='Progres: '+n+' din '+all.length+' lecții urmărite · teste video: '+passed+' din '+tests.length+' trecute.';}
 $('videoSearch').addEventListener('input',renderVideoLibrary);$('videoLevel').addEventListener('change',renderVideoLibrary);renderVideoLibrary();
 
 const symbolItems=[
