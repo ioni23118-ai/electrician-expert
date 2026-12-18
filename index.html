@@ -26,7 +26,21 @@
 
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:18px}.heroAside{display:none}.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.stat{padding:10px}.stat b{font-size:19px}.top{align-items:flex-start}.brand b{font-size:13px}.actions .btn{padding:8px 10px}.calc{grid-template-columns:1fr}.shell{padding-left:13px;padding-right:13px}.heroMain{padding:22px}.heroLogo{width:86px;height:86px;margin-bottom:12px}}
 </style></head>
-<body><div id="splash" role="status" aria-label="Se încarcă ELECTRICIAN-EXPERT"><div class="splashInner"><img class="splashLogo" src="./icon.svg" alt="Logo ELECTRICIAN-EXPERT"><div class="splashName">ELECTRICIAN-EXPERT</div><div class="splashSub">ÎNVĂȚARE • TEHNOLOGIE • SIGURANȚĂ</div></div></div><div class="shell">
+<body><div id="splash" role="status" aria-label="Se încarcă ELECTRICIAN-EXPERT"><div class="splashInner"><img class="splashLogo" src="./icon.svg" alt="Logo ELECTRICIAN-EXPERT"><div class="splashName">ELECTRICIAN-EXPERT</div><div class="splashSub">ÎNVĂȚARE • TEHNOLOGIE • SIGURANȚĂ</div></div></div><script>
+/* Ecranul de pornire nu trebuie să depindă de încărcarea bibliotecilor externe. */
+window.setTimeout(function(){
+  var splash=document.getElementById('splash');
+  if(splash) splash.classList.add('done');
+},1800);
+window.addEventListener('error',function(){
+  var splash=document.getElementById('splash');
+  if(splash) splash.classList.add('done');
+});
+window.addEventListener('unhandledrejection',function(){
+  var splash=document.getElementById('splash');
+  if(splash) splash.classList.add('done');
+});
+</script><div class="shell">
 <header class="top"><div class="brand"><img class="logoImg" src="./icon.svg" alt="Logo Electrician Expert"><div><b>ELECTRICIAN-EXPERT</b><small>ÎNVĂȚARE • TEHNOLOGIE • SIGURANȚĂ</small></div></div><div class="actions"><span id="userLabel" class="muted" style="font-size:12px"></span><button class="btn primary" id="installBtn" type="button">Instalează aplicația</button><button class="btn" id="authBtn">Contul meu</button></div></header><div id="installHelp" class="topic hidden" style="margin:12px 0"><b>Adaugă aplicația pe ecranul principal</b><p><b>Android (Chrome):</b> apasă meniul ⋮ și alege „Instalează aplicația” sau „Adaugă pe ecranul principal”.</p><p><b>iPhone (Safari):</b> apasă butonul Partajare și alege „Adaugă la ecranul principal”.</p><p class="muted">Dacă opțiunea nu apare, deschide adresa aplicației direct în browserul Safari sau Chrome și verifică să ai conexiune la internet.</p></div>
 <section class="hero"><div class="heroMain"><img class="heroLogo" src="./icon.svg" alt="Logotip ELECTRICIAN-EXPERT"><div class="eyebrow">Platformă educațională</div><h1>Înțelege energia.<br><span>Învață responsabil.</span></h1><p>O bibliotecă de lecții despre bazele electricității, componente, simboluri și principii de siguranță. Învață pas cu pas, într-un spațiu digital modern.</p><button class="btn primary" onclick="go('courses')">Explorează cursurile →</button></div><aside class="heroAside"><div class="eyebrow">Centrul tău de învățare</div><strong id="heroCount">—</strong><span class="muted">cursuri disponibile</span><p class="muted">Lecții clare. Noțiuni esențiale. Progres salvat în cont.</p></aside></section>
 <div class="stats"><div class="stat"><b id="courseStat">—</b><span>Cursuri publicate</span></div><div class="stat"><b id="lessonStat">—</b><span>Lecții disponibile</span></div><div class="stat"><b id="progressStat">—</b><span>Lecții finalizate</span></div></div>
