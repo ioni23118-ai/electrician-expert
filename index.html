@@ -163,6 +163,11 @@ function renderTheory(){
 }
 $('librarySearch').addEventListener('input',renderTheory);$('libraryLevel').addEventListener('change',renderTheory);renderTheory();
 
+document.querySelectorAll('[data-plan-answer]').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('[data-plan-answer]').forEach(b=>{b.disabled=true;b.classList.remove('correct','wrong');});
+ const ok=btn.dataset.planAnswer==='1';btn.classList.add(ok?'correct':'wrong');
+ $('planFeedback').textContent=ok?'Corect! Începi prin identificarea documentului și a convențiilor folosite.':'Nu chiar. Înainte de interpretare, verifică titlul, revizia, legenda și notele generale.';
+}));
 function calculate(){const u=Number($('u').value),r=Number($('r').value),p=Number($('p').value),h=Number($('hours').value);if(!(u>=0&&r>0&&p>=0&&h>=0)){ $('currentResult').textContent='Verifică valorile introduse';$('energyResult').textContent='Folosește numere pozitive și R mai mare decât zero.';return;} $('currentResult').textContent='I = '+(u/r).toLocaleString('ro-RO',{maximumFractionDigits:4})+' A';$('energyResult').textContent='Energie = '+((p*h)/1000).toLocaleString('ro-RO',{maximumFractionDigits:4})+' kWh';}
 $('calculate').onclick=calculate;calculate();
 db.auth.onAuthStateChange(()=>{setTimeout(refreshUser,0)});
