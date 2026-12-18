@@ -45,6 +45,14 @@
 <div class="topic"><span class="tag">Traseu recomandat · Începător</span><h3>Învață în această ordine</h3><p>1. Sarcină și câmp electric → 2. Curent și intensitate → 3. Tensiune → 4. Rezistență → 5. Legea lui Ohm → 6. Putere și energie → 7. Serie și paralel → 8. Componente și simboluri.</p><p class="muted">După fiecare lecție, notează definițiile și unitățile. Dacă un videoclip nu pornește, deschide pagina sursei. Unele materiale pot necesita cont sau pot avea acces limitat.</p></div>
 <div id="videoList" class="grid"></div>
 <p class="muted" id="videoProgress" style="margin-top:14px"></p>
+<div class="panel" id="documentPractice" style="margin-top:18px">
+<div class="eyebrow">Exersează · Nivel intermediar</div><h3>Atelier de citire a documentației</h3>
+<p class="muted">Scenarii teoretice pentru a învăța cum se verifică informațiile din documente. Nu sunt planuri de execuție și nu descriu lucrări electrice.</p>
+<div class="topic"><b>Exercițiul 1 · Legenda desenului</b><p>Într-un plan apare un simbol pe care nu îl recunoști. Care este prima sursă de verificare?</p><div class="quizOptions"><button class="quizOption" data-doc="0" data-answer="0">Legenda și notele documentului</button><button class="quizOption" data-doc="0" data-answer="1">O presupunere bazată pe forma simbolului</button><button class="quizOption" data-doc="0" data-answer="2">Un desen găsit la întâmplare online</button></div><p class="muted" id="doc-feedback-0" aria-live="polite"></p></div>
+<div class="topic"><b>Exercițiul 2 · Revizia documentului</b><p>Două pagini din același proiect au numere de revizie diferite. Ce concluzie este corectă?</p><div class="quizOptions"><button class="quizOption" data-doc="1" data-answer="0">Le combinăm fără verificare</button><button class="quizOption" data-doc="1" data-answer="1">Cerem confirmarea versiunii aprobate</button><button class="quizOption" data-doc="1" data-answer="2">Alegem pagina cu mai multe detalii</button></div><p class="muted" id="doc-feedback-1" aria-live="polite"></p></div>
+<div class="topic"><b>Exercițiul 3 · Tipul documentului</b><p>Ce diferențiază, în general, un plan de amplasare de o schemă funcțională?</p><div class="quizOptions"><button class="quizOption" data-doc="2" data-answer="0">Planul indică poziționarea în spațiu; schema explică relații sau funcții</button><button class="quizOption" data-doc="2" data-answer="1">Ambele au întotdeauna același scop</button><button class="quizOption" data-doc="2" data-answer="2">Schema este doar o fotografie</button></div><p class="muted" id="doc-feedback-2" aria-live="polite"></p></div>
+<p class="muted" id="doc-score" aria-live="polite">Progres atelier: 0 din 3 răspunsuri corecte.</p>
+</div>
 </div></section>
 <section id="library" class="view">
 <div class="sectionHead"><div><div class="eyebrow">Resurse educaționale</div><h2>Cărți, manuale și lecții teoretice</h2></div></div>
@@ -205,6 +213,30 @@ function renderVideoLibrary(){
 }
 function updateVideoProgress(){const all=videoLessons.map(v=>v.id);const n=all.filter(id=>localStorage.getItem('ee-video-'+id)==='1').length;const tests=Object.keys(beginnerVideoQuizzes),passed=tests.filter(id=>localStorage.getItem('ee-video-quiz-'+id)==='1').length;$('videoProgress').textContent='Progres: '+n+' din '+all.length+' lecții urmărite · teste video: '+passed+' din '+tests.length+' trecute.';}
 $('videoSearch').addEventListener('input',renderVideoLibrary);$('videoLevel').addEventListener('change',renderVideoLibrary);renderVideoLibrary();
+
+
+const documentPracticeAnswers=[
+{correct:0,why:'Legenda și notele definesc simbolurile și convențiile folosite în acel document.'},
+{correct:1,why:'Revizia aplicabilă trebuie confirmată de responsabilul documentației; paginile nu se combină prin presupuneri.'},
+{correct:0,why:'Planul descrie amplasarea în spațiu, iar schema descrie relații sau funcții, în funcție de tipul ei.'}
+];
+function renderDocumentPractice(){
+ let score=0,answered=0;
+ document.querySelectorAll('[data-doc]').forEach(b=>b.addEventListener('click',()=>{
+  const id=Number(b.dataset.doc),choice=Number(b.dataset.answer),item=documentPracticeAnswers[id];
+  const group=document.querySelectorAll('[data-doc="'+id+'"]');
+  if(group[0].disabled)return;
+  group.forEach(x=>{x.disabled=true;if(Number(x.dataset.answer)===item.correct)x.classList.add('correct');});
+  const ok=choice===item.correct;
+  if(!ok)b.classList.add('wrong');
+  if(ok)score++;
+  answered++;
+  const feedback=$('doc-feedback-'+id);
+  if(feedback)feedback.textContent=(ok?'Corect! ':'Mai încearcă la următoarea. ')+item.why;
+  $('doc-score').textContent='Progres atelier: '+score+' răspunsuri corecte din '+answered+' completate · '+(3-answered)+' rămase.';
+ }));
+}
+renderDocumentPractice();
 
 const symbolItems=[
 {n:'Conductor',c:'Pasive',d:'Linie convențională care reprezintă o legătură electrică într-o schemă.',svg:'<path d="M12 38H108"/>'},
