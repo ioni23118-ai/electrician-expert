@@ -1,5 +1,4 @@
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
-import { createClient } from "npm:@supabase/supabase-js@2";
 
 const allowedOrigins = new Set([
   "https://ioni23118-ai.github.io",
@@ -79,13 +78,14 @@ Deno.serve(async (req: Request) => {
     const secretKey = secretKeys.default;
     if (typeof secretKey !== "string" || !secretKey) throw new Error("Backend key unavailable");
 
-    const admin = createClient(supabaseUrl, secretKey, {
-      auth: { persistSession: false, autoRefreshToken: false },
+    // Secret API keys are sent only in the apikey header, never as Bearer JWTs.
+    const quotaResponse = await fetch(supabaseUrl + "/rest/v1/rpc/consume_ai_tutor_quota", {
+      method: "POST",
+      headers: { "apikey": secretKey, "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({ p_client_fingerprint: fingerprint }),
     });
-    const { data: allowed, error: quotaError } = await admin.rpc("consume_ai_tutor_quota", {
-      p_client_fingerprint: fingerprint,
-    });
-    if (quotaError) throw new Error("Quota service unavailable");
+    if (!quotaResponse.ok) throw new Error("Quota service unavailable");
+    const allowed = await quotaResponse.json();
     if (allowed !== true) return json({ error: "rate_limited", message: "Ai atins limita temporară de întrebări. Încearcă din nou peste câteva minute." }, 429, origin);
   } catch {
     return json({ error: "service_unavailable", message: "Serviciul educațional este temporar indisponibil." }, 503, origin);
