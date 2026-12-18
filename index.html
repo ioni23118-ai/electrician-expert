@@ -218,10 +218,44 @@ const residentialQuestions=[
 {q:'În Republica Moldova, ce interval indică NCM G.01.02:2025 pentru întrerupătoarele iluminatului general?',a:['0,8–1,7 m de la podea','Orice înălțime, fără condiții','Exact 2,5 m'],ok:0,why:'Norma indică intervalul 0,8–1,7 m; proiectul și condițiile încăperii trebuie consultate.'},
 {q:'Ce faci dacă două planșe au revizii diferite și informații neconcordante?',a:['Alegi desenul care pare mai simplu','Semnalezi neconcordanța pentru clarificare','Modifici documentul singur'],ok:1,why:'Neconcordanțele se clarifică prin proiectant și persoanele responsabile.'}
 ];
+const residentialLessonTests=[
+{q:'Care este diferența generală dintre conductor și cablu?',a:['Cablul este un ansamblu care poate include unul sau mai mulți conductori izolați','Sunt întotdeauna sinonime','Conductorul este întotdeauna din plastic'],ok:0,why:'Un cablu poate reuni unul sau mai mulți conductori și straturi de protecție.'},
+{q:'Unde verifici semnificația marcajului unui cablu?',a:['În fișa tehnică și documentația producătorului','După culoarea ambalajului','Doar după aspect'],ok:0,why:'Marcajele se interpretează folosind documentația oficială a produsului.'},
+{q:'Ce informație diferențiază tipurile de prize într-o fișă tehnică?',a:['Funcția și caracteristicile nominale','Culoarea peretelui','Forma mobilierului'],ok:0,why:'Tipul și caracteristicile nominale sunt precizate în documentația produsului.'},
+{q:'Ce stabilește simbolul unui întrerupător într-un plan?',a:['Funcția de comandă reprezentată în legendă','Metoda de montare','Culoarea conductorului'],ok:0,why:'Simbolul indică o funcție; legenda proiectului explică notația.'},
+{q:'Ce factori pot influența poziționarea prizelor?',a:['Proiectul, utilizarea încăperii, mobilierul și accesibilitatea','O cotă universală pentru toate încăperile','Preferința celui care citește planul'],ok:0,why:'Pozițiile se stabilesc prin proiect și cerințele aplicabile.'},
+{q:'Ce verifici prima dată când deschizi un plan electric?',a:['Titlul, revizia, legenda și notele','Doar grosimea liniilor','Numărul prizelor fără context'],ok:0,why:'Identificarea documentului și a convențiilor este primul pas de interpretare.'},
+{q:'Ce reprezintă liniile și traseele desenate pe plan?',a:['Informații grafice definite de convențiile proiectului','Instrucțiuni de execuție pentru oricine','Fotografii ale cablurilor'],ok:0,why:'Traseele sunt informații de proiect și trebuie interpretate în context.'},
+{q:'Ce sursă are prioritate pentru interpretarea unui simbol?',a:['Legenda planului respectiv','O imagine găsită la întâmplare','Memoria cititorului'],ok:0,why:'Legenda documentului definește simbolurile folosite în acel proiect.'},
+{q:'Care este scopul principal al planului de iluminat?',a:['Să reprezinte punctele și comenzile de iluminat','Să enumere numai prizele','Să înlocuiască toate celelalte planșe'],ok:0,why:'Planul de iluminat descrie sistemul de iluminat conform proiectului.'},
+{q:'Ce se studiază într-o schemă de tablou la nivel conceptual?',a:['Etichete, circuite și rolul general al protecțiilor','Instrucțiuni de intervenție','Pașii de conectare'],ok:0,why:'Scopul cursului este interpretarea documentației, nu efectuarea lucrărilor.'},
+{q:'Unde găsești abrevierile folosite pe planșă?',a:['În legendă și notele documentației','Într-un tabel fără legătură','Doar pe ambalajele produselor'],ok:0,why:'Legenda și notele explică abrevierile specifice proiectului.'},
+{q:'Ce faci dacă un simbol din planul fictiv nu apare în legendă?',a:['Îl marchezi ca neclar și ceri clarificare în scenariul didactic','Îi atribui orice semnificație','Îl ignori și presupui funcția'],ok:0,why:'Simbolurile neexplicate trebuie clarificate, nu ghicite.'},
+{q:'Ce poate face parte dintr-un proiect electric complet?',a:['Piese scrise, planuri, scheme și fișe tehnice','Doar o fotografie','Doar factura de energie'],ok:0,why:'Documentația completă include mai multe tipuri de piese corelate.'},
+{q:'Cum trebuie tratate informațiile din tabelul circuitelor?',a:['Ca date de proiect ce trebuie corelate cu restul documentelor','Ca permisiune de a modifica instalația','Ca recomandări universale'],ok:0,why:'Tabelele sunt parte a documentației și se interpretează de specialiști.'},
+{q:'Ce verifici când consulți o normă?',a:['Ediția, data, domeniul de aplicare și actualizările','Doar titlul documentului','Dacă este distribuită pe rețele sociale'],ok:0,why:'Aplicabilitatea depinde de versiunea în vigoare și de domeniul normei.'},
+{q:'De ce nu există o singură înălțime potrivită pentru orice priză?',a:['Contează proiectul, încăperea, normele și accesibilitatea','Înălțimea este aleasă la întâmplare','Toate încăperile au aceeași utilizare'],ok:0,why:'Cotele se verifică pentru situația concretă și documentația aplicabilă.'},
+{q:'Cum se tratează o neconcordanță între două planșe?',a:['Se semnalează pentru clarificare de către proiectant/responsabili','Se alege planșa preferată','Se modifică independent documentația'],ok:0,why:'Neconcordanțele se rezolvă prin procesul profesional de clarificare.'},
+{q:'Ce ajută la trasabilitatea documentației predate?',a:['Revizii, identificatori și clarificări consemnate','Doar numele fișierului','Eliminarea versiunilor anterioare fără evidență'],ok:0,why:'Controlul versiunilor și clarificările documentate păstrează trasabilitatea.'}
+];
 function renderResidentialAcademy(){
  const levels=['Începător','Intermediar','Avansat'];
- $('residentialLevels').innerHTML=levels.map(level=>'<div class="panel"><span class="tag">'+level+'</span><h3>Nivel '+(levels.indexOf(level)+1)+' – '+level+'</h3>'+residentialLessons.filter(x=>x.level===level).map(x=>'<article class="topic"><h3>'+esc(x.title)+'</h3><p>'+esc(x.text)+'</p><label style="display:flex;gap:9px;align-items:center;margin-top:10px"><input type="checkbox" data-residential-done="'+encodeURIComponent(x.title)+'"> Lecție parcursă</label></article>').join('')+'</div>').join('');
- document.querySelectorAll('[data-residential-done]').forEach(c=>{const key='ee-residential-'+c.dataset.residentialDone;c.checked=localStorage.getItem(key)==='1';c.onchange=()=>localStorage.setItem(key,c.checked?'1':'0');});
+ $('residentialLevels').innerHTML=levels.map((level,li)=>{
+  const items=residentialLessons.map((x,i)=>({...x,index:i})).filter(x=>x.level===level);
+  const done=items.filter(x=>localStorage.getItem('ee-residential-'+encodeURIComponent(x.title))==='1').length;
+  return '<div class="panel"><span class="tag">Nivel '+(li+1)+' · '+level+'</span><h3>'+level+' – '+done+'/'+items.length+' lecții parcurse</h3><div class="quizProgress"><span style="width:'+(items.length?done/items.length*100:0)+'%"></span></div>'+items.map(x=>{
+   const q=residentialLessonTests[x.index],key='ee-res-quiz-'+x.index,passed=localStorage.getItem(key)==='1';
+   return '<article class="topic"><h3>'+esc(x.title)+'</h3><p>'+esc(x.text)+'</p><div class="notice"><b>Test după lecție</b><p>'+esc(q.q)+'</p>'+q.a.map((a,j)=>'<button class="quizOption" type="button" data-res-lesson="'+x.index+'" data-res-answer="'+j+'" '+(passed?'disabled':'')+'>'+esc(a)+'</button>').join('')+'<p class="muted" id="res-lesson-feedback-'+x.index+'" aria-live="polite">'+(passed?'✓ Test trecut. '+esc(q.why):'')+'</p></div><label style="display:flex;gap:9px;align-items:center;margin-top:10px"><input type="checkbox" data-residential-done="'+encodeURIComponent(x.title)+'"> Lecție parcursă</label></article>';
+  }).join('')+'</div>';
+ }).join('');
+ document.querySelectorAll('[data-residential-done]').forEach(c=>{const key='ee-residential-'+c.dataset.residentialDone;c.checked=localStorage.getItem(key)==='1';c.onchange=()=>{localStorage.setItem(key,c.checked?'1':'0');renderResidentialAcademy();};});
+ document.querySelectorAll('[data-res-lesson]').forEach(b=>b.addEventListener('click',()=>{
+  const i=Number(b.dataset.resLesson),q=residentialLessonTests[i],choice=Number(b.dataset.resAnswer),correct=choice===q.ok;
+  const group=document.querySelectorAll('[data-res-lesson="'+i+'"]');
+  group.forEach(x=>{x.disabled=true;x.classList.toggle('correct',Number(x.dataset.resAnswer)===q.ok);if(x===b&&!correct)x.classList.add('wrong');});
+  $('res-lesson-feedback-'+i).textContent=(correct?'Corect! ':'Mai încearcă la recapitulare. ')+q.why;
+  if(correct)localStorage.setItem('ee-res-quiz-'+i,'1');
+ }));
  $('residentialQuiz').innerHTML=residentialQuestions.map((q,i)=>'<article class="topic"><h3>'+(i+1)+'. '+esc(q.q)+'</h3>'+q.a.map((a,j)=>'<button class="quizOption" type="button" data-res-q="'+i+'" data-res-a="'+j+'">'+esc(a)+'</button>').join('')+'<p class="muted" id="res-explain-'+i+'"></p></article>').join('');
  document.querySelectorAll('[data-res-q]').forEach(b=>b.addEventListener('click',()=>{const i=Number(b.dataset.resQ),q=residentialQuestions[i];document.querySelectorAll('[data-res-q="'+i+'"]').forEach(x=>{x.disabled=true;x.classList.toggle('correct',Number(x.dataset.resA)===q.ok);if(x===b&&Number(x.dataset.resA)!==q.ok)x.classList.add('wrong');});$('res-explain-'+i).textContent=q.why;}));
 }
