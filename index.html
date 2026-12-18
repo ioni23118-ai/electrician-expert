@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#08111f"><meta name="description" content="ELECTRICIAN-EXPERT — platformă educațională pentru bazele electricității și siguranță.">
-<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="EE Expert"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" sizes="192x192" href="./icon.svg">
-<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/png" sizes="192x192">
+
+<link rel="icon" href="./icon.svg" type="image/png" sizes="192x192">
 <title>ELECTRICIAN-EXPERT</title>
 <style>
 :root{color-scheme:dark;--bg:#07101d;--panel:#101d2e;--panel2:#14243a;--line:#243750;--blue:#25a8ff;--gold:#e5b85c;--text:#eef5ff;--muted:#9eb0c6;--green:#4bd3a1;--danger:#ffca72}
@@ -41,7 +41,7 @@ window.addEventListener('unhandledrejection',function(){
   if(splash) splash.classList.add('done');
 });
 </script><div class="shell">
-<header class="top"><div class="brand"><img class="logoImg" src="./icon.svg" alt="Logo Electrician Expert"><div><b>ELECTRICIAN-EXPERT</b><small>ÎNVĂȚARE • TEHNOLOGIE • SIGURANȚĂ</small></div></div><div class="actions"><span id="userLabel" class="muted" style="font-size:12px"></span><button class="btn primary" id="installBtn" type="button" aria-controls="installHelp" aria-expanded="false">Instalează aplicația</button><button class="btn" id="authBtn">Contul meu</button></div></header><div id="installHelp" class="topic hidden" style="margin:12px 0"><b>Adaugă aplicația pe ecranul principal</b><p><b>Android (Chrome):</b> apasă meniul ⋮ și alege „Instalează aplicația” sau „Adaugă pe ecranul principal”.</p><p><b>iPhone (Safari):</b> apasă butonul Partajare și alege „Adaugă la ecranul principal”.</p><p class="muted">Dacă opțiunea nu apare, deschide adresa aplicației direct în browserul Safari sau Chrome și verifică să ai conexiune la internet.</p></div>
+<header class="top"><div class="brand"><img class="logoImg" src="./icon.svg" alt="Logo Electrician Expert"><div><b>ELECTRICIAN-EXPERT</b><small>ÎNVĂȚARE • TEHNOLOGIE • SIGURANȚĂ</small></div></div><div class="actions"><span id="userLabel" class="muted" style="font-size:12px"></span><button class="btn" id="authBtn">Contul meu</button></div></header>
 <section class="hero"><div class="heroMain"><img class="heroLogo" src="./icon.svg" alt="Logotip ELECTRICIAN-EXPERT"><div class="eyebrow">Platformă educațională</div><h1>Înțelege energia.<br><span>Învață responsabil.</span></h1><p>O bibliotecă de lecții despre bazele electricității, componente, simboluri și principii de siguranță. Învață pas cu pas, într-un spațiu digital modern.</p><button class="btn primary" onclick="go('courses')">Explorează cursurile →</button></div><aside class="heroAside"><div class="eyebrow">Centrul tău de învățare</div><strong id="heroCount">—</strong><span class="muted">cursuri disponibile</span><p class="muted">Lecții clare. Noțiuni esențiale. Progres salvat în cont.</p></aside></section>
 <div class="stats" aria-label="Statistici educaționale">
 <button class="stat statButton" type="button" onclick="go('courses')"><b id="courseStat">0</b><span>Cursuri publicate</span><small>Deschide biblioteca de cursuri</small></button>
@@ -1108,35 +1108,6 @@ initVirtualLab();
 initPlanLearningLab();
 // Nu există un formular de calcul separat în interfață; evităm inițializarea unor câmpuri inexistente.
 db.auth.onAuthStateChange(()=>{setTimeout(refreshUser,0)});
-// Instalare PWA: prompt nativ unde este disponibil, instrucțiuni în rest.
-let deferredInstallPrompt=null;
-const installButton=$('installBtn');
-const installHelp=$('installHelp');
-const isStandalone=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
-const updateInstallState=()=>{
- installButton.textContent='Instalează aplicația';
- installButton.disabled=false;
-};
-window.addEventListener('beforeinstallprompt',event=>{
- event.preventDefault();deferredInstallPrompt=event;updateInstallState();
-});
-installButton.addEventListener('click',async()=>{
- if(deferredInstallPrompt&&!isStandalone()){
-  const promptEvent=deferredInstallPrompt;deferredInstallPrompt=null;
-  await promptEvent.prompt();
-  const choice=await promptEvent.userChoice;
-  installButton.textContent=choice?.outcome==='accepted'?'Aplicația se instalează…':'Instalarea nu a fost confirmată';
-  setTimeout(updateInstallState,1200);
- }else{
-  installHelp.classList.toggle('hidden');
-  if(!installHelp.classList.contains('hidden'))installHelp.scrollIntoView({behavior:'smooth',block:'nearest'});
- }
-});
-window.addEventListener('appinstalled',()=>{
- deferredInstallPrompt=null;
- installHelp.classList.add('hidden');
-});
-updateInstallState();
 // Pornim interfața și PWA independent de răspunsul serverului de date.
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('Service worker:',err));
 setTimeout(()=>$('splash')?.classList.add('done'),1200);
