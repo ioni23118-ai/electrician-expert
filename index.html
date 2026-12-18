@@ -131,6 +131,52 @@ window.addEventListener('unhandledrejection',function(){
 <section id="plans" class="view">
 <div class="sectionHead"><div><div class="eyebrow">Atelier de interpretare</div><h2>Citirea proiectelor electrice</h2></div></div>
 <div class="notice">Modul de studiu pentru înțelegerea documentației. Exemplele sunt didactice și simplificate, nu proiecte de execuție. Proiectele reale se interpretează și se verifică numai de persoane calificate.</div>
+
+<div class="panel" id="apartment3dLesson">
+ <div class="eyebrow">Lecție vizuală · model fictiv</div>
+ <h2>Apartament cu 3 camere – tur 3D explicativ</h2>
+ <p class="muted">Explorează organizarea spațiului și învață cum se corelează denumirile încăperilor între o vedere de ansamblu și documentele unui proiect. Modelul nu reprezintă o instalație electrică și nu indică poziții de montaj.</p>
+ <div class="notice">Important: imaginea 3D este doar o reprezentare arhitecturală conceptuală. Nu folosi imagini demonstrative pentru a stabili trasee, poziții, cote sau soluții tehnice. Acestea se stabilesc în proiectul verificat de specialiști autorizați.</div>
+ <div style="background:#0b1727;border:1px solid var(--line);border-radius:16px;padding:12px;margin:14px 0">
+  <svg viewBox="0 0 720 390" role="img" aria-label="Reprezentare izometrică simplificată a unui apartament fictiv cu living, bucătărie, două dormitoare, baie și hol" style="display:block;width:100%;height:auto">
+   <defs><linearGradient id="aptFloor" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#284b68"/><stop offset="1" stop-color="#152b42"/></linearGradient></defs>
+   <polygon points="110,140 390,35 650,150 370,270" fill="url(#aptFloor)" stroke="#8eb5d5" stroke-width="3"/>
+   <polygon points="110,140 370,270 370,330 110,200" fill="#172b40" stroke="#8eb5d5" stroke-width="3"/>
+   <polygon points="370,270 650,150 650,210 370,330" fill="#203b55" stroke="#8eb5d5" stroke-width="3"/>
+   <g stroke="#8eb5d5" stroke-width="3" fill="#294963">
+    <polygon points="110,140 250,88 250,165 110,220"/>
+    <polygon points="250,88 390,35 390,115 250,165"/>
+    <polygon points="390,35 510,88 510,165 390,115"/>
+    <polygon points="510,88 650,150 650,210 510,165"/>
+    <polygon points="250,165 370,220 370,270 250,215"/>
+    <polygon points="370,220 510,165 510,230 370,285"/>
+   </g>
+   <g fill="#f0c86d" stroke="#07101d" stroke-width="2" font-family="system-ui" font-size="17" font-weight="700" text-anchor="middle">
+    <polygon points="175,160 240,136 300,163 235,188" fill="#315d7a"/><text x="235" y="166" fill="#fff" stroke="none">Dormitor 1</text>
+    <polygon points="320,90 385,65 445,92 380,117" fill="#315d7a"/><text x="380" y="96" fill="#fff" stroke="none">Baie</text>
+    <polygon points="465,120 525,95 585,122 525,148" fill="#315d7a"/><text x="525" y="126" fill="#fff" stroke="none">Dormitor 2</text>
+    <polygon points="180,230 245,205 315,235 250,263" fill="#315d7a"/><text x="250" y="238" fill="#fff" stroke="none">Living</text>
+    <polygon points="405,245 470,218 545,250 480,279" fill="#315d7a"/><text x="480" y="250" fill="#fff" stroke="none">Bucătărie</text>
+   </g>
+   <polygon points="330,175 385,153 430,174 375,198" fill="#47718e" stroke="#8eb5d5" stroke-width="2"/>
+   <text x="380" y="180" fill="#fff" font-family="system-ui" font-size="16" font-weight="700" text-anchor="middle">Hol</text>
+   <text x="380" y="370" fill="#9eb0c6" font-family="system-ui" font-size="14" text-anchor="middle">Schiță conceptuală – fără simboluri sau trasee de instalații</text>
+  </svg>
+ </div>
+ <h3>Explorează încăperile</h3>
+ <div class="grid">
+  <details class="topic"><summary><b>Living – camera de zi</b></summary><p>Este spațiul comun al locuinței. În documentație, verifică dacă denumirea și identificatorul încăperii sunt aceleași pe planul arhitectural și pe celelalte foi.</p><p><b>De reținut:</b> nu deduce funcții tehnice din mobilier sau din aspectul desenului.</p></details>
+  <details class="topic"><summary><b>Bucătărie</b></summary><p>Este o încăpere cu funcție distinctă. Citește notele și cerințele proiectului ca documente coordonate; nu presupune soluții pe baza unei imagini ilustrative.</p><p><b>De reținut:</b> orice neclaritate se transmite proiectantului.</p></details>
+  <details class="topic"><summary><b>Dormitorul 1 și dormitorul 2</b></summary><p>Compară denumirile, numerotarea și referințele dintre planșe. Dacă un document spune „Dormitor 1”, iar altul folosește „Camera 2”, verifică dacă este aceeași încăpere sau o neconcordanță.</p><p><b>De reținut:</b> identificatorii trebuie să fie consecvenți în tot dosarul.</p></details>
+  <details class="topic"><summary><b>Baie</b></summary><p>Verifică dacă încăperea este reprezentată și denumită consecvent în documentele arhitecturale și în notele proiectului. Condițiile speciale trebuie interpretate de proiectant.</p><p><b>De reținut:</b> o schiță didactică nu stabilește cerințe tehnice pentru încăperi.</p></details>
+  <details class="topic"><summary><b>Hol</b></summary><p>Holul face legătura între încăperi. Într-un set de planșe, urmărește continuitatea denumirilor și a referințelor, fără să deduci trasee de instalații.</p><p><b>De reținut:</b> verifică legenda, notele și revizia fiecărei foi.</p></details>
+ </div>
+ <h3>Exercițiu de citire a documentației</h3>
+ <details class="topic"><summary><b>1. Pe planul arhitectural apare „Dormitor 1”, iar pe altă foaie apare „Camera A”. Ce faci?</b></summary><p>Răspuns: verifici identificatorii și referințele. Dacă echivalența nu este clară, notezi neconcordanța și ceri clarificare.</p></details>
+ <details class="topic"><summary><b>2. O încăpere apare în vedere, dar lipsește din lista documentelor. Ce faci?</b></summary><p>Răspuns: verifici dacă există o foaie sau anexă lipsă și soliciți setul complet. Nu completezi prin presupuneri.</p></details>
+ <details class="topic"><summary><b>3. Poți folosi această schiță pentru a executa o instalație?</b></summary><p>Răspuns: nu. Este doar o ilustrație arhitecturală pentru învățarea orientării în documentație.</p></details>
+</div>
+
 <div class="panel" id="sampleProjectsWorkshopPlans">
 <div class="eyebrow">Atelier practic de interpretare · 3 dosare demonstrative</div>
 <h2>Proiecte-model explicate pagină cu pagină</h2>
