@@ -195,6 +195,22 @@
 <div class="topic"><b>3. Ce trebuie verificat când compari două perioade de consum?</b><div class="quizOptions"><button class="quizOption" data-eeq="2" data-choice="0">Perioada, unitățile și condițiile comparației</button><button class="quizOption" data-eeq="2" data-choice="1">Doar culoarea graficului</button></div><p id="eeq-feedback-2" class="muted" aria-live="polite"></p></div>
 <div class="topic"><b>4. Ce este o măsură sigură de eficiență?</b><div class="quizOptions"><button class="quizOption" data-eeq="3" data-choice="0">Modificarea instalației fără autorizare</button><button class="quizOption" data-eeq="3" data-choice="1">Alegerea echipamentelor eficiente și utilizarea responsabilă</button></div><p id="eeq-feedback-3" class="muted" aria-live="polite"></p></div>
 <p id="eeq-score" class="muted" aria-live="polite">Scor: 0 din 4.</p><button class="btn" id="eeq-reset" type="button">Reia testul</button>
+</div>
+<div class="panel" id="powerQualityModule" style="margin-top:18px">
+<div class="eyebrow">Nivel avansat · Calitatea energiei</div><h2>Noțiuni despre calitatea energiei electrice</h2>
+<p class="muted">Modul teoretic despre parametrii care descriu calitatea alimentării electrice și despre modul în care sunt interpretați în documentația de specialitate.</p>
+<div class="notice">Acest modul nu este un ghid de diagnostic sau de măsurare. Nu deschide tablouri, nu atinge instalații și nu încerca să verifici singur parametrii unei rețele. Evaluările reale sunt realizate de personal calificat cu echipamente adecvate.</div>
+<div class="topic"><h3>1. Tensiunea și frecvența</h3><p>Tensiunea și frecvența sunt parametri fundamentali ai alimentării. Abaterile față de valorile nominale pot afecta funcționarea echipamentelor. Limitele acceptabile depind de standardele și condițiile aplicabile.</p></div>
+<div class="topic"><h3>2. Întreruperi și variații</h3><p>O întrerupere reprezintă pierderea alimentării pentru o perioadă. Variațiile de tensiune pot fi de scurtă durată sau susținute. În rapoarte se consemnează durata, amploarea și contextul evenimentului.</p></div>
+<div class="topic"><h3>3. Armonici – explicație simplă</h3><p>Armonicile sunt componente ale unei forme de undă care au frecvențe multiple ale componentei fundamentale. Unele sarcini electronice pot contribui la distorsionarea formei de undă. Analiza se face prin metode și instrumente profesionale.</p></div>
+<div class="topic"><h3>4. Factorul de putere</h3><p>Factorul de putere descrie relația dintre puterea activă și puterea aparentă. În anumite condiții, un factor de putere redus poate însemna solicitări mai mari pentru aceeași putere activă utilă.</p></div>
+<div class="topic"><h3>5. Cum se citește un raport?</h3><p>Verifică perioada, punctul de evaluare, parametrii raportați, unitățile, limitele de referință, metoda folosită și concluziile specialistului. Nu trage concluzii dintr-un singur indicator izolat.</p></div>
+<h3>Test de recapitulare</h3>
+<div class="topic"><b>1. Ce descrie frecvența?</b><div class="quizOptions"><button class="quizOption" data-pqq="0" data-choice="0">Numărul de cicluri pe secundă</button><button class="quizOption" data-pqq="0" data-choice="1">Energia consumată într-o lună</button></div><p id="pqq-feedback-0" class="muted" aria-live="polite"></p></div>
+<div class="topic"><b>2. Ce sunt armonicile?</b><div class="quizOptions"><button class="quizOption" data-pqq="1" data-choice="0">Componente de frecvență multiple ale fundamentalei</button><button class="quizOption" data-pqq="1" data-choice="1">Tipuri de siguranțe</button></div><p id="pqq-feedback-1" class="muted" aria-live="polite"></p></div>
+<div class="topic"><b>3. Ce exprimă factorul de putere?</b><div class="quizOptions"><button class="quizOption" data-pqq="2" data-choice="0">Raportul dintre lungime și suprafață</button><button class="quizOption" data-pqq="2" data-choice="1">Relația dintre puterea activă și cea aparentă</button></div><p id="pqq-feedback-2" class="muted" aria-live="polite"></p></div>
+<div class="topic"><b>4. Cum interpretezi corect un raport de calitate?</b><div class="quizOptions"><button class="quizOption" data-pqq="3" data-choice="0">Analizezi perioada, metoda, parametrii și limitele de referință</button><button class="quizOption" data-pqq="3" data-choice="1">Te bazezi pe un singur număr fără context</button></div><p id="pqq-feedback-3" class="muted" aria-live="polite"></p></div>
+<p id="pqq-score" class="muted" aria-live="polite">Scor: 0 din 4.</p><button class="btn" id="pqq-reset" type="button">Reia testul</button>
 </div></section><section id="lab" class="view"><div class="sectionHead"><div><div class="eyebrow">Simulare teoretică</div><h2>Laborator virtual</h2></div></div><div class="panel"><p class="muted">Calculator pentru exerciții școlare, cu valori ipotetice. Nu reprezintă un instrument de proiectare sau verificare a unei instalații.</p><div class="calc"><label>Tensiune U (V)<input class="field" id="u" type="number" min="0" step="any" value="12"></label><label>Rezistență R (Ω)<input class="field" id="r" type="number" min="0.01" step="any" value="6"></label><label>Putere P (W)<input class="field" id="p" type="number" min="0" step="any" value="24"></label><label>Durată (ore)<input class="field" id="hours" type="number" min="0" step="any" value="2"></label></div><div class="result"><span class="muted">Rezultate teoretice U/R și P×t</span><br><b id="currentResult">I = 2 A</b><p id="energyResult" class="muted">Energie = 0,048 kWh</p></div><button class="btn primary" id="calculate">Calculează</button></div><div class="notice">Folosește doar ca exercițiu matematic. Nu conecta aparate, nu măsura circuite și nu aplica rezultatele unei instalații reale.</div></section>
 <section id="safety" class="view"><div class="sectionHead"><div><div class="eyebrow">Prioritatea numărul unu</div><h2>Siguranță electrică</h2></div></div><div class="panel"><h3>Reguli esențiale de prevenție</h3><ul><li>Nu atinge cabluri deteriorate, conductoare expuse sau echipamente electrice deschise.</li><li>Păstrează distanța față de zonele cu pericol electric și avertizează persoanele din apropiere.</li><li>Nu încerca reparații, montaj, măsurători sau intervenții asupra instalațiilor.</li><li>Anunță un adult responsabil și contactează un electrician autorizat.</li><li>În caz de urgență, îndepărtează-te în siguranță și solicită ajutorul serviciilor de urgență.</li></ul><div class="notice danger">Nu deschide tablouri electrice și nu manipula conductoare sau echipamente sub tensiune.</div></div></section>
 <section id="about" class="view"><div class="panel"><div class="eyebrow">ELECTRICIAN-EXPERT</div><h2>Despre platformă</h2><p class="muted">O platformă de învățare în limba română, cu materiale despre conceptele de bază ale electricității, simboluri, componente și siguranță.</p><p class="muted">Datele cursurilor sunt preluate din proiectul Supabase existent. Accesul la progresul personal necesită autentificare.</p><div class="notice">Platforma nu oferă autorizare profesională și nu înlocuiește normele oficiale, documentația tehnică sau personalul calificat.</div><p id="connectionState" class="muted">Se verifică conexiunea…</p></div></section>
@@ -315,6 +331,33 @@ function renderDocumentPractice(){
  }));
 }
 renderDocumentPractice();
+
+function initPowerQualityQuiz(){
+ const answers=[0,0,1,0],why=[
+ 'Frecvența este numărul de cicluri pe secundă și se exprimă în hertzi (Hz).',
+ 'Armonicile sunt componente cu frecvențe multiple ale frecvenței fundamentale.',
+ 'Factorul de putere leagă puterea activă de puterea aparentă.',
+ 'Un raport trebuie interpretat în context, cu metoda și limitele sale.'
+ ];
+ function reset(){
+  document.querySelectorAll('[data-pqq]').forEach(b=>{b.disabled=false;b.classList.remove('correct','wrong');});
+  for(let i=0;i<4;i++)$('pqq-feedback-'+i).textContent='';
+  $('pqq-score').textContent='Scor: 0 din 4.';
+ }
+ document.querySelectorAll('[data-pqq]').forEach(b=>b.addEventListener('click',()=>{
+  const n=Number(b.dataset.pqq),group=document.querySelectorAll('[data-pqq="'+n+'"]');
+  if(group[0].disabled)return;
+  const ok=Number(b.dataset.choice)===answers[n];
+  group.forEach(x=>{x.disabled=true;if(Number(x.dataset.choice)===answers[n])x.classList.add('correct');});
+  if(!ok)b.classList.add('wrong');
+  $('pqq-feedback-'+n).textContent=(ok?'Corect! ':'Răspunsul corect este evidențiat. ')+why[n];
+  const done=[0,1,2,3].filter(i=>document.querySelector('[data-pqq="'+i+'"]').disabled).length;
+  const score=[0,1,2,3].filter(i=>document.querySelector('[data-pqq="'+i+'"].correct')).length;
+  $('pqq-score').textContent='Scor: '+score+' din 4 · Completate: '+done+'/4.';
+ }));
+ $('pqq-reset').addEventListener('click',reset);
+}
+initPowerQualityQuiz();
 
 function initEnergyEfficiencyQuiz(){
  const answers=[0,1,0,1],why=[
