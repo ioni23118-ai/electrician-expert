@@ -26,7 +26,7 @@
 
 .srOnly{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .aiIntro{display:flex;align-items:center;gap:18px;margin-bottom:12px}.aiIntro h3{margin:0 0 6px}.aiIntro p{margin:0}.aiOrb{width:58px;height:58px;flex:0 0 58px;border-radius:18px;display:grid;place-items:center;font-size:28px;color:#ffdc91;background:radial-gradient(circle at 35% 25%,#245c88,#10243a 72%);border:1px solid #38618a;box-shadow:0 0 28px #168de433}
-.aiChatPanel{margin:14px 0}.aiChatTop{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}.aiMessages{min-height:190px;max-height:460px;overflow:auto;padding:16px 2px;display:flex;flex-direction:column;gap:12px}.aiWelcome{padding:20px;border:1px dashed #31506e;border-radius:14px;color:var(--muted)}.aiWelcome b{color:var(--text)}.aiWelcome p{margin:6px 0 0}.aiMessage{max-width:min(88%,760px);padding:13px 15px;border-radius:15px;white-space:pre-wrap;overflow-wrap:anywhere}.aiMessage.user{align-self:flex-end;background:#123c61;border:1px solid #28618d}.aiMessage.assistant{align-self:flex-start;background:#14243a;border:1px solid #2a405c}.aiMessage.error{border-color:#9c7735;color:#ffdda0}.aiMessage small{display:block;color:var(--muted);font-size:10px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px}.aiSuggestions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}.aiChip{background:#10243a;border:1px solid #31506e;color:#cfe7ff;border-radius:999px;padding:8px 12px;font-size:12px}.aiForm{display:grid;grid-template-columns:1fr auto;gap:9px;align-items:end}.aiForm textarea{width:100%;resize:vertical;min-height:52px;max-height:150px;border:1px solid #31506e;background:#091827;color:var(--text);border-radius:12px;padding:12px}.aiForm textarea:focus,.aiChip:focus-visible,.aiForm button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}.aiFoot{font-size:11px;margin-top:12px}.aiFeatureGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.aiChatPanel{margin:14px 0}.aiChatTop{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}.aiMessages{min-height:190px;max-height:460px;overflow:auto;padding:16px 2px;display:flex;flex-direction:column;gap:12px}.aiWelcome{padding:20px;border:1px dashed #31506e;border-radius:14px;color:var(--muted)}.aiWelcome b{color:var(--text)}.aiWelcome p{margin:6px 0 0}.aiMessage{max-width:min(88%,760px);padding:13px 15px;border-radius:15px;white-space:pre-wrap;overflow-wrap:anywhere}.aiMessage.user{align-self:flex-end;background:#123c61;border:1px solid #28618d}.aiMessage.assistant{align-self:flex-start;background:#14243a;border:1px solid #2a405c}.aiMessage.error{border-color:#9c7735;color:#ffdda0}.aiMessage small{display:block;color:var(--muted);font-size:10px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px}.aiResources{margin-top:12px;padding-top:10px;border-top:1px solid #31506e}.aiResources b{display:block;font-size:12px;margin-bottom:7px}.aiResourceLinks{display:flex;gap:8px;flex-wrap:wrap}.aiResourceLinks a{display:inline-flex;align-items:center;padding:8px 11px;border:1px solid #31506e;border-radius:10px;background:#0b1929;color:#cfe7ff;text-decoration:none;font-size:12px}.aiResourceLinks a:hover{border-color:var(--blue)}.aiResources small{display:block;color:var(--muted);margin-top:7px;font-size:10px}.aiSuggestions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}.aiChip{background:#10243a;border:1px solid #31506e;color:#cfe7ff;border-radius:999px;padding:8px 12px;font-size:12px}.aiForm{display:grid;grid-template-columns:1fr auto;gap:9px;align-items:end}.aiForm textarea{width:100%;resize:vertical;min-height:52px;max-height:150px;border:1px solid #31506e;background:#091827;color:var(--text);border-radius:12px;padding:12px}.aiForm textarea:focus,.aiChip:focus-visible,.aiForm button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}.aiFoot{font-size:11px;margin-top:12px}.aiFeatureGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:18px}.heroAside{display:none}.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.stat{padding:10px}.stat b{font-size:19px}.top{align-items:flex-start}.brand b{font-size:13px}.actions .btn{padding:8px 10px}.calc{grid-template-columns:1fr}.shell{padding-left:13px;padding-right:13px}.heroMain{padding:22px}.heroLogo{width:86px;height:86px;margin-bottom:12px}}
 </style></head>
 <body><div id="splash" role="status" aria-label="Se încarcă ELECTRICIAN-EXPERT"><div class="splashInner"><img class="splashLogo" src="./icon.svg" alt="Logo ELECTRICIAN-EXPERT"><div class="splashName">ELECTRICIAN-EXPERT</div><div class="splashSub">ÎNVĂȚARE • TEHNOLOGIE • SIGURANȚĂ</div></div></div><script>
@@ -664,13 +664,24 @@ $('authBtn').onclick=()=>$('authModal').classList.remove('hidden');$('closeAuth'
 $('signIn').onclick=async()=>{const {error}=await db.auth.signInWithPassword({email:$('authEmail').value,password:$('authPassword').value});$('authMessage').textContent=error?.message||'Autentificare reușită.';if(!error){await refreshUser();$('authModal').classList.add('hidden');}};
 // Profesorul AI: interfață publică; cheia furnizorului AI rămâne exclusiv în Edge Function.
 const aiConversation=[];
-function aiAddMessage(role,text,type=''){
+function aiAddMessage(role,text,type='',resourceQuery=''){
  const box=$('aiMessages');
  const welcome=box.querySelector('.aiWelcome');if(welcome)welcome.remove();
  const el=document.createElement('div');el.className='aiMessage '+role+(type?' '+type:'');
  const label=document.createElement('small');label.textContent=role==='user'?'Tu':'Profesorul AI';
  const body=document.createElement('div');body.textContent=text;
- el.append(label,body);box.append(el);box.scrollTop=box.scrollHeight;
+ el.append(label,body);
+ if(role==='assistant'&&!type&&resourceQuery){
+  const query=resourceQuery.slice(0,180);
+  const resources=document.createElement('div');resources.className='aiResources';
+  const heading=document.createElement('b');heading.textContent='Învață și vizual: fotografii și videoclipuri';
+  const links=document.createElement('div');links.className='aiResourceLinks';
+  const video=document.createElement('a');video.href='https://www.youtube.com/results?search_query='+encodeURIComponent(query+' explicație educațională fizică');video.target='_blank';video.rel='noopener noreferrer';video.textContent='▶ Caută videoclipuri';
+  const images=document.createElement('a');images.href='https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search='+encodeURIComponent(query+' electricitate educație');images.target='_blank';images.rel='noopener noreferrer';images.textContent='▧ Vezi fotografii și scheme';
+  const note=document.createElement('small');note.textContent='Se deschid rezultate externe. Verifică sursa și caracterul educațional al materialului.';
+  links.append(video,images);resources.append(heading,links,note);el.append(resources);
+ }
+ box.append(el);box.scrollTop=box.scrollHeight;
 }
 function aiLessonContext(question){
  const terms=String(question||'').toLocaleLowerCase('ro').split(/[^\p{L}\p{N}]+/u).filter(x=>x.length>3);
@@ -687,7 +698,7 @@ async function aiAsk(question){
   const data=await response.json().catch(()=>({}));
   if(!response.ok)throw new Error(data.error==='ai_not_configured'?'Profesorul AI nu este încă activat. Administratorul trebuie să configureze cheia furnizorului AI în Supabase.':(data.message||'Serviciul AI nu este disponibil momentan. Încearcă din nou mai târziu.'));
   const answer=String(data.answer||'Nu am putut formula un răspuns. Încearcă o întrebare mai precisă.');
-  aiAddMessage('assistant',answer);aiConversation.push({role:'assistant',content:answer});$('aiStatus').textContent='Răspuns generat · verifică informațiile în surse de încredere';
+  aiAddMessage('assistant',answer,'',q);aiConversation.push({role:'assistant',content:answer});$('aiStatus').textContent='Răspuns generat · verifică informațiile în surse de încredere';
  }catch(error){aiAddMessage('assistant',error.message||'A apărut o eroare. Încearcă din nou.', 'error');$('aiStatus').textContent='Serviciu indisponibil';}
  finally{$('aiSend').disabled=false;$('aiQuestion').focus();}
 }
