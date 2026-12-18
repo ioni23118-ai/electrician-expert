@@ -665,23 +665,31 @@ $('signIn').onclick=async()=>{const {error}=await db.auth.signInWithPassword({em
 // Profesorul AI: interfață publică; cheia furnizorului AI rămâne exclusiv în Edge Function.
 const aiConversation=[];
 function aiAddMessage(role,text,type='',resourceQuery=''){
- const box=$('aiMessages');
- const welcome=box.querySelector('.aiWelcome');if(welcome)welcome.remove();
+ const box=$('aiMessages'),welcome=box.querySelector('.aiWelcome');if(welcome)welcome.remove();
  const el=document.createElement('div');el.className='aiMessage '+role+(type?' '+type:'');
  const label=document.createElement('small');label.textContent=role==='user'?'Tu':'Profesorul AI';
- const body=document.createElement('div');body.textContent=text;
- el.append(label,body);
- if(role==='assistant'&&!type&&resourceQuery){
-  const query=resourceQuery.slice(0,180);
-  const resources=document.createElement('div');resources.className='aiResources';
-  const heading=document.createElement('b');heading.textContent='Învață și vizual: fotografii și videoclipuri';
-  const links=document.createElement('div');links.className='aiResourceLinks';
-  const video=document.createElement('a');video.href='https://www.youtube.com/results?search_query='+encodeURIComponent(query+' explicație educațională fizică');video.target='_blank';video.rel='noopener noreferrer';video.textContent='▶ Caută videoclipuri';
-  const images=document.createElement('a');images.href='https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search='+encodeURIComponent(query+' electricitate educație');images.target='_blank';images.rel='noopener noreferrer';images.textContent='▧ Vezi fotografii și scheme';
-  const note=document.createElement('small');note.textContent='Se deschid rezultate externe. Verifică sursa și caracterul educațional al materialului.';
-  links.append(video,images);resources.append(heading,links,note);el.append(resources);
- }
- box.append(el);box.scrollTop=box.scrollHeight;
+ const body=document.createElement('div');body.textContent=text;el.append(label,body);box.append(el);
+ if(role==='assistant'&&!type&&resourceQuery)aiLoadVisualResources(el,resourceQuery);
+ box.scrollTop=box.scrollHeight;
+}
+async function aiLoadVisualResources(message,question){
+ const query=String(question||'').slice(0,140),search=query+' electricitate fizică educație';
+ const panel=document.createElement('section');panel.className='aiResources';panel.style.cssText='margin-top:14px;padding-top:12px;border-top:1px solid var(--line)';
+ const heading=document.createElement('b');heading.textContent='Materiale vizuale pentru această lecție';panel.append(heading);
+ const status=document.createElement('p');status.textContent='Se caută imagini educaționale…';panel.append(status);message.append(panel);
+ const videoLink=document.createElement('a');videoLink.href='https://www.youtube.com/results?search_query='+encodeURIComponent(search+' explicație');videoLink.target='_blank';videoLink.rel='noopener noreferrer';videoLink.textContent='▶ Deschide videoclipuri relevante pe YouTube';videoLink.style.cssText='display:inline-block;margin:8px 10px 8px 0';panel.append(videoLink);
+ try{
+  const url='https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent(search)+'&gsrnamespace=6&gsrlimit=4&prop=imageinfo&iiprop=url&iiurlwidth=420&format=json&origin=*';
+  const res=await fetch(url);if(!res.ok)throw new Error('Image search unavailable');
+  const data=await res.json(),pages=Object.values(data.query?.pages||{}).filter(p=>p.imageinfo?.[0]?.thumburl);
+  status.textContent=pages.length?'Fotografii și scheme găsite:':'Nu am găsit imagini potrivite acum.';
+  if(pages.length){
+   const gallery=document.createElement('div');gallery.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:10px';
+   pages.forEach(p=>{const a=document.createElement('a');a.href=p.imageinfo[0].descriptionurl||p.imageinfo[0].url;a.target='_blank';a.rel='noopener noreferrer';a.style.cssText='display:block;color:inherit;font-size:12px';const img=document.createElement('img');img.src=p.imageinfo[0].thumburl;img.alt=p.title.replace(/^File:/,'');img.loading='lazy';img.style.cssText='width:100%;height:120px;object-fit:contain;background:var(--panel,#f4f4f4);border-radius:8px';const cap=document.createElement('span');cap.textContent=p.title.replace(/^File:/,'').slice(0,90);a.append(img,cap);gallery.append(a);});panel.append(gallery);
+  }
+  const note=document.createElement('small');note.textContent='Imagini: Wikimedia Commons. Videoclipurile se deschid în YouTube; verifică dacă sunt potrivite lecției.';panel.append(note);
+ }catch(err){status.textContent='Imaginile nu s-au putut încărca. Poți folosi căutarea video de mai sus.';}
+ $('aiMessages').scrollTop=$('aiMessages').scrollHeight;
 }
 function aiLessonContext(question){
  const terms=String(question||'').toLocaleLowerCase('ro').split(/[^\p{L}\p{N}]+/u).filter(x=>x.length>3);
