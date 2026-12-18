@@ -1215,8 +1215,7 @@ function initInteractive3D(){
   }else if(mode==='transformer'){
    const box=(x,y,z,sx,sy,sz,color)=>{let p=[[x-sx,y-sy,z-sz],[x+sx,y-sy,z-sz],[x+sx,y+sy,z-sz],[x-sx,y+sy,z-sz],[x-sx,y-sy,z+sz],[x+sx,y-sy,z+sz],[x+sx,y+sy,z+sz],[x-sx,y+sy,z+sz]];[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]].forEach(([a,b])=>line([p[a],p[b]],color,3));};
    box(0,0,0,.78,.95,.28,'#78bde8');box(0,0,0,.42,.62,.34,'#18314a');
-   for(let i=0;i<7;i++){let y=-.62+i*.2;ring('y',.58,0,'#f2bd58');}
-   for(let i=0;i<7;i++){let y=-.62+i*.2;line([[-.95,y,-.2],[-.95,y,.2]],'#f2bd58',4);line([[.95,y,-.2],[.95,y,.2]],'#ff8f79',4);}
+   for(let i=0;i<8;i++){let y=-.7+i*.2;for(const side of [-1,1]){let pts=[];for(let j=0;j<=48;j++){let t=j/48*Math.PI*2;pts.push([side*.83+.24*Math.cos(t),y,.34*Math.sin(t)]);}line(pts,side<0?'#f2bd58':'#ff8f79',3,true);}}
   }else{
    dot([0,0,0],'#f6c75c',13);
    for(let k=0;k<3;k++){let pts=[];for(let i=0;i<=120;i++){let t=i/120*Math.PI*2;let a=k*Math.PI/3;pts.push([1.05*Math.cos(t),.72*Math.sin(t)*Math.cos(a),.72*Math.sin(t)*Math.sin(a)]);}line(pts,['#4cbaff','#b28aff','#65d6b1'][k],2,true);for(let i=0;i<3;i++){let t=frame*.012+i*2.1+k*.8;dot([1.05*Math.cos(t),.72*Math.sin(t)*Math.cos(a),.72*Math.sin(t)*Math.sin(a)],'#f4d27a',5);}}
