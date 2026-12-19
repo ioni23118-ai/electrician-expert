@@ -1460,10 +1460,7 @@ function initInteractive3D(){
  function animate(){raf=requestAnimationFrame(animate);const t=clock.getElapsedTime();if(!paused){world.rotation.y+=.0015;animated.forEach(a=>{if(a.kind==='orbit'){const angle=t*a.speed+a.phase;a.object.position.set(a.radius*Math.cos(angle),0,a.radius*Math.sin(angle));}else if(a.kind==='glow'){a.object.material.opacity=.65+.25*Math.sin(t*2+a.phase);a.object.material.transparent=true;}else if(a.kind==='coil'){a.object.rotation.y=Math.sin(t+a.phase)*.025;}else if(a.kind==='flow'){a.object.material.opacity=.45+.45*Math.sin(t*2+a.phase);a.object.material.transparent=true;}});}controls.update();renderer.render(scene,camera);}
  select('electrons');resize();animate();
 }
-;
- if('ResizeObserver' in window)new ResizeObserver(resize).observe(canvas);else window.addEventListener('resize',resize);
- resize();select('electrons');
-}
+
 
 function initVirtualLab(){
  const updateOhm=()=>{
