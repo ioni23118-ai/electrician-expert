@@ -76,7 +76,7 @@ window.addEventListener('unhandledrejection',function(){
    <button class="btn" type="button" data-model="transformer">Transformator</button>
    <button class="btn" type="button" data-model="atoms">Structură atomică</button>
   </div>
-  <div class="model3d-stage"><canvas id="model3dCanvas" aria-label="Model 3D interactiv. Trage pentru rotire."></canvas><div class="model3d-hint">Trage pentru rotire · Pinch sau +/- pentru zoom</div></div>
+  <div class="model3d-stage"><canvas id="model3dCanvas" aria-label="Model 3D interactiv. Trage pentru rotire."></canvas><div class="model3d-hint">Trage pentru rotire · Gest de apropiere sau butoanele +/- pentru zoom</div></div>
   <div class="model3d-controls model3d-zoom"><button class="btn" id="model3dMinus" type="button" aria-label="Micșorează">−</button><button class="btn" id="model3dReset" type="button">Resetează vederea</button><button class="btn" id="model3dPlus" type="button" aria-label="Mărește">+</button><button class="btn" id="model3dPause" type="button">Pauză animație</button></div>
   <h3 id="model3dTitle">Electroni în mișcare</h3><p id="model3dDescription" class="muted">Model abstract care ilustrează deplasarea periodică a unor particule într-o reprezentare simplificată. Nu reprezintă un circuit real.</p>
   <div class="notice">Modelele explică idei științifice la nivel vizual. Nu sunt instrumente pentru proiectarea, conectarea sau testarea instalațiilor electrice.</div>
@@ -671,6 +671,8 @@ montaj sau intervenție.</li></ol></div></section>
 <section id="dictionary" class="view"><div class="sectionHead"><div><div class="eyebrow">Referință rapidă</div><h2>Dicționar tehnic</h2></div></div><div class="panel"><div class="searchrow"><input class="field" id="dict-search" placeholder="Caută termen, abreviere sau definiție…"><select class="field" id="dict-filter"><option value="">Toate categoriile</option><option>Mărimi</option><option>Componente</option><option>Sisteme</option><option>Documentație</option><option>Siguranță</option></select></div><div id="dict-list"></div><p id="dict-count" class="muted"></p></div></section></main><footer class="footer">ELECTRICIAN-EXPERT · Educație și responsabilitate</footer></div>
 <div id="authModal" class="hidden" style="position:fixed;inset:0;background:#000b;z-index:10;display:grid;place-items:center;padding:18px"><div class="panel" style="width:min(420px,100%);background:#101d2e"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Contul meu</h2><button class="btn" id="closeAuth">✕</button></div><p class="muted">Autentifică-te pentru a salva progresul lecțiilor.</p><input class="field" id="authEmail" type="email" placeholder="Adresa de e-mail" style="width:100%;margin:5px 0"><input class="field" id="authPassword" type="password" placeholder="Parola" style="width:100%;margin:5px 0"><input class="field" id="authName" placeholder="Nume afișat (la înregistrare)" style="width:100%;margin:5px 0"><div class="searchrow" style="margin-top:12px"><button class="btn primary" id="signIn">Intră în cont</button><button class="btn gold" id="signUp">Creează cont</button></div><button class="btn" id="signOut" style="margin-top:10px">Ieșire din cont</button><p id="authMessage" class="muted"></p></div></div>
 <script type="module">
+import * as THREE from 'https://esm.sh/three@0.160.0';
+import { OrbitControls } from 'https://esm.sh/three@0.160.0/examples/jsm/controls/OrbitControls.js';
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 const SUPABASE_URL='https://qqwcoasgagonxkrcxpds.supabase.co';
 const SUPABASE_KEY='sb_publishable_Ae4H-KOE6ZJy4xHjjJ4Pgg_FMNUZJbh';
@@ -1258,54 +1260,71 @@ $('dict-search').addEventListener('input',drawDict);$('dict-filter').addEventLis
 const wAnswers=[0,1,1],wDone=new Set(JSON.parse(localStorage.getItem('ee-work-done')||'[]'));function drawWork(){document.querySelectorAll('[data-wq]').forEach(b=>{let q=+b.dataset.wq,a=+b.dataset.wa;b.disabled=wDone.has(q);if(wDone.has(q)&&a===wAnswers[q])b.classList.add('correct');});$('work-score').textContent='Scor: '+wDone.size+' din 3.';}
 document.querySelectorAll('[data-wq]').forEach(b=>b.onclick=()=>{let q=+b.dataset.wq,a=+b.dataset.wa;if(wDone.has(q))return;if(a===wAnswers[q]){wDone.add(q);localStorage.setItem('ee-work-done',JSON.stringify([...wDone]));$('wf'+q).textContent=['Corect. Reviziile trebuie corelate.','Corect. Simbolul neexplicat trebuie clarificat.','Corect. Documentele coordonate trebuie să folosească identificări consecvente.'][q];}else $('wf'+q).textContent='Nu chiar. Alege varianta care consemnează neconcordanța și cere clarificare.';drawWork();renderAch();});
 $('work-reset').onclick=()=>{wDone.clear();localStorage.removeItem('ee-work-done');document.querySelectorAll('[data-wq]').forEach(b=>{b.disabled=false;b.classList.remove('correct','wrong');});[0,1,2].forEach(i=>$('wf'+i).textContent='');drawWork();renderAch();};drawWork();
-function renderAch(){let completed=progress.size,seen=JSON.parse(localStorage.getItem('ee-fc-seen')||'[]').length,ex=+localStorage.getItem('ee-ex-count')||0,best=+localStorage.getItem('ee-ex-best')||0;let a=[['Primii pași','Ai parcurs cel puțin o lecție.',completed>=1],['Cercetător','Ai parcurs 5 lecții.',completed>=5],['Curios','Ai văzut 6 flashcard-uri.',seen>=6],['Memorie excelentă','Ai văzut toate flashcard-urile.',seen>=12],['Examinat','Ai finalizat primul examen.',ex>=1],['Excelență','Ai obținut cel puțin 8/10.',best>=8],['Analist','Ai rezolvat atelierul complet.',wDone.size>=3]];$('ach-grid').innerHTML=a.map(x=>'<article class="course"><div style="font-size:27px">'+(x[2]?'🏅':'🔒')+'</div><h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p><span class="tag">'+(x[2]?'Deblocată':'În curs')+'</span></article>').join('');$('ach-summary').textContent=a.filter(x=>x[2]).length+' din '+a.length+' realizări deblocate.';}
-renderAch();
-
-
-function initInteractive3D(){
- const canvas=$('model3dCanvas');if(!canvas)return;
- const ctx=canvas.getContext('2d');let mode='electrons',rx=-.35,ry=.55,zoom=1,drag=false,lastX=0,lastY=0,paused=false,frame=0,raf=0;
- const info={
- electrons:['Electroni în mișcare','Model abstract care ilustrează deplasarea periodică a unor particule într-o reprezentare simplificată. Nu reprezintă un circuit real.'],
- magnetic:['Câmp magnetic','Liniile curbate sugerează forma conceptuală a unui câmp magnetic în jurul unui dipol.'],
- transformer:['Transformator','Model vizual al unui miez magnetic și al înfășurărilor, fără borne sau conexiuni.'],
- atoms:['Structură atomică','Reprezentare didactică a unui nucleu și a unor orbite electronice stilizate.']
- };
- const resize=()=>{const dpr=Math.min(devicePixelRatio||1,2),r=canvas.getBoundingClientRect();canvas.width=Math.max(1,Math.round(r.width*dpr));canvas.height=Math.max(1,Math.round(r.height*dpr));ctx.setTransform(dpr,0,0,dpr,0,0);};
- const project=p=>{let [x,y,z]=p,cy=Math.cos(ry),sy=Math.sin(ry),cx=Math.cos(rx),sx=Math.sin(rx);let x1=x*cy-z*sy,z1=x*sy+z*cy,y1=y*cx-z1*sx,z2=y*sx+z1*cx;let w=3.8/(3.8+z2);return [canvas.clientWidth/2+x1*w*canvas.clientWidth*.34*zoom,canvas.clientHeight/2+y1*w*canvas.clientHeight*.34*zoom,w];};
- const line=(pts,color='#62b9ff',width=2,close=false)=>{if(!pts.length)return;ctx.beginPath();pts.forEach((p,i)=>{const q=project(p);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);});if(close)ctx.closePath();ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();};
- const dot=(p,color='#f5c96b',r=6)=>{const q=project(p);ctx.beginPath();ctx.arc(q[0],q[1],Math.max(2,r*q[2]),0,Math.PI*2);ctx.fillStyle=color;ctx.shadowColor=color;ctx.shadowBlur=13;ctx.fill();ctx.shadowBlur=0;};
- const ring=(axis,r,phase=0,color='#4baeff')=>{let pts=[];for(let i=0;i<=100;i++){let t=i/100*Math.PI*2+phase;pts.push(axis==='y'?[r*Math.cos(t),r*.12*Math.sin(t),r*Math.sin(t)]:axis==='x'?[r*.12*Math.sin(t),r*Math.cos(t),r*Math.sin(t)]:[r*Math.cos(t),r*Math.sin(t),0]);}line(pts,color,2,true);};
- function draw(){
-  const w=canvas.clientWidth,h=canvas.clientHeight;ctx.clearRect(0,0,w,h);
-  ctx.strokeStyle='#24405c55';ctx.lineWidth=1;for(let i=1;i<8;i++){ctx.beginPath();ctx.ellipse(w/2,h/2,w*i/16,h*i/16,0,0,Math.PI*2);ctx.stroke();}
-  if(mode==='electrons'){
-   ring('z',1.05,0,'#316c9d');ring('z',.72,.6,'#316c9d');
-   for(let i=0;i<9;i++){let t=frame*.018+i*Math.PI*2/9;dot([1.05*Math.cos(t),.55*Math.sin(t),.55*Math.sin(t*2)],i%2?'#67d6ff':'#f5c96b',7);}
-   line([[-1.35,0,0],[1.35,0,0]],'#416b8d',2);
-  }else if(mode==='magnetic'){
-   for(let j=0;j<5;j++){let r=.45+j*.2,pts=[];for(let i=0;i<=140;i++){let t=i/140*Math.PI*2;pts.push([r*Math.cos(t),1.1*Math.sin(t),.18*Math.sin(2*t+j*.3)]);}line(pts,j%2?'#58b7ff':'#a17bff',2,true);}
-   dot([0,.62,0],'#ffcf70',10);dot([0,-.62,0],'#6ed2ff',10);
-  }else if(mode==='transformer'){
-   const box=(x,y,z,sx,sy,sz,color)=>{let p=[[x-sx,y-sy,z-sz],[x+sx,y-sy,z-sz],[x+sx,y+sy,z-sz],[x-sx,y+sy,z-sz],[x-sx,y-sy,z+sz],[x+sx,y-sy,z+sz],[x+sx,y+sy,z+sz],[x-sx,y+sy,z+sz]];[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]].forEach(([a,b])=>line([p[a],p[b]],color,3));};
-   box(0,0,0,.78,.95,.28,'#78bde8');box(0,0,0,.42,.62,.34,'#18314a');
-   for(let i=0;i<8;i++){let y=-.7+i*.2;for(const side of [-1,1]){let pts=[];for(let j=0;j<=48;j++){let t=j/48*Math.PI*2;pts.push([side*.83+.24*Math.cos(t),y,.34*Math.sin(t)]);}line(pts,side<0?'#f2bd58':'#ff8f79',3,true);}}
-  }else{
-   dot([0,0,0],'#f6c75c',13);
-   for(let k=0;k<3;k++){let pts=[];for(let i=0;i<=120;i++){let t=i/120*Math.PI*2;let a=k*Math.PI/3;pts.push([1.05*Math.cos(t),.72*Math.sin(t)*Math.cos(a),.72*Math.sin(t)*Math.sin(a)]);}line(pts,['#4cbaff','#b28aff','#65d6b1'][k],2,true);for(let i=0;i<3;i++){let t=frame*.012+i*2.1+k*.8;dot([1.05*Math.cos(t),.72*Math.sin(t)*Math.cos(a),.72*Math.sin(t)*Math.sin(a)],'#f4d27a',5);}}
-  }
-  if(!paused){frame++;raf=requestAnimationFrame(draw);}
+function renderAch(){let completed=progress.size,seen=JSON.parse(localStorage.getItem('ee-fc-seen')||'[]').length,ex=+localStorage.getItem('ee-ex-count')||0,best=+localStorage.getItem('ee-ex-best')||0;let a=[['Primii pași','Ai parcurs cel puțin o lecție.',completed>=1],['Cercetător','Ai parcurs 5 lecții.',completed>=5],['Curios','Ai văzut 6 flashcard-uri.',seen>=6],['Memorie excelentă','Ai văzut toate flashcard-urile.',seen>=12],['Examinat','Ai finalizat primul examen.',ex>=1],['Excelență','Ai obținut cel puțin 8/10.',best>=8],['Analist','Ai rezolvat atelierul complet.',wDone.size>=3]];$('ach-grid').innerHTML=a.map(x=>'<article class="course"><div style="font-size:27px">'+(x[2]?'🏅':'🔒')+'</div><h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p><span class="tag">'+(x[2]?'Deblocatfunction initInteractive3D(){
+ const stage=document.querySelector('.model3d-stage'),oldCanvas=$('model3dCanvas');if(!stage||!oldCanvas)return;
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+ renderer.setSize(stage.clientWidth,stage.clientHeight);
+ renderer.outputColorSpace=THREE.SRGBColorSpace;
+ renderer.domElement.id='model3dCanvas';renderer.domElement.setAttribute('aria-label','Model tridimensional interactiv. Trage pentru rotire și folosește gestul de apropiere pentru zoom.');
+ oldCanvas.replaceWith(renderer.domElement);
+ const scene=new THREE.Scene();scene.background=new THREE.Color(0x07111f);scene.fog=new THREE.Fog(0x07111f,10,24);
+ const camera=new THREE.PerspectiveCamera(42,stage.clientWidth/stage.clientHeight,.1,100);camera.position.set(4.4,3.2,6.4);
+ const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.07;controls.minDistance=2.8;controls.maxDistance=12;controls.target.set(0,0,0);
+ scene.add(new THREE.HemisphereLight(0xb8dcff,0x142238,2.1));
+ const keyLight=new THREE.DirectionalLight(0xffffff,2.3);keyLight.position.set(5,7,6);scene.add(keyLight);
+ const rimLight=new THREE.PointLight(0x248bff,24,15);rimLight.position.set(-4,2,-3);scene.add(rimLight);
+ const grid=new THREE.GridHelper(12,24,0x244566,0x132c43);grid.position.y=-1.55;scene.add(grid);
+ const world=new THREE.Group();scene.add(world);let active='electrons',paused=false,raf=0;
+ const mat=(color,metalness=.25,roughness=.38,emissive=0x000000)=>new THREE.MeshStandardMaterial({color,metalness,roughness,emissive,emissiveIntensity:.25});
+ const blue=mat(0x299de0,.55,.25),gold=mat(0xf2c35f,.45,.27),copper=mat(0xd87948,.72,.28),red=mat(0xf08072,.4,.3),dark=mat(0x294b68,.8,.28),white=mat(0xcce7ff,.2,.3);
+ const sphere=(parent,r,m,pos=[0,0,0])=>{const o=new THREE.Mesh(new THREE.SphereGeometry(r,32,24),m);o.position.set(...pos);parent.add(o);return o;};
+ const box=(parent,size,m,pos=[0,0,0])=>{const o=new THREE.Mesh(new THREE.BoxGeometry(...size),m);o.position.set(...pos);parent.add(o);return o;};
+ const tube=(parent,points,r,m,closed=false)=>{const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)),closed,'catmullrom',.35);const mesh=new THREE.Mesh(new THREE.TubeGeometry(curve,Math.max(80,points.length*3),r,8,closed),m);parent.add(mesh);return mesh;};
+ const torus=(parent,r,tubeRadius,m,rotation=[0,0,0],pos=[0,0,0])=>{const o=new THREE.Mesh(new THREE.TorusGeometry(r,tubeRadius,12,100),m);o.rotation.set(...rotation);o.position.set(...pos);parent.add(o);return o;};
+ const animated=[];
+ function clearWorld(){while(world.children.length){const o=world.children.pop();o.traverse?.(n=>{n.geometry?.dispose?.();});}}
+ function electronsModel(){
+  const nucleus=new THREE.Group();world.add(nucleus);sphere(nucleus,.38,gold);
+  for(let i=0;i<3;i++){const orbit=new THREE.Group();orbit.rotation.set(.45+i*.55,.3+i*.75,.25+i*.3);world.add(orbit);torus(orbit,1.18,.018,mat(0x3e9ddd,.2,.4,0x092d55));const e=sphere(orbit,.105,i%2?blue:gold,[1.18,0,0]);animated.push({object:e,kind:'orbit',speed:1.1+i*.38,phase:i*2.1,radius:1.18});}
+  for(let i=0;i<6;i++){const a=i*Math.PI/3;sphere(world,.09,i%2?blue:gold,[.48*Math.cos(a),.48*Math.sin(a),.12*Math.sin(a*2)]);}
  }
- const select=m=>{mode=m;document.querySelectorAll('[data-model]').forEach(b=>{b.classList.toggle('primary',b.dataset.model===m);});$('model3dTitle').textContent=info[m][0];$('model3dDescription').textContent=info[m][1];cancelAnimationFrame(raf);draw();};
- canvas.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId);});
- canvas.addEventListener('pointermove',e=>{if(!drag)return;ry+=(e.clientX-lastX)*.009;rx+=(e.clientY-lastY)*.009;lastX=e.clientX;lastY=e.clientY;if(paused)draw();});
- ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>canvas.addEventListener(ev,()=>drag=false));
- canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.55,Math.min(1.9,zoom*(e.deltaY>0?.92:1.08)));if(paused)draw();},{passive:false});
+ function magneticModel(){
+  sphere(world,.2,red,[0,.72,0]);sphere(world,.2,blue,[0,-.72,0]);
+  for(let j=0;j<7;j++){const radius=.42+j*.16,points=[];for(let i=0;i<=180;i++){const t=i/180*Math.PI*2;const z=.62*Math.sin(t),x=radius*Math.cos(t)*(1+.18*Math.cos(t)),y=radius*.85*Math.sin(t);points.push([x,y,z]);}const loop=tube(world,points,.018,j%2?blue:mat(0x9c83f6));animated.push({object:loop,kind:'glow',phase:j*.8});}
+  const axis=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,2.25,16),white);world.add(axis);
+ }
+ function transformerModel(){
+  // Miez magnetic stilizat, desenat ca un cadru volumetric deschis.
+  box(world,[.48,2.15,.62],dark,[-.9,0,0]);box(world,[.48,2.15,.62],dark,[.9,0,0]);box(world,[2.25,.48,.62],dark,[0,1.0,0]);box(world,[2.25,.48,.62],dark,[0,-1.0,0]);
+  for(let side of [-1,1])for(let i=0;i<9;i++){const y=-.78+i*.195;const coil=torus(world,.42,.055,side<0?copper:red,[Math.PI/2,0,0],[side*.9,y,.0]);coil.scale.set(1,1.2,1);animated.push({object:coil,kind:'coil',phase:i*.18});}
+  for(let i=0;i<5;i++){const x=-.3+i*.15;const flow=tube(world,[[x,-1.48,.55],[x+.08,-.8,.55],[x-.08,0,.55],[x+.08,.8,.55],[x,1.48,.55]],.012,gold);animated.push({object:flow,kind:'flow',phase:i});}
+ }
+ function atomsModel(){
+  const nucleus=new THREE.Group();world.add(nucleus);
+  for(let i=0;i<11;i++){const a=i*2.4,z=(i%4-1.5)*.13; sphere(nucleus,.16,i%2?blue:gold,[.28*Math.cos(a),.28*Math.sin(a),z]);}
+  for(let k=0;k<3;k++){const orbit=new THREE.Group();orbit.rotation.set(.45+k*.55,.35+k*.82,.2+k*.4);world.add(orbit);torus(orbit,.82+k*.32,.014,mat([0x55b7ff,0x9b83ef,0x55d2a1][k]));const e=sphere(orbit,.09,white,[.82+k*.32,0,0]);animated.push({object:e,kind:'orbit',speed:1.25+k*.3,phase:k*1.6,radius:.82+k*.32});}
+ }
+ const models={electrons:electronsModel,magnetic:magneticModel,transformer:transformerModel,atoms:atomsModel};
+ const info={
+ electrons:['Electroni în mișcare','Model 3D interactiv: particule stilizate pe orbite conceptuale. Nu reprezintă un circuit sau traiectorii fizice exacte.'],
+ magnetic:['Câmp magnetic','Reprezentare tridimensională conceptuală a liniilor de câmp în jurul unui dipol.'],
+ transformer:['Transformator','Model 3D educațional cu miez și înfășurări stilizate. Nu indică borne sau conexiuni de realizare.'],
+ atoms:['Structură atomică','Model atomic didactic cu nucleu și învelișuri electronice stilizate; nu este la scară.']
+ };
+ function select(mode){active=mode;clearWorld();animated.length=0;models[mode]();document.querySelectorAll('[data-model]').forEach(b=>b.classList.toggle('primary',b.dataset.model===mode));$('model3dTitle').textContent=info[mode][0];$('model3dDescription').textContent=info[mode][1];}
  document.querySelectorAll('[data-model]').forEach(b=>b.addEventListener('click',()=>select(b.dataset.model)));
- $('model3dMinus').onclick=()=>{zoom=Math.max(.55,zoom-.12);if(paused)draw();};
- $('model3dPlus').onclick=()=>{zoom=Math.min(1.9,zoom+.12);if(paused)draw();};
- $('model3dReset').onclick=()=>{rx=-.35;ry=.55;zoom=1;if(paused)draw();};
- $('model3dPause').onclick=()=>{paused=!paused;$('model3dPause').textContent=paused?'Pornește animația':'Pauză animație';if(!paused){cancelAnimationFrame(raf);draw();}else cancelAnimationFrame(raf);};
+ $('model3dMinus').onclick=()=>{camera.position.multiplyScalar(1.12);controls.update();};
+ $('model3dPlus').onclick=()=>{camera.position.multiplyScalar(.89);controls.update();};
+ $('model3dReset').onclick=()=>{camera.position.set(4.4,3.2,6.4);controls.target.set(0,0,0);controls.update();};
+ $('model3dPause').onclick=()=>{paused=!paused;$('model3dPause').textContent=paused?'Pornește animația':'Pauză animație';};
+ function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+ if('ResizeObserver' in window)new ResizeObserver(resize).observe(stage);else window.addEventListener('resize',resize);
+ const clock=new THREE.Clock();
+ function animate(){raf=requestAnimationFrame(animate);const t=clock.getElapsedTime();if(!paused){world.rotation.y+=.0015;animated.forEach(a=>{if(a.kind==='orbit'){const angle=t*a.speed+a.phase;a.object.position.set(a.radius*Math.cos(angle),0,a.radius*Math.sin(angle));}else if(a.kind==='glow'){a.object.material.opacity=.65+.25*Math.sin(t*2+a.phase);a.object.material.transparent=true;}else if(a.kind==='coil'){a.object.rotation.y=Math.sin(t+a.phase)*.025;}else if(a.kind==='flow'){a.object.material.opacity=.45+.45*Math.sin(t*2+a.phase);a.object.material.transparent=true;}});}controls.update();renderer.render(scene,camera);}
+ select('electrons');resize();animate();
+}
+;
  if('ResizeObserver' in window)new ResizeObserver(resize).observe(canvas);else window.addEventListener('resize',resize);
  resize();select('electrons');
 }
