@@ -770,6 +770,8 @@ async function aiAsk(question){
  finally{$('aiSend').disabled=false;$('aiQuestion').focus();}
 }
 $('aiForm').addEventListener('submit',e=>{e.preventDefault();aiAsk($('aiQuestion').value);});
+$('aiQuestion').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();if(!$('aiSend').disabled)$('aiForm').requestSubmit();}});
+$('aiQuestion').addEventListener('input',()=>{const field=$('aiQuestion');field.style.height='auto';field.style.height=Math.min(field.scrollHeight,130)+'px';});
 $('aiClear').addEventListener('click',()=>{aiConversation.length=0;$('aiMessages').innerHTML='<div class="aiWelcome"><b>Conversație nouă</b><p>Ce ai vrea să înveți astăzi?</p></div>';$('aiStatus').textContent='Pregătit pentru întrebări';});
 document.querySelectorAll('[data-ai-prompt]').forEach(b=>b.addEventListener('click',()=>aiAsk(b.dataset.aiPrompt)));
 $('signUp').onclick=async()=>{const email=$('authEmail').value,password=$('authPassword').value,name=$('authName').value.trim();if(!name){$('authMessage').textContent='Completează numele afișat.';return;}const {data,error}=await db.auth.signUp({email,password,options:{data:{display_name:name}}});if(error){$('authMessage').textContent=error.message;return;}if(data.user&&data.session){const {error:pe}=await db.from('profiles').upsert({id:data.user.id,display_name:name});if(pe)$('authMessage').textContent='Cont creat; profilul nu a putut fi salvat: '+pe.message;else $('authMessage').textContent='Cont creat cu succes.';}else $('authMessage').textContent='Verifică e-mailul pentru confirmarea contului.';await refreshUser();};
