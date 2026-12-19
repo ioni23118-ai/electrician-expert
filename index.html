@@ -697,7 +697,7 @@ async function loadProgress(){
  $('progressList').innerHTML=done.length?done.map(l=>'<article class="lesson"><div><b>'+esc(l.title)+'</b><div class="muted">Lecție finalizată · '+esc(courses.find(c=>c.id===l.course_id)?.title||'Curs')+'</div></div><span class="tag">✓ Finalizată</span></article>').join(''):'<div class="empty">Încă nu ai finalizat nicio lecție. Deschide un curs și marchează lecțiile parcurse.</div>';
  if(typeof renderAch==='function')renderAch();
 }
-async function refreshUser(){const {data}=await db.auth.getSession();user=data.session?.user||null;$('userLabel').textContent=user?(user.email||'Conectat'):'Vizitator';$('authBtn').textContent=user?'Contul meu':'Autentificare';await loadProgress();}
+async function refreshUser(){const {data}=await db.auth.getSession();user=data.session?.user||null;$('userLabel').textContent=user?(user.email||'Conectat'):'Vizitator';$('authBtn').textContent=user?'Contul meu':'Autentificare';await loadProgress();await loadVideoProgress();}
 $('authBtn').onclick=()=>$('authModal').classList.remove('hidden');$('closeAuth').onclick=()=>$('authModal').classList.add('hidden');
 $('signIn').onclick=async()=>{const {error}=await db.auth.signInWithPassword({email:$('authEmail').value,password:$('authPassword').value});$('authMessage').textContent=error?.message||'Autentificare reușită.';if(!error){await refreshUser();$('authModal').classList.add('hidden');}};
 // Profesorul AI: interfață publică; cheia furnizorului AI rămâne exclusiv în Edge Function.
@@ -828,22 +828,58 @@ const beginnerVideoQuizzes={
 'intermediate-plan':{q:'Ce arată în principal un plan de amplasare?',a:['Poziționarea elementelor în spațiul reprezentat','Doar valorile curentului','Doar lista de materiale'],ok:0,why:'Planul arată poziții în spațiu; schema reprezintă relații și funcții electrice.'},
 'intermediate-documentation':{q:'Ce faci dacă două documente au revizii diferite?',a:['Semnalezi diferența și verifici versiunea aprobată','Alegi documentul care pare mai simplu','Combini informațiile fără verificare'],ok:0,why:'Versiunea aplicabilă trebuie confirmată de persoanele responsabile.'}
 };
+const videoWatched=new Set(),videoQuizPassed=new Set();
+function videoIsWatched(id){return user?videoWatched.has(id):localStorage.getItem('ee-video-'+id)==='1';}
+function videoIsQuizPassed(id){return user?videoQuizPassed.has(id):localStorage.getItem('ee-video-quiz-'+id)==='1';}
+async function setVideoProgress(id,field,value){
+ const watched=field==='watched'?value:videoIsWatched(id);
+ const quizPassed=field==='quiz_passed'?value:videoIsQuizPassed(id);
+ if(user){
+  if(field==='watched'){value?videoWatched.add(id):videoWatched.delete(id);}
+  if(field==='quiz_passed'){value?videoQuizPassed.add(id):videoQuizPassed.delete(id);}
+  const {error}=await db.from('video_progress').upsert({user_id:user.id,video_id:id,watched,quiz_passed:quizPassed,updated_at:new Date().toISOString()},{onConflict:'user_id,video_id'});
+  if(error){$('videoProgress').textContent='Progresul nu s-a putut sincroniza: '+error.message;return;}
+ }else{
+  localStorage.setItem('ee-video-'+id,watched?'1':'0');
+  localStorage.setItem('ee-video-quiz-'+id,quizPassed?'1':'0');
+ }
+ updateVideoProgress();
+}
+async function loadVideoProgress(){
+ videoWatched.clear();videoQuizPassed.clear();
+ if(user){
+  const {data,error}=await db.from('video_progress').select('video_id,watched,quiz_passed').eq('user_id',user.id);
+  if(error){$('videoProgress').textContent='Progresul video nu s-a putut încărca din cont: '+error.message;renderVideoLibrary();return;}
+  (data||[]).forEach(row=>{if(row.watched)videoWatched.add(row.video_id);if(row.quiz_passed)videoQuizPassed.add(row.video_id);});
+  const legacy=videoLessons.filter(v=>localStorage.getItem('ee-video-'+v.id)==='1'||localStorage.getItem('ee-video-quiz-'+v.id)==='1');
+  for(const v of legacy){
+   if(!videoWatched.has(v.id)&&localStorage.getItem('ee-video-'+v.id)==='1')videoWatched.add(v.id);
+   if(!videoQuizPassed.has(v.id)&&localStorage.getItem('ee-video-quiz-'+v.id)==='1')videoQuizPassed.add(v.id);
+  }
+  if(legacy.length){
+   const rows=legacy.map(v=>({user_id:user.id,video_id:v.id,watched:videoWatched.has(v.id),quiz_passed:videoQuizPassed.has(v.id)}));
+   const {error:saveError}=await db.from('video_progress').upsert(rows,{onConflict:'user_id,video_id'});
+   if(saveError)console.warn('Nu s-a putut migra progresul video local:',saveError.message);
+  }
+ }
+ renderVideoLibrary();
+}
 function renderVideoLibrary(){
  const q=($('videoSearch')?.value||'').toLocaleLowerCase('ro'),level=$('videoLevel')?.value||'';
  const items=videoLessons.filter(v=>(!level||v.level===level)&&(!q||(v.title+' '+v.desc+' '+v.source).toLocaleLowerCase('ro').includes(q)));
- $('videoList').innerHTML=items.map(v=>'<article class="course"><span class="tag">'+esc(v.level)+'</span><h3>'+esc(v.title)+'</h3><p>'+esc(v.desc)+'</p><p class="muted" style="font-size:12px">'+esc(v.source)+'</p>'+(v.embed?'<iframe class="videoFrame" src="https://www.youtube-nocookie.com/embed/'+v.embed+'" title="'+esc(v.title)+'" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><a class="btn primary" href="'+esc(v.url)+'" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none">Dacă videoclipul nu pornește, deschide pe YouTube ↗</a>':'<a class="btn primary" href="'+esc(v.url)+'" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none">Deschide lecția video ↗</a>')+(beginnerVideoQuizzes[v.id]?'<div class="notice"><b>Verifică ce ai înțeles</b><p>'+esc(beginnerVideoQuizzes[v.id].q)+'</p>'+beginnerVideoQuizzes[v.id].a.map((a,j)=>'<button class="quizOption" type="button" data-video-q="'+v.id+'" data-video-a="'+j+'" '+(localStorage.getItem('ee-video-quiz-'+v.id)==='1'?'disabled':'')+'>'+esc(a)+'</button>').join('')+'<p class="muted" id="video-feedback-'+v.id+'" aria-live="polite">'+(localStorage.getItem('ee-video-quiz-'+v.id)==='1'?'✓ Test trecut. '+esc(beginnerVideoQuizzes[v.id].why):'')+'</p></div>':'')+'<label style="display:flex;gap:9px;align-items:center;margin-top:12px"><input type="checkbox" data-video-done="'+v.id+'"> Marchează ca parcursă</label></article>').join('')||'<div class="empty">Nu am găsit cursuri pentru căutarea aceasta.</div>';
- document.querySelectorAll('[data-video-q]').forEach(b=>b.addEventListener('click',()=>{
+ $('videoList').innerHTML=items.map(v=>'<article class="course"><span class="tag">'+esc(v.level)+'</span><h3>'+esc(v.title)+'</h3><p>'+esc(v.desc)+'</p><p class="muted" style="font-size:12px">'+esc(v.source)+'</p>'+(v.embed?'<iframe class="videoFrame" src="https://www.youtube-nocookie.com/embed/'+v.embed+'" title="'+esc(v.title)+'" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><a class="btn primary" href="'+esc(v.url)+'" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none">Dacă videoclipul nu pornește, deschide pe YouTube ↗</a>':'<a class="btn primary" href="'+esc(v.url)+'" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none">Deschide lecția video ↗</a>')+(beginnerVideoQuizzes[v.id]?'<div class="notice"><b>Verifică ce ai înțeles</b><p>'+esc(beginnerVideoQuizzes[v.id].q)+'</p>'+beginnerVideoQuizzes[v.id].a.map((a,j)=>'<button class="quizOption" type="button" data-video-q="'+v.id+'" data-video-a="'+j+'" '+(videoIsQuizPassed(v.id)?'disabled':'')+'>'+esc(a)+'</button>').join('')+'<p class="muted" id="video-feedback-'+v.id+'" aria-live="polite">'+(videoIsQuizPassed(v.id)?'✓ Test trecut. '+esc(beginnerVideoQuizzes[v.id].why):'')+'</p></div>':'')+'<label style="display:flex;gap:9px;align-items:center;margin-top:12px"><input type="checkbox" data-video-done="'+v.id+'"> Marchează ca parcursă</label></article>').join('')||'<div class="empty">Nu am găsit cursuri pentru căutarea aceasta.</div>';
+ document.querySelectorAll('[data-video-q]').forEach(b=>b.addEventListener('click',async()=>{
   const id=b.dataset.videoQ,q=beginnerVideoQuizzes[id],choice=Number(b.dataset.videoA),correct=choice===q.ok;
   document.querySelectorAll('[data-video-q="'+id+'"]').forEach(x=>{x.disabled=true;x.classList.toggle('correct',Number(x.dataset.videoA)===q.ok);if(x===b&&!correct)x.classList.add('wrong');});
   const feedback=$('video-feedback-'+id);
   if(feedback)feedback.textContent=(correct?'Corect! ':'Răspunsul corect este evidențiat. ')+q.why;
-  if(correct)localStorage.setItem('ee-video-quiz-'+id,'1');
+  if(correct)await setVideoProgress(id,'quiz_passed',true);
   updateVideoProgress();
  }));
- document.querySelectorAll('[data-video-done]').forEach(c=>{c.checked=localStorage.getItem('ee-video-'+c.dataset.videoDone)==='1';c.onchange=()=>{localStorage.setItem('ee-video-'+c.dataset.videoDone,c.checked?'1':'0');updateVideoProgress();};});
+ document.querySelectorAll('[data-video-done]').forEach(input=>{input.checked=videoIsWatched(input.dataset.videoDone);input.onchange=()=>setVideoProgress(input.dataset.videoDone,'watched',input.checked);});
  updateVideoProgress();
 }
-function updateVideoProgress(){const all=videoLessons.map(v=>v.id);const n=all.filter(id=>localStorage.getItem('ee-video-'+id)==='1').length;const tests=Object.keys(beginnerVideoQuizzes),passed=tests.filter(id=>localStorage.getItem('ee-video-quiz-'+id)==='1').length;$('videoProgress').textContent='Progres: '+n+' din '+all.length+' lecții urmărite · teste video: '+passed+' din '+tests.length+' trecute.';}
+function updateVideoProgress(){const all=videoLessons.map(v=>v.id);const n=all.filter(videoIsWatched).length;const tests=Object.keys(beginnerVideoQuizzes),passed=tests.filter(videoIsQuizPassed).length;$('videoProgress').textContent='Progres: '+n+' din '+all.length+' lecții urmărite · teste video: '+passed+' din '+tests.length+' trecute.'+(user?' · sincronizat cu contul':' · salvat pe acest dispozitiv');}
 $('videoSearch').addEventListener('input',renderVideoLibrary);$('videoLevel').addEventListener('change',renderVideoLibrary);renderVideoLibrary();
 
 
