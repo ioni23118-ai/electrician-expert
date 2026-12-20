@@ -166,7 +166,7 @@
 .plans-check{padding:14px;border:1px solid #47708b;border-radius:12px;background:#102238;margin-top:14px}
 .plans-check button{margin:5px 6px 0 0}
 @media(max-width:650px){.plans-doc-example{grid-template-columns:1fr}.plans-doc-sheet{min-height:170px}}
-\n.aiUploadRow{max-width:800px;margin:0 auto 8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.aiAttachButton{border:1px solid #315b7c;background:#102b43;color:#d8edff;border-radius:10px;padding:8px 12px;font-size:12px}.aiAttachButton:hover{border-color:#69bfff}.aiUploadHint{font-size:10px;color:var(--muted)}.aiImagePreview{max-width:800px;margin:0 auto 8px;padding:8px;display:flex;align-items:center;gap:10px;border:1px solid #31506e;border-radius:12px;background:#0c1c2d;font-size:11px;color:#cfe7ff}.aiImagePreview[hidden]{display:none}.aiImagePreview img{width:54px;height:54px;object-fit:cover;border-radius:8px}.aiImagePreview span{flex:1;overflow-wrap:anywhere}.aiImagePreview button{border:0;background:transparent;color:#ffd0bd;font-size:22px}.aiMessage.user img.aiAttachedThumb{display:block;max-width:min(260px,100%);max-height:190px;object-fit:contain;margin-top:8px;border-radius:10px;border:1px solid #31506e}\n</style></head>
+\n.aiUploadRow{max-width:800px;margin:0 auto 8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.aiAttachButton{border:1px solid #315b7c;background:#102b43;color:#d8edff;border-radius:10px;padding:8px 12px;font-size:12px}.aiAttachButton:hover{border-color:#69bfff}.aiUploadHint{font-size:10px;color:var(--muted)}.aiImagePreview{max-width:800px;margin:0 auto 8px;padding:8px;display:flex;align-items:center;gap:10px;border:1px solid #31506e;border-radius:12px;background:#0c1c2d;font-size:11px;color:#cfe7ff}.aiImagePreview[hidden]{display:none}.aiImagePreview img{width:54px;height:54px;object-fit:cover;border-radius:8px}.aiImagePreview span{flex:1;overflow-wrap:anywhere}.aiImagePreview button{border:0;background:transparent;color:#ffd0bd;font-size:22px}.aiMessage.user img.aiAttachedThumb{display:block;max-width:min(260px,100%);max-height:190px;object-fit:contain;margin-top:8px;border-radius:10px;border:1px solid #31506e}\n\n.photo-lightbox{width:min(96vw,1500px);max-width:none;max-height:94vh;padding:14px;border:1px solid #46617e;border-radius:18px;background:#07111f;color:var(--text);box-shadow:0 24px 80px #000b}.photo-lightbox::backdrop{background:#020711e8;backdrop-filter:blur(5px)}.photo-lightbox-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}.photo-lightbox-actions{display:flex;gap:7px;flex-wrap:wrap}.photo-lightbox-stage{height:min(76vh,850px);overflow:auto;display:grid;place-items:center;background:#030914;border-radius:12px;touch-action:pan-x pan-y}.photo-lightbox-stage img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;transform-origin:center;transition:transform .16s ease}.photo-lightbox-hint{margin:10px 3px 2px;color:var(--muted);font-size:12px}.real-project-card>a:first-child{cursor:zoom-in}.real-project-card>a:first-child::after{content:'⌕ Mărește fotografia';position:absolute;right:10px;bottom:10px;padding:6px 9px;border-radius:8px;background:#06101ddd;color:#fff;font-size:11px}.real-project-card>a:first-child{position:relative}\n</style></head>
 <body><div id="splash" role="status" aria-label="Se încarcă ELECTRICIAN-EXPERT"><div class="splashInner"><img class="splashLogo" src="./icon.svg" alt="Logo ELECTRICIAN-EXPERT"><div class="splashName">ELECTRICIAN-EXPERT</div><div class="splashSub">ÎNVĂȚARE • TEHNOLOGIE • SIGURANȚĂ</div></div></div><script>
 /* Ecranul de pornire nu trebuie să depindă de încărcarea bibliotecilor externe. */
 window.setTimeout(function(){
@@ -2426,6 +2426,41 @@ await loadData();await refreshUser();await loadQuiz();
     :'Nu ghici sensul simbolurilor. Verifică legenda și cere clarificare dacă informația lipsește.';
   });
  });
+})();
+</script>
+
+<dialog id="photoLightbox" class="photo-lightbox" aria-label="Vizualizator fotografie proiect">
+ <div class="photo-lightbox-bar"><span id="photoLightboxCaption">Fotografie proiect</span><div class="photo-lightbox-actions"><button type="button" class="btn" id="photoZoomOut" aria-label="Micșorează fotografia">−</button><button type="button" class="btn" id="photoZoomReset">100%</button><button type="button" class="btn" id="photoZoomIn" aria-label="Mărește fotografia">+</button><button type="button" class="btn gold" id="photoLightboxClose">Închide ✕</button></div></div>
+ <div class="photo-lightbox-stage"><img id="photoLightboxImage" alt=""></div>
+ <p class="photo-lightbox-hint">Poți mări fotografia cu butoanele sau cu gestul de zoom pe ecran tactil. Sursa și licența rămân disponibile în cardul proiectului.</p>
+</dialog>
+
+<script>
+(function(){
+ const dialog=document.getElementById('photoLightbox');
+ const image=document.getElementById('photoLightboxImage');
+ const caption=document.getElementById('photoLightboxCaption');
+ const stage=dialog&&dialog.querySelector('.photo-lightbox-stage');
+ const zoomIn=document.getElementById('photoZoomIn'),zoomOut=document.getElementById('photoZoomOut'),zoomReset=document.getElementById('photoZoomReset');
+ if(!dialog||!image||!stage)return;
+ let scale=1;
+ function applyZoom(){image.style.transform='scale('+scale+')';zoomReset.textContent=Math.round(scale*100)+'%';}
+ function setScale(next){scale=Math.max(1,Math.min(4,next));applyZoom();}
+ document.querySelectorAll('.real-project-card>a:first-child').forEach(link=>{
+  link.addEventListener('click',event=>{
+   const photo=link.querySelector('img');if(!photo)return;
+   event.preventDefault();image.src=photo.currentSrc||photo.src;image.alt=photo.alt||'Fotografie proiect electric';
+   const title=link.closest('.real-project-card')?.querySelector('h3')?.textContent||'Fotografie proiect';
+   caption.textContent=title;scale=1;applyZoom();stage.scrollTop=0;stage.scrollLeft=0;
+   if(typeof dialog.showModal==='function')dialog.showModal();else window.open(image.src,'_blank','noopener');
+  });
+ });
+ zoomIn.addEventListener('click',()=>setScale(scale+.25));
+ zoomOut.addEventListener('click',()=>setScale(scale-.25));
+ zoomReset.addEventListener('click',()=>setScale(1));
+ document.getElementById('photoLightboxClose').addEventListener('click',()=>dialog.close());
+ dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
+ dialog.addEventListener('close',()=>{image.removeAttribute('src');});
 })();
 </script>
 </body></html>
