@@ -175,25 +175,62 @@ window.filterFeatureTiles=function(query){var q=String(query||'').trim().toLocal
 <nav class="nav" aria-label="Navigare"><button data-view="model3d">◈ Modele 3D</button><button data-view="babylonStudio">✧ Studio 3D Pro</button><button data-view="solarDesigner">☀ Proiectare solară</button><button data-view="aiTutor">✦ Profesor AI</button><button class="active" data-view="home">⌂ Acasă</button><button data-view="courses">▤ Cursuri</button><button data-view="admin" id="adminNav" hidden>⚙ Administrare</button><button data-view="quiz">✓ Teste</button><button data-view="videos">▤ Biblioteca video</button><button data-view="library">▣ Cărți & teorie</button><button data-view="projects">▦ Proiecte</button><button data-view="plans">⌑ Citire proiecte</button><button data-view="workshop">▧ Atelier</button><button data-view="flashcards">▤ Flashcard-uri</button><button data-view="exam">★ Examen</button><button data-view="achievements">◆ Realizări</button><button data-view="dictionary">A–Z Dicționar</button><button data-view="symbols">⌗ Simboluri</button><button data-view="academy">⚡ Academia</button><button data-view="lab">∿ Laborator virtual</button><button data-view="safety">⛨ Siguranță</button><button data-view="about">ⓘ Despre</button></nav>
 <main>
 <section id="solarDesigner" class="view">
- <div class="sectionHead"><div><div class="eyebrow">Atelier educațional · energie regenerabilă</div><h2>Proiectare conceptuală panouri solare</h2></div><span class="tag">Plan 2D · dimensionare vizuală</span></div>
+ <div class="sectionHead"><div><div class="eyebrow">Atelier educațional · energie regenerabilă</div><h2>Proiectare conceptuală panouri solare</h2></div><span class="tag">2D · 3D · estimări</span></div>
  <div class="panel">
- <p class="muted">Desenează o dispunere orientativă a panourilor pe o suprafață dreptunghiulară. Instrumentul calculează doar câte dreptunghiuri încap geometric; nu stabilește producția, orientarea optimă, structura acoperișului sau proiectarea unei instalații reale.</p>
- <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px">
- <label class="muted">Lățimea suprafeței (m)<input class="field" id="solarRoofWidth" type="number" min="1" max="100" step=".1" value="8"></label>
- <label class="muted">Lungimea suprafeței (m)<input class="field" id="solarRoofLength" type="number" min="1" max="100" step=".1" value="6"></label>
- <label class="muted">Lățimea panoului (m)<input class="field" id="solarPanelWidth" type="number" min=".2" max="5" step=".05" value="1.1"></label>
- <label class="muted">Lungimea panoului (m)<input class="field" id="solarPanelLength" type="number" min=".2" max="5" step=".05" value="1.7"></label>
- <label class="muted">Spațiu între panouri (m)<input class="field" id="solarGap" type="number" min="0" max="1" step=".05" value=".1"></label></div>
- <div class="model3d-controls"><button class="btn primary" id="solarCalculate" type="button">Calculează dispunerea</button><button class="btn" id="solarReset" type="button">Resetează</button></div>
- <div class="panel" style="margin-top:12px"><div class="eyebrow">Proiectele mele</div><h3>Salvează și compară dispuneri</h3>
- <div class="model3d-controls"><input class="field" id="solarDesignName" maxlength="40" placeholder="Numele proiectului" aria-label="Numele proiectului"><button class="btn primary" id="solarSaveDesign" type="button">Salvează configurația</button></div>
- <div class="model3d-controls"><select class="field" id="solarSavedDesigns" aria-label="Configurații salvate"><option value="">Alege o configurație</option></select><button class="btn" id="solarLoadDesign" type="button">Încarcă</button><button class="btn" id="solarDeleteDesign" type="button">Șterge</button><button class="btn" id="solarExportDesign" type="button">Exportă rezumat</button></div>
- <p class="muted" id="solarSaveStatus" role="status">Configurațiile se păstrează local în acest browser.</p></div>
- <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0">
- <div class="panel"><div class="muted">Panouri care încap</div><h2 id="solarPanelCount">—</h2></div><div class="panel"><div class="muted">Suprafață totală</div><h2 id="solarRoofArea">—</h2></div><div class="panel"><div class="muted">Suprafață ocupată</div><h2 id="solarUsedArea">—</h2></div></div>
- <div class="panel" style="overflow:hidden"><div class="sectionHead"><div><div class="eyebrow">Vedere de sus</div><h3>Planul suprafeței</h3></div><span class="tag">Schematic</span></div>
- <svg id="solarLayout" viewBox="0 0 600 420" role="img" aria-label="Plan schematic al panourilor solare" style="width:100%;height:auto;display:block;max-height:440px"><text x="300" y="210" text-anchor="middle" fill="currentColor">Planul va apărea aici</text></svg><p class="muted" id="solarLayoutStatus" role="status">Introdu dimensiunile pentru a vedea câte panouri încap.</p></div>
- <p class="muted">Notă de siguranță: exercițiu de geometrie și planificare vizuală, nu proiect pentru montaj. Un sistem real necesită evaluare la fața locului și proiectare/verificare de specialiști autorizați. Nu folosi rezultatul pentru instalare sau conectare electrică.</p></div></section>
+  <p class="muted">Configurează o suprafață, explorează dispunerea în plan și în perspectivă, apoi obține o estimare didactică a energiei. Valorile nu reprezintă o predicție pentru o locație reală.</p>
+  <h3>1. Dimensiuni și dispunere</h3>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px">
+   <label class="muted">Lățimea suprafeței (m)<input class="field" id="solarRoofWidth" type="number" min="1" max="100" step=".1" value="8"></label>
+   <label class="muted">Lungimea suprafeței (m)<input class="field" id="solarRoofLength" type="number" min="1" max="100" step=".1" value="6"></label>
+   <label class="muted">Lățimea panoului (m)<input class="field" id="solarPanelWidth" type="number" min=".2" max="5" step=".05" value="1.1"></label>
+   <label class="muted">Lungimea panoului (m)<input class="field" id="solarPanelLength" type="number" min=".2" max="5" step=".05" value="1.7"></label>
+   <label class="muted">Spațiu între panouri (m)<input class="field" id="solarGap" type="number" min="0" max="1" step=".05" value=".1"></label>
+   <label class="muted">Putere nominală/panou (W)<input class="field" id="solarPanelPower" type="number" min="50" max="1000" step="10" value="400"></label>
+  </div>
+  <h3 style="margin-top:16px">2. Orientare și înclinare simulate</h3>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px">
+   <label class="muted">Azimut conceptual (°)<input class="field" id="solarAzimuth" type="number" min="0" max="359" step="1" value="180"></label>
+   <label class="muted">Înclinare (°)<input class="field" id="solarTilt" type="number" min="0" max="60" step="1" value="30"></label>
+   <label class="muted">Ore solare echivalente/zi<input class="field" id="solarSunHours" type="number" min="0" max="12" step=".1" value="4"></label>
+   <label class="muted">Factor didactic de sistem (%)<input class="field" id="solarEfficiency" type="number" min="10" max="100" step="1" value="80"></label>
+  </div>
+  <div class="model3d-controls"><button class="btn primary" id="solarCalculate" type="button">Calculează proiectul</button><button class="btn" id="solarReset" type="button">Resetează</button></div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin:14px 0">
+   <div class="panel"><div class="muted">Panouri care încap</div><h2 id="solarPanelCount">—</h2></div>
+   <div class="panel"><div class="muted">Suprafață disponibilă</div><h2 id="solarRoofArea">—</h2></div>
+   <div class="panel"><div class="muted">Suprafață panouri</div><h2 id="solarUsedArea">—</h2></div>
+   <div class="panel"><div class="muted">Putere nominală totală</div><h2 id="solarTotalPower">—</h2></div>
+   <div class="panel"><div class="muted">Energie estimată/zi</div><h2 id="solarDailyEnergy">—</h2></div>
+   <div class="panel"><div class="muted">Energie estimată/an</div><h2 id="solarYearEnergy">—</h2></div>
+  </div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px">
+   <div class="panel"><div class="sectionHead"><div><div class="eyebrow">Vedere de sus</div><h3>Plan 2D</h3></div><span class="tag">Schematic</span></div>
+    <svg id="solarLayout" viewBox="0 0 600 420" role="img" aria-label="Plan schematic 2D al panourilor" style="width:100%;height:auto;display:block"><text x="300" y="210" text-anchor="middle" fill="currentColor">Planul va apărea aici</text></svg>
+   </div>
+   <div class="panel"><div class="sectionHead"><div><div class="eyebrow">Perspectivă simulată</div><h3>Vedere 3D stilizată</h3></div><span class="tag">Înclinare vizuală</span></div>
+    <div id="solar3DStage" style="min-height:240px;background:linear-gradient(145deg,#102a42,#1a4963);border-radius:12px;padding:30px 14px;display:flex;align-items:center;justify-content:center;overflow:hidden;perspective:700px">
+     <div id="solar3DBoard" style="width:min(88%,420px);min-height:130px;background:#284b5e;border:5px solid #9bbbd0;border-radius:8px;transform:rotateX(30deg) rotateZ(-8deg);transform-style:preserve-3d;box-shadow:0 24px 28px #06152299;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:7px"></div>
+    </div><p class="muted" id="solar3DStatus">Panourile sunt ilustrate într-o perspectivă simplificată.</p>
+   </div>
+  </div>
+  <p class="muted" id="solarLayoutStatus" role="status">Introdu dimensiunile și apasă „Calculează proiectul”.</p>
+  <div class="panel" style="margin-top:14px"><div class="eyebrow">Bibliotecă de componente</div><h3>Elemente solare conceptuale</h3>
+   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px">
+    <div class="panel"><strong>☀ Panou fotovoltaic</strong><p class="muted">Model conceptual pentru conversia luminii în energie electrică.</p></div>
+    <div class="panel"><strong>▤ Structură de susținere</strong><p class="muted">Reprezentare generică a suportului, fără detalii de montaj.</p></div>
+    <div class="panel"><strong>↗ Invertor</strong><p class="muted">Componentă conceptuală care ilustrează conversia energiei.</p></div>
+    <div class="panel"><strong>▣ Stocare</strong><p class="muted">Model generic de baterie pentru învățarea conceptului de stocare.</p></div>
+    <div class="panel"><strong>◉ Monitorizare</strong><p class="muted">Indicator didactic pentru urmărirea producției estimate.</p></div>
+   </div>
+  </div>
+  <div class="panel" style="margin-top:14px"><div class="eyebrow">Proiectele mele</div><h3>Salvare, editare și duplicare</h3>
+   <div class="model3d-controls"><input class="field" id="solarDesignName" maxlength="40" placeholder="Numele proiectului" aria-label="Numele proiectului"><button class="btn primary" id="solarSaveDesign" type="button">Salvează / actualizează</button></div>
+   <div class="model3d-controls"><select class="field" id="solarSavedDesigns" aria-label="Proiecte salvate"><option value="">Alege un proiect</option></select><button class="btn" id="solarLoadDesign" type="button">Încarcă / editează</button><button class="btn" id="solarDuplicateDesign" type="button">Duplică</button><button class="btn" id="solarDeleteDesign" type="button">Șterge</button><button class="btn" id="solarExportDesign" type="button">Exportă PDF</button></div>
+   <p class="muted" id="solarSaveStatus" role="status">Proiectele se păstrează local în acest browser.</p>
+  </div>
+  <p class="muted" style="margin-top:14px">Limitări: energia este calculată orientativ ca putere nominală × ore solare echivalente × factor didactic. Azimutul și înclinarea sunt vizualizate, nu corectează estimarea pe baza vremii, umbrei, coordonatelor sau sezonului. Nu este proiect pentru montaj, dimensionare electrică ori conectare. Un sistem real necesită evaluare și proiectare de specialiști autorizați.</p>
+ </div>
+</section>
 <section id="model3d" class="view">
  <div class="sectionHead"><div><div class="eyebrow">Laborator vizual interactiv</div><h2>Modele 3D explorabile</h2></div><span class="tag">Rotire · Zoom · Animație</span></div>
  <div class="panel">
@@ -2079,23 +2116,39 @@ setTimeout(()=>$('splash')?.classList.add('done'),1200);
 await loadData();await refreshUser();await loadQuiz();
 </script><script>
 (function(){
- const ids=['solarRoofWidth','solarRoofLength','solarPanelWidth','solarPanelLength','solarGap'],el=id=>document.getElementById(id);
- function layout(){const v=ids.map(id=>Number(el(id).value)),[rw,rl,pw,pl,g]=v;
- if(v.some(x=>!Number.isFinite(x))||rw<1||rl<1||pw<=0||pl<=0||g<0||rw>100||rl>100||pw>5||pl>5||g>1){el('solarLayoutStatus').textContent='Verifică valorile și limitele indicate.';return;}
- const fit=(w,h)=>({cols:Math.floor((rw+g)/(w+g)),rows:Math.floor((rl+g)/(h+g)),w,h}),a=fit(pw,pl),b=fit(pl,pw),best=a.cols*a.rows>=b.cols*b.rows?a:b,count=best.cols*best.rows,roof=rw*rl,used=count*pw*pl;
- el('solarPanelCount').textContent=count;el('solarRoofArea').textContent=roof.toFixed(2)+' m²';el('solarUsedArea').textContent=used.toFixed(2)+' m²';
- const svg=el('solarLayout'),scale=Math.min(530/rw,350/rl),w=rw*scale,h=rl*scale,x=(600-w)/2,y=(420-h)/2;let art='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="5" fill="#18364a" stroke="#9bbbd0" stroke-width="3"/>';
- for(let row=0;row<best.rows;row++)for(let col=0;col<best.cols;col++){const px=x+col*(best.w+g)*scale,py=y+row*(best.h+g)*scale;art+='<rect x="'+px+'" y="'+py+'" width="'+best.w*scale+'" height="'+best.h*scale+'" rx="2" fill="#176b9a" stroke="#a9e3ff" stroke-width="1.4"/><path d="M'+(px+best.w*scale/2)+' '+py+'v'+(best.h*scale)+' M'+px+' '+(py+best.h*scale/2)+'h'+(best.w*scale)+'" stroke="#8bc9e9" stroke-width=".7"/>';}
- art+='<text x="300" y="20" text-anchor="middle" fill="currentColor" font-size="12">'+rw.toFixed(1)+' m × '+rl.toFixed(1)+' m</text>';svg.innerHTML=art;
- el('solarLayoutStatus').textContent=count+' panouri în '+best.cols+' coloane × '+best.rows+' rânduri. Este doar o încadrare geometrică, fără evaluarea amplasamentului real.';}
- el('solarCalculate').addEventListener('click',layout);el('solarReset').addEventListener('click',()=>{['8','6','1.1','1.7','.1'].forEach((v,i)=>el(ids[i]).value=v);layout();});ids.forEach(id=>el(id).addEventListener('change',layout));
- const storageKey='ee-solar-layouts-v1';
- function readDesigns(){try{const x=JSON.parse(localStorage.getItem(storageKey)||'[]');return Array.isArray(x)?x.filter(d=>d&&typeof d.name==='string'&&Array.isArray(d.values)):[];}catch(e){return[];}}
- function refreshDesigns(selected){const list=el('solarSavedDesigns'),items=readDesigns();list.innerHTML='<option value="">Alege o configurație</option>';items.forEach((d,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=d.name;o.selected=String(i)===String(selected);list.append(o);});}
- el('solarSaveDesign').addEventListener('click',()=>{const values=ids.map(id=>Number(el(id).value)),name=el('solarDesignName').value.trim();if(!name){el('solarSaveStatus').textContent='Scrie un nume pentru configurație.';return;}if(values.some(v=>!Number.isFinite(v))){el('solarSaveStatus').textContent='Verifică dimensiunile înainte de salvare.';return;}const items=readDesigns();items.push({name:name.slice(0,40),values,createdAt:new Date().toISOString()});try{localStorage.setItem(storageKey,JSON.stringify(items.slice(-30)));refreshDesigns(String(Math.min(items.length,30)-1));el('solarSaveStatus').textContent='Configurația „'+name+'” a fost salvată pe acest dispozitiv.';}catch(e){el('solarSaveStatus').textContent='Nu s-a putut salva. Verifică spațiul disponibil în browser.';}});
- el('solarLoadDesign').addEventListener('click',()=>{const n=Number(el('solarSavedDesigns').value),d=readDesigns()[n];if(!d){el('solarSaveStatus').textContent='Alege o configurație salvată.';return;}ids.forEach((id,i)=>el(id).value=d.values[i]);el('solarDesignName').value=d.name;layout();el('solarSaveStatus').textContent='Configurația „'+d.name+'” a fost încărcată.';});
- el('solarDeleteDesign').addEventListener('click',()=>{const n=Number(el('solarSavedDesigns').value),items=readDesigns();if(!Number.isInteger(n)||!items[n]){el('solarSaveStatus').textContent='Alege configurația pe care vrei să o ștergi.';return;}const removed=items.splice(n,1)[0];localStorage.setItem(storageKey,JSON.stringify(items));refreshDesigns();el('solarSaveStatus').textContent='Configurația „'+removed.name+'” a fost ștearsă.';});
- el('solarExportDesign').addEventListener('click',()=>{const n=Number(el('solarSavedDesigns').value),d=readDesigns()[n];if(!d){el('solarSaveStatus').textContent='Alege o configurație pentru export.';return;}const [rw,rl,pw,pl,g]=d.values,fit=(w,h)=>Math.floor((rw+g)/(w+g))*Math.floor((rl+g)/(h+g)),count=Math.max(fit(pw,pl),fit(pl,pw));const report='PROIECT CONCEPTUAL PANOURI SOLARE\nNume: '+d.name+'\nSuprafață: '+rw+' × '+rl+' m\nPanou: '+pw+' × '+pl+' m\nSpațiu: '+g+' m\nÎncadrare geometrică estimată: '+count+' panouri\n\nDoar exercițiu educațional. Nu este proiect de montaj sau instalație.';const blob=new Blob([report],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='proiect-solar-conceptual.txt';a.click();URL.revokeObjectURL(url);});
+ const el=id=>document.getElementById(id);
+ const ids=['solarRoofWidth','solarRoofLength','solarPanelWidth','solarPanelLength','solarGap','solarPanelPower','solarAzimuth','solarTilt','solarSunHours','solarEfficiency'];
+ const storageKey='ee-solar-layouts-v2';let editingIndex=null,lastResult=null;
+ const defaults=['8','6','1.1','1.7','.1','400','180','30','4','80'];
+ function values(){return ids.map(id=>Number(el(id).value));}
+ function valid(v){return v.every(Number.isFinite)&&v[0]>=1&&v[0]<=100&&v[1]>=1&&v[1]<=100&&v[2]>.0&&v[2]<=5&&v[3]>.0&&v[3]<=5&&v[4]>=0&&v[4]<=1&&v[5]>=50&&v[5]<=1000&&v[6]>=0&&v[6]<=359&&v[7]>=0&&v[7]<=60&&v[8]>=0&&v[8]<=12&&v[9]>=10&&v[9]<=100;}
+ function layout(){
+  const v=values();if(!valid(v)){el('solarLayoutStatus').textContent='Verifică valorile: dimensiunile, puterea, unghiurile și factorii trebuie să fie în limitele indicate.';return false;}
+  const [rw,rl,pw,pl,g,power,az,tilt,sun,eff]=v;
+  const fit=(w,h)=>({cols:Math.floor((rw+g)/(w+g)),rows:Math.floor((rl+g)/(h+g)),w,h});
+  const a=fit(pw,pl),b=fit(pl,pw),best=a.cols*a.rows>=b.cols*b.rows?a:b,count=best.cols*best.rows,roof=rw*rl,used=count*pw*pl,totalKw=count*power/1000,daily=totalKw*sun*eff/100,year=daily*365;
+  lastResult={count,cols:best.cols,rows:best.rows,roof,used,totalKw,daily,year,orientation:best.w===pw?'portret':'peisaj'};
+  el('solarPanelCount').textContent=count.toLocaleString('ro-RO');el('solarRoofArea').textContent=roof.toFixed(2)+' m²';el('solarUsedArea').textContent=used.toFixed(2)+' m²';el('solarTotalPower').textContent=totalKw.toFixed(2)+' kW';el('solarDailyEnergy').textContent=daily.toFixed(2)+' kWh';el('solarYearEnergy').textContent=year.toFixed(0)+' kWh';
+  const svg=el('solarLayout'),scale=Math.min(530/rw,350/rl),w=rw*scale,h=rl*scale,x=(600-w)/2,y=(420-h)/2;let art='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="5" fill="#18364a" stroke="#9bbbd0" stroke-width="3"/>';
+  const shown=Math.min(count,300);for(let n=0;n<shown;n++){const row=Math.floor(n/best.cols),col=n%best.cols,px=x+col*(best.w+g)*scale,py=y+row*(best.h+g)*scale;art+='<rect x="'+px+'" y="'+py+'" width="'+best.w*scale+'" height="'+best.h*scale+'" rx="2" fill="#176b9a" stroke="#a9e3ff" stroke-width="1.2"/><path d="M'+(px+best.w*scale/2)+' '+py+'v'+(best.h*scale)+' M'+px+' '+(py+best.h*scale/2)+'h'+(best.w*scale)+'" stroke="#8bc9e9" stroke-width=".7"/>';}
+  art+='<text x="300" y="20" text-anchor="middle" fill="currentColor" font-size="12">'+rw.toFixed(1)+' × '+rl.toFixed(1)+' m</text>';svg.innerHTML=art;
+  const board=el('solar3DBoard');board.innerHTML='';const n3=Math.min(count,40);for(let i=0;i<n3;i++){const tile=document.createElement('div');tile.style.cssText='min-height:48px;border:1px solid #8ed8ff;border-radius:3px;background:repeating-linear-gradient(90deg,#155b88 0 22%,#277eae 23% 25%,#155b88 26% 48%);box-shadow:inset 0 0 8px #9edfff55';board.append(tile);}
+  board.style.transform='rotateX('+Math.max(0,Math.min(60,tilt))+'deg) rotateZ('+((az-180)/12)+'deg)';
+  el('solar3DStatus').textContent='Perspectivă schematică · azimut '+az+'° · înclinare '+tilt+'° · afișate '+n3+' din '+count+' panouri.';
+  el('solarLayoutStatus').textContent=count+' panouri · '+best.cols+' coloane × '+best.rows+' rânduri · '+best.orientation+'. Estimarea energetică folosește '+sun+' ore solare echivalente/zi și factorul didactic '+eff+'%.';
+  return true;
+ }
+ function readDesigns(){try{const x=JSON.parse(localStorage.getItem(storageKey)||'[]');return Array.isArray(x)?x.filter(d=>d&&typeof d.name==='string'&&Array.isArray(d.values)&&d.values.length===ids.length):[];}catch(e){return[];}}
+ function refreshDesigns(selected){const list=el('solarSavedDesigns'),items=readDesigns();list.innerHTML='<option value="">Alege un proiect</option>';items.forEach((d,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=d.name;o.selected=String(i)===String(selected);list.append(o);});}
+ function setValues(v){ids.forEach((id,i)=>el(id).value=v[i]);layout();}
+ function currentName(){return el('solarDesignName').value.trim().slice(0,40);}
+ el('solarCalculate').addEventListener('click',layout);
+ el('solarReset').addEventListener('click',()=>{setValues(defaults);el('solarDesignName').value='';editingIndex=null;refreshDesigns();el('solarSaveStatus').textContent='Configurația a fost resetată.';});
+ ids.forEach(id=>el(id).addEventListener('change',layout));
+ el('solarSaveDesign').addEventListener('click',()=>{const v=values(),name=currentName();if(!name){el('solarSaveStatus').textContent='Scrie un nume pentru proiect.';return;}if(!valid(v)){el('solarSaveStatus').textContent='Corectează valorile înainte de salvare.';return;}const items=readDesigns();const record={name,values:v,updatedAt:new Date().toISOString()};if(editingIndex!==null&&items[editingIndex])items[editingIndex]=record;else{items.push(record);editingIndex=items.length-1;}try{localStorage.setItem(storageKey,JSON.stringify(items.slice(-30)));editingIndex=Math.min(editingIndex,29);refreshDesigns(String(editingIndex));el('solarSaveStatus').textContent='Proiectul „'+name+'” a fost salvat pe acest dispozitiv.';}catch(e){el('solarSaveStatus').textContent='Salvarea nu a reușit. Verifică spațiul disponibil în browser.';}});
+ el('solarLoadDesign').addEventListener('click',()=>{const n=Number(el('solarSavedDesigns').value),d=readDesigns()[n];if(!d){el('solarSaveStatus').textContent='Alege un proiect salvat.';return;}editingIndex=n;setValues(d.values);el('solarDesignName').value=d.name;el('solarSaveStatus').textContent='Proiect încărcat. Modifică valorile și apasă „Salvează / actualizează”.';});
+ el('solarDuplicateDesign').addEventListener('click',()=>{const n=Number(el('solarSavedDesigns').value),d=readDesigns()[n];if(!d){el('solarSaveStatus').textContent='Alege un proiect pentru duplicare.';return;}const items=readDesigns();if(items.length>=30){el('solarSaveStatus').textContent='Limita locală este de 30 de proiecte. Șterge unul înainte de duplicare.';return;}const copy={name:(d.name+' - copie').slice(0,40),values:[...d.values],updatedAt:new Date().toISOString()};items.push(copy);localStorage.setItem(storageKey,JSON.stringify(items));editingIndex=items.length-1;refreshDesigns(String(editingIndex));el('solarDesignName').value=copy.name;setValues(copy.values);el('solarSaveStatus').textContent='A fost creată o copie independentă a proiectului.';});
+ el('solarDeleteDesign').addEventListener('click',()=>{const n=Number(el('solarSavedDesigns').value),items=readDesigns();if(!Number.isInteger(n)||!items[n]){el('solarSaveStatus').textContent='Alege proiectul pe care vrei să-l ștergi.';return;}const removed=items.splice(n,1)[0];localStorage.setItem(storageKey,JSON.stringify(items));editingIndex=null;refreshDesigns();el('solarSaveStatus').textContent='Proiectul „'+removed.name+'” a fost șters.';});
+ el('solarExportDesign').addEventListener('click',()=>{if(!layout())return;const name=currentName()||'Proiect solar conceptual',v=values(),r=lastResult;const report='<!doctype html><html lang="ro"><meta charset="utf-8"><title>Proiect solar conceptual</title><style>body{font:14px Arial,sans-serif;color:#172b3a;padding:28px}h1{color:#145b83}table{border-collapse:collapse;width:100%}td,th{border:1px solid #b8c8d3;padding:8px;text-align:left}.note{margin-top:24px;padding:12px;background:#eef5f8}</style><h1>Proiect solar conceptual</h1><h2>'+name.replace(/[&<>"]/g,'')+'</h2><table><tr><th>Indicator</th><th>Valoare</th></tr><tr><td>Suprafață</td><td>'+v[0]+' × '+v[1]+' m ('+r.roof.toFixed(2)+' m²)</td></tr><tr><td>Panou</td><td>'+v[2]+' × '+v[3]+' m; '+v[5]+' W</td></tr><tr><td>Spațiu</td><td>'+v[4]+' m</td></tr><tr><td>Număr panouri</td><td>'+r.count+'</td></tr><tr><td>Suprafață panouri</td><td>'+r.used.toFixed(2)+' m²</td></tr><tr><td>Putere nominală totală</td><td>'+r.totalKw.toFixed(2)+' kW</td></tr><tr><td>Azimut / înclinare</td><td>'+v[6]+'° / '+v[7]+'°</td></tr><tr><td>Estimare energie/zi</td><td>'+r.daily.toFixed(2)+' kWh</td></tr><tr><td>Estimare energie/an</td><td>'+r.year.toFixed(0)+' kWh</td></tr></table><div class="note"><b>Notă educațională:</b> estimare simplificată, nu prognoză pentru o locație reală. Nu include iradierea locală, anotimpurile, umbrele, temperaturile, pierderile specifice sau evaluarea acoperișului. Nu este document tehnic și nu poate fi folosit pentru montaj ori conectare. În fereastra de imprimare alege „Salvare ca PDF”.</div><script>window.onload=()=>window.print()<\/script></html>';const win=window.open('','_blank');if(!win){el('solarSaveStatus').textContent='Permite ferestrele pop-up pentru a genera PDF-ul prin funcția Imprimare.';return;}win.document.open();win.document.write(report);win.document.close();});
  refreshDesigns();layout();
-})();
-</script></body></html>
+})();</script></body></html>
