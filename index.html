@@ -487,7 +487,7 @@ window.filterFeatureTiles=function(query){var q=String(query||'').trim().toLocal
  <div class="panel apartment-course-intro">
   <div class="eyebrow">Ce vei învăța</div><h3>Înțelege casa întreagă, de la plan la verificarea finală</h3>
   <p>Imaginează-ți o casă nouă. Înainte să existe prize și lumini, specialiștii analizează clădirea, stabilesc necesitățile, pregătesc proiectul, coordonează lucrările, apoi verifică și documentează instalația. Urmărește această poveste în ordine, cu explicații simple.</p>
-  <div class="apartment-learning-path"><span>01 · Priză</span><span>02 · Întrerupător</span><span>03 · Cabluri și tuburi</span><span>04 · Tablou și protecții</span><span>05 · Verificare profesională</span></div>
+  <div class="apartment-learning-path"><span>01 · Casa și planul</span><span>02 · Necesități</span><span>03 · Proiect</span><span>04 · Alimentare</span><span>05 · Lucrări profesionale</span><span>06 · Verificare și predare</span></div>
 
  </div>
  <section class="panel apartment-full-course" aria-label="Programa complet al instalației electrice a casei">
@@ -557,8 +557,8 @@ v>
   </article>
  </div>
  <div class="panel house3d-panel" style="margin:16px 0">
-  <div class="eyebrow">Simulator interactiv · model 3D educativ</div><h3>Explorează virtual o casă</h3>
-  <p class="muted">Rotește modelul și selectează o zonă pentru a afla rolul componentelor. Marcajele sunt simbolice: nu reprezintă trasee sau instrucțiuni de montaj.</p>
+  <div class="eyebrow">Simulator interactiv · model 3D educativ</div><h3>Tur 3D: urmărește etapele unei case</h3>
+  <p class="muted">Selectează o încăpere ca să înțelegi ce componente există și apoi parcurge cele 8 etape de proiect. Modelul este educativ: nu arată pe unde se trag cablurile.</p>
   <div class="house-step-guide">
    <div class="eyebrow">Tur ghidat · 3D în 8 etape</div><h4>Apasă pe o etapă ca să vezi ce se întâmplă în casă</h4>
    <p class="muted">Este o simulare educativă a procesului, nu o hartă de cabluri și nu un tutorial de montaj.</p>
@@ -626,6 +626,20 @@ v>
   <div class="notice" style="margin-top:14px"><b>Obiectivul cursului:</b> să poți explica rolul fiecărei părți a instalației și să recunoști când este nevoie de specialist — nu să execuți singur instalația unei case.</div>
  </div>
 
+ <div class="panel" style="margin-top:16px">
+  <div class="eyebrow">Pregătire pentru șantier · nivel începător</div>
+  <h3>Ce înveți înainte să participi la o lucrare reală</h3>
+  <p>Un începător începe prin observare, vocabular, documentație și reguli de siguranță. Într-un stagiu, urmează indicațiile instructorului și nu atinge instalația sau uneltele fără permisiune și supraveghere.</p>
+  <div class="apartment-full-course-grid">
+   <article><span class="tag">Lecția A</span><h4>Citești planul și legenda</h4><p>Înveți să recunoști simbolurile din plan, denumirea încăperilor, legenda și revizia documentului. Întrebi specialistul dacă un simbol sau o notă nu este clară.</p></article>
+   <article><span class="tag">Lecția B</span><h4>Recunoști materialele</h4><p>Înveți denumirile și rolurile generale ale cablurilor, tuburilor, dozelor, prizelor, întrerupătoarelor, corpurilor de iluminat și tabloului, fără să alegi sau să montezi componente.</p></article>
+   <article><span class="tag">Lecția C</span><h4>Înțelegi documentele</h4><p>Recunoști proiectul, planurile, fișele tehnice, instrucțiunile producătorului, procesele-verbale și documentele de verificare. Nu modifici documentația pe cont propriu.</p></article>
+   <article><span class="tag">Lecția D</span><h4>Observi organizarea lucrării</h4><p>Înțelegi cum se coordonează electricianul cu dirigintele de șantier și cu echipele de construcții, sanitare și HVAC. Urmărești etapele numai din zona sigură indicată de responsabil.</p></article>
+   <article><span class="tag">Lecția E</span><h4>Înveți regulile de siguranță</h4><p>Recunoști semnele de avertizare, zonele restricționate, echipamentul de protecție și situațiile în care trebuie să te oprești și să anunți instructorul. Nu lucrezi la instalații alimentate.</p></article>
+   <article><span class="tag">Lecția F</span><h4>Înțelegi predarea lucrării</h4><p>Înveți de ce se verifică documentele, rezultatele testelor și etichetarea și de ce proprietarul primește explicații și acte la final. Testele sunt efectuate de specialiști.</p></article>
+  </div>
+  <div class="notice"><b>Important:</b> dacă participi la un stagiu, fă-o numai într-un program potrivit vârstei tale, cu instructor calificat și cu respectarea regulilor locale. Nu executa singur lucrări electrice și nu manipula conductoare, prize sau tablouri.</div>
+ </div>
  <div class="panel" style="margin-top:16px">
   <div class="eyebrow">Înțelege sistemul · fără schemă de montaj</div><h3>Cum colaborează componentele?</h3>
   <div class="apartment-concept-flow"><div><b>Alimentarea clădirii</b><small>Energia ajunge în instalația locuinței prin infrastructura proiectată.</small></div><span aria-hidden="true">↓</span><div><b>Tablou și protecții</b><small>Distribuția și protecția sunt asigurate de echipamente alese pentru proiect.</small></div><span aria-hidden="true">↓</span><div><b>Circuite ale locuinței</b><small>Deservesc categorii de utilizare, conform documentației tehnice.</small></div><span aria-hidden="true">↓</span><div><b>Iluminat și prize</b><small>Puncte finale pentru lumină și aparate electrice compatibile.</small></div></div>
@@ -2742,7 +2756,7 @@ await loadData();await refreshUser();await loadQuiz();
  dialog.addEventListener('close',()=>{image.removeAttribute('src');});
 })();
 </script>
-</body><script>
+<script>
 (function(){
  const stages=[
   ["Cunoaștem casa","Începem cu planul clădirii: camere, etaje, materiale și spații tehnice. Încă nu se montează nimic. Mai întâi trebuie înțeles ce fel de casă avem.","Fiecare casă are altă structură și alte nevoi."],
@@ -2771,3 +2785,6 @@ await loadData();await refreshUser();await loadQuiz();
  document.querySelectorAll("[data-house-topic]").forEach(b=>b.addEventListener("click",()=>{const v=lessons[b.dataset.houseTopic];if(v){const title=document.createElement("b"),p=document.createElement("p");title.textContent=v[0];p.textContent=v[1];info.replaceChildren(title,p);document.querySelectorAll("[data-house-topic]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));}}));
 })();
 </script>
+
+</body>
+</html>
