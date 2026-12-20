@@ -195,6 +195,12 @@
 .house-lesson>div{padding:14px 17px 17px;line-height:1.7}
 .house-lesson p{margin:8px 0;color:var(--muted)}
 .house-lesson p b{color:var(--text)}
+
+.house3d-marker-layer{position:absolute;inset:0;transform:translateZ(7px);pointer-events:none}
+.house3d-marker{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);border:1px solid #0f766e;background:#ecfdf5;color:#115e59;border-radius:999px;padding:6px 9px;font-size:11px;font-weight:800;box-shadow:0 2px 8px #0f172a33;cursor:pointer;white-space:nowrap}
+.house3d-marker:focus-visible,.house-hotspot:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
+.house3d-wall{box-shadow:0 5px 12px #17203322}
+@media(max-width:600px){.house3d-marker{font-size:10px;padding:5px 7px}}
 </style></head>
 <body><div id="splash" role="status" aria-label="Se încarcă ELECTRICIAN-EXPERT"><div class="splashInner"><img class="splashLogo" src="./icon.svg" alt="Logo ELECTRICIAN-EXPERT"><div class="splashName">ELECTRICIAN-EXPERT</div><div class="splashSub">ÎNVĂȚARE • TEHNOLOGIE • SIGURANȚĂ</div></div></div><script>
 /* Ecranul de pornire nu trebuie să depindă de încărcarea bibliotecilor externe. */
@@ -462,7 +468,14 @@ window.filterFeatureTiles=function(query){var q=String(query||'').trim().toLocal
    <div class="house3d-wall house3d-left"><b>LIVING</b><button class="house-hotspot" data-house-topic="outlets" type="button">Prize</button></div>
    <div class="house3d-wall house3d-right"><b>BUCĂTĂRIE</b><button class="house-hotspot" data-house-topic="appliances" type="button">Consumatori</button></div>
    <div class="house3d-wall house3d-front"><b>HOL</b><button class="house-hotspot" data-house-topic="panel" type="button">Tablou*</button></div>
-   <div class="house3d-roof">ACOPERIȘ</div></div></div>
+   <div class="house3d-roof">ACOPERIȘ</div>\n   <div class="house3d-marker-layer" aria-label="Componente conceptuale selectabile">
+    <button class="house3d-marker" style="left:12%;top:24%" data-house-topic="bathroom" type="button">Baie</button>
+    <button class="house3d-marker" style="left:56%;top:18%" data-house-topic="earthing" type="button">Protecție</button>
+    <button class="house3d-marker" style="left:67%;top:68%" data-house-topic="kitchen" type="button">Bucătărie</button>
+    <button class="house3d-marker" style="left:22%;top:70%" data-house-topic="switches" type="button">Comenzi</button>
+    <button class="house3d-marker" style="left:42%;top:47%" data-house-topic="exterior" type="button">Exterior</button>
+   </div>
+  </div></div>
   <p class="muted">*Marcaj simbolic. Modelul nu indică amplasări normative sau cablare.</p><div class="house3d-info" id="house3dInfo" aria-live="polite"><b>Alege o zonă din model</b><p>Vei vedea explicația pe înțelesul tău.</p></div>
  </div>
  <div class="panel" style="margin:16px 0"><div class="eyebrow">Programa cursului · de la A la Z</div><h3>Toate lecțiile</h3><div class="house-course-grid">
@@ -2634,7 +2647,7 @@ await loadData();await refreshUser();await loadQuiz();
  let angle=-35;function rotate(){model.style.transform="rotateX(58deg) rotateZ("+angle+"deg)";}
  document.querySelectorAll("[data-house-rotate]").forEach(b=>b.addEventListener("click",()=>{angle+=Number(b.dataset.houseRotate)*18;rotate();}));
  document.getElementById("house3dReset")?.addEventListener("click",()=>{angle=-35;rotate();});
- const lessons={lighting:["Iluminatul","Corpurile de iluminat transformă energia electrică în lumină. Proiectarea ține cont de activitatea din încăpere, confort și protecțiile necesare."],outlets:["Prizele","Prizele sunt puncte de utilizare pentru aparate compatibile. Orice defect se semnalează unui adult și unui electrician calificat."],appliances:["Consumatorii","Aparatele au puteri și cerințe diferite. Proiectantul evaluează utilizarea simultană și condițiile fiecărei încăperi."],panel:["Tabloul electric","Tabloul adăpostește echipamente de distribuție și protecție. Nu se deschide și nu se atinge; verificarea aparține personalului calificat."]};
+ const lessons={lighting:["Iluminatul","Corpurile de iluminat transformă energia electrică în lumină. Proiectarea ține cont de activitatea din încăpere, confort și protecțiile necesare."],outlets:["Prizele","Prizele sunt puncte de utilizare pentru aparate compatibile. Orice defect se semnalează unui adult și unui electrician calificat."],appliances:["Consumatorii","Aparatele au puteri și cerințe diferite. Proiectantul evaluează utilizarea simultană și condițiile fiecărei încăperi."],panel:["Tabloul electric","Tabloul adăpostește echipamente de distribuție și protecție. Nu se deschide și nu se atinge; verificarea aparține personalului calificat."],bathroom:["Baia","Umezeala schimbă cerințele de siguranță pentru echipamentele electrice. Produsele și măsurile de protecție sunt stabilite prin proiect și reguli aplicabile."],earthing:["Măsuri de protecție","Împământarea și legăturile echipotențiale fac parte din protecția împotriva șocului electric. Eficiența lor trebuie verificată profesional."],kitchen:["Bucătăria","Aparatele pot avea puteri diferite și pot funcționa simultan. Proiectarea ține cont de consum, mediu și instrucțiunile producătorilor."],switches:["Comenzi","Întrerupătoarele comandă iluminatul sau alte funcții. Tipul potrivit depinde de sistemul proiectat și de produs; intervențiile sunt pentru personal calificat."],exterior:["Spații exterioare","Echipamentele exterioare trebuie alese pentru expunerea la apă, praf, temperatură și solicitări mecanice. Se folosesc doar produse potrivite mediului."]};
  document.querySelectorAll("[data-house-topic]").forEach(b=>b.addEventListener("click",()=>{const v=lessons[b.dataset.houseTopic];if(v){const title=document.createElement("b"),p=document.createElement("p");title.textContent=v[0];p.textContent=v[1];info.replaceChildren(title,p);}}));
 })();
 </script>
