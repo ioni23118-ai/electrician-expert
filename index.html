@@ -191,6 +191,7 @@ window.filterFeatureTiles=function(query){var q=String(query||'').trim().toLocal
    <button class="btn" id="model3dFront" type="button">Față</button><button class="btn" id="model3dSide" type="button">Lateral</button><button class="btn" id="model3dTop" type="button">De sus</button>
    <button class="btn" id="model3dGrid" type="button" aria-pressed="true">Ascunde grila</button><button class="btn" id="model3dRotate" type="button" aria-pressed="true">Oprește rotirea</button>
    <button class="btn" id="model3dFullscreen" type="button">Ecran complet</button><button class="btn" id="model3dShot" type="button">Salvează imaginea 3D</button>
+   <button class="btn" id="model3dFrame" type="button">Centrează modelul</button><button class="btn" id="model3dWire" type="button" aria-pressed="false">Mod wireframe</button><button class="btn" id="model3dLighting" type="button" aria-pressed="true">Oprește iluminarea</button><label class="btn" style="display:flex;align-items:center;gap:8px">Calitate <select id="model3dQuality" class="field" style="padding:4px 7px"><option value="1">Economie</option><option value="1.5" selected>Standard</option><option value="2">Înaltă</option></select></label><label class="btn" style="display:flex;align-items:center;gap:8px">Viteză <input id="model3dSpeed" type="range" min="0" max="3" step=".25" value="1" style="width:90px"></label>
   </div>
   <p class="muted" id="model3dToolStatus" aria-live="polite">Instrumente 3D: perspective presetate, grilă, rotire automată și captură imagine.</p><div class="lamp3d-remote" id="lamp3dRemote" hidden style="margin:14px 0;padding:14px;border:1px solid #267db5;border-radius:16px;background:linear-gradient(135deg,#102b47,#08182a)">
    <div style="font-weight:700;margin-bottom:10px">Comenzi interactive pentru modelul 3D</div>
@@ -1707,7 +1708,7 @@ function initInteractive3D(){
  atoms:['Structură atomică','Model atomic didactic cu nucleu și învelișuri electronice stilizate; nu este la scară.'],
  lamp:['Bec și două comenzi','Dioramă tridimensională cu două întrerupătoare virtuale și un bec. Componentele sunt independente și nu reprezintă conexiuni electrice reale.']
  };
- function select(mode){active=mode;clearWorld();animated.length=0;models[mode]();const remote=$('lamp3dRemote');if(remote)remote.hidden=mode!=='lamp';document.querySelectorAll('[data-model]').forEach(b=>b.classList.toggle('primary',b.dataset.model===mode));$('model3dTitle').textContent=info[mode][0];$('model3dDescription').textContent=info[mode][1];}
+ function select(mode){active=mode;clearWorld();animated.length=0;originalWireframes.clear();if(wireframe){wireframe=false;$('model3dWire').textContent='Mod wireframe';$('model3dWire').setAttribute('aria-pressed','false');}models[mode]();const remote=$('lamp3dRemote');if(remote)remote.hidden=mode!=='lamp';document.querySelectorAll('[data-model]').forEach(b=>b.classList.toggle('primary',b.dataset.model===mode));$('model3dTitle').textContent=info[mode][0];$('model3dDescription').textContent=info[mode][1];}
  document.querySelectorAll('[data-model]').forEach(b=>b.addEventListener('click',()=>select(b.dataset.model)));
  ['a','b'].forEach(key=>{const button=$(key==='a'?'lamp3dA':'lamp3dB');if(button)button.addEventListener('click',()=>lampController?.toggle(key));});
  const lampReset=$('lamp3dReset');if(lampReset)lampReset.addEventListener('click',()=>lampController?.reset());
@@ -1725,11 +1726,28 @@ function initInteractive3D(){
  $('model3dRotate').onclick=()=>{autoRotate=!autoRotate;$('model3dRotate').textContent=autoRotate?'Oprește rotirea':'Pornește rotirea';$('model3dRotate').setAttribute('aria-pressed',String(autoRotate));};
  $('model3dFullscreen').onclick=async()=>{try{if(!document.fullscreenElement){await stage.requestFullscreen();}else{await document.exitFullscreen();}}catch(e){if(toolStatus)toolStatus.textContent='Ecranul complet nu este disponibil în acest browser.';}};
  $('model3dShot').onclick=()=>{try{renderer.render(scene,camera);const a=document.createElement('a');a.download='electrician-expert-model-3d.png';a.href=renderer.domElement.toDataURL('image/png');a.click();if(toolStatus)toolStatus.textContent='Imaginea modelului 3D a fost pregătită.';}catch(e){if(toolStatus)toolStatus.textContent='Captura nu este disponibilă pentru această randare.';}};
+ let wireframe=false,lighting=true,animationSpeed=1;
+ const originalWireframes=new Map();
+ function setWireframe(enabled){
+  wireframe=enabled;
+  world.traverse(object=>{if(!object.isMesh||!object.material)return;
+   const materials=Array.isArray(object.material)?object.material:[object.material];
+   materials.forEach(material=>{if(!originalWireframes.has(material))originalWireframes.set(material,!!material.wireframe);material.wireframe=enabled?true:originalWireframes.get(material);});
+  });
+  const button=$('model3dWire');button.textContent=enabled?'Dezactivează wireframe':'Mod wireframe';button.setAttribute('aria-pressed',String(enabled));
+  if(toolStatus)toolStatus.textContent=enabled?'Afișare wireframe activă.':'Afișare normală a suprafețelor activă.';
+ }
+ $('model3dWire').onclick=()=>setWireframe(!wireframe);
+ $('model3dLighting').onclick=()=>{lighting=!lighting;keyLight.visible=lighting;rimLight.visible=lighting;$('model3dLighting').textContent=lighting?'Oprește iluminarea':'Pornește iluminarea';$('model3dLighting').setAttribute('aria-pressed',String(lighting));if(toolStatus)toolStatus.textContent=lighting?'Iluminarea suplimentară este activă.':'Iluminarea suplimentară este oprită; lumina ambientală rămâne activă.';};
+ $('model3dSpeed').addEventListener('input',event=>{animationSpeed=Number(event.target.value);if(toolStatus)toolStatus.textContent='Viteza animației: '+animationSpeed.toFixed(2)+'×';});
+ $('model3dQuality').addEventListener('change',event=>{const ratio=Math.min(window.devicePixelRatio||1,Number(event.target.value));renderer.setPixelRatio(ratio);resize();if(toolStatus)toolStatus.textContent='Calitate grafică actualizată: '+event.target.options[event.target.selectedIndex].text+'.';});
+ $('model3dFrame').onclick=()=>{const bounds=new THREE.Box3().setFromObject(world),center=new THREE.Vector3(),size=new THREE.Vector3();bounds.getCenter(center);bounds.getSize(size);const radius=Math.max(size.x,size.y,size.z)*.72;const direction=new THREE.Vector3(4.4,3.2,6.4).normalize();controls.target.copy(center);camera.position.copy(center).add(direction.multiplyScalar(Math.max(3.5,radius*2.35)));camera.near=.1;camera.far=Math.max(100,radius*20);camera.updateProjectionMatrix();controls.update();if(toolStatus)toolStatus.textContent='Modelul a fost centrat automat în fereastră.';};
+
 
  function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
  if('ResizeObserver' in window)new ResizeObserver(resize).observe(stage);else window.addEventListener('resize',resize);
  const clock=new THREE.Clock();
- function animate(){raf=requestAnimationFrame(animate);const t=clock.getElapsedTime();if(!paused){if(autoRotate)world.rotation.y+=.0015;animated.forEach(a=>{if(a.kind==='orbit'){const angle=t*a.speed+a.phase;a.object.position.set(a.radius*Math.cos(angle),0,a.radius*Math.sin(angle));}else if(a.kind==='glow'){a.object.material.opacity=.65+.25*Math.sin(t*2+a.phase);a.object.material.transparent=true;}else if(a.kind==='coil'){a.object.rotation.y=Math.sin(t+a.phase)*.025;}else if(a.kind==='flow'){a.object.material.opacity=.45+.45*Math.sin(t*2+a.phase);a.object.material.transparent=true;}else if(a.kind==='bulbGlow'){a.object.material.emissiveIntensity=.18+.22*(.5+.5*Math.sin(t*2));}else if(a.kind==='lampLight'){a.object.intensity=5+2*(.5+.5*Math.sin(t*2));}});}controls.update();renderer.render(scene,camera);}
+ function animate(){raf=requestAnimationFrame(animate);const t=clock.getElapsedTime();if(!paused){if(autoRotate)world.rotation.y+=.0015*animationSpeed;animated.forEach(a=>{if(a.kind==='orbit'){const angle=t*a.speed+a.phase;a.object.position.set(a.radius*Math.cos(angle),0,a.radius*Math.sin(angle));}else if(a.kind==='glow'){a.object.material.opacity=.65+.25*Math.sin(t*2+a.phase);a.object.material.transparent=true;}else if(a.kind==='coil'){a.object.rotation.y=Math.sin(t+a.phase)*.025;}else if(a.kind==='flow'){a.object.material.opacity=.45+.45*Math.sin(t*2+a.phase);a.object.material.transparent=true;}else if(a.kind==='bulbGlow'){a.object.material.emissiveIntensity=.18+.22*(.5+.5*Math.sin(t*2));}else if(a.kind==='lampLight'){a.object.intensity=5+2*(.5+.5*Math.sin(t*2));}});}controls.update();renderer.render(scene,camera);}
  select('lamp');resize();animate();window.__ee3dReady=true;const fallback=document.getElementById('model3dFallback');if(fallback)fallback.hidden=true;stage.addEventListener('model3d-ready',()=>{if(fallback)fallback.hidden=true;});stage.dispatchEvent(new Event('model3d-ready'));
 }
 
