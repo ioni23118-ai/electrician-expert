@@ -193,7 +193,7 @@
 .plans-check{padding:14px;border:1px solid #47708b;border-radius:12px;background:#102238;margin-top:14px}
 .plans-check button{margin:5px 6px 0 0}
 @media(max-width:650px){.plans-doc-example{grid-template-columns:1fr}.plans-doc-sheet{min-height:170px}}
-</style></head>
+\n.aiUploadRow{max-width:800px;margin:0 auto 8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.aiAttachButton{border:1px solid #315b7c;background:#102b43;color:#d8edff;border-radius:10px;padding:8px 12px;font-size:12px}.aiAttachButton:hover{border-color:#69bfff}.aiUploadHint{font-size:10px;color:var(--muted)}.aiImagePreview{max-width:800px;margin:0 auto 8px;padding:8px;display:flex;align-items:center;gap:10px;border:1px solid #31506e;border-radius:12px;background:#0c1c2d;font-size:11px;color:#cfe7ff}.aiImagePreview[hidden]{display:none}.aiImagePreview img{width:54px;height:54px;object-fit:cover;border-radius:8px}.aiImagePreview span{flex:1;overflow-wrap:anywhere}.aiImagePreview button{border:0;background:transparent;color:#ffd0bd;font-size:22px}.aiMessage.user img.aiAttachedThumb{display:block;max-width:min(260px,100%);max-height:190px;object-fit:contain;margin-top:8px;border-radius:10px;border:1px solid #31506e}\n</style></head>
 <body><div id="splash" role="status" aria-label="Se încarcă ELECTRICIAN-EXPERT"><div class="splashInner"><img class="splashLogo" src="./icon.svg" alt="Logo ELECTRICIAN-EXPERT"><div class="splashName">ELECTRICIAN-EXPERT</div><div class="splashSub">ÎNVĂȚARE • TEHNOLOGIE • SIGURANȚĂ</div></div></div><script>
 /* Ecranul de pornire nu trebuie să depindă de încărcarea bibliotecilor externe. */
 window.setTimeout(function(){
@@ -790,8 +790,8 @@ montaj sau intervenție.</li></ol></div></section>
   </div>
  </div>
  <div class="aiComposerWrap"><div class="aiStatusLine" id="aiStatus" aria-live="polite">Gata de conversație</div>
-  <form id="aiForm" class="aiForm"><label class="srOnly" for="aiQuestion">Scrie mesajul pentru AI</label><textarea id="aiQuestion" aria-label="Scrie întrebarea pentru asistentul AI" maxlength="1200" rows="1" placeholder="Scrie o întrebare…" required></textarea><button class="aiSendButton" id="aiSend" type="submit" aria-label="Trimite mesajul">↑</button></form>
-  <div class="aiComposerFoot">Enter pentru trimitere · AI-ul poate greși. Verifică informațiile în surse de încredere.</div>
+  <div class="aiUploadRow"><input id="aiImageFile" type="file" accept="image/jpeg,image/png,image/webp" hidden><button class="aiAttachButton" id="aiAttach" type="button" aria-label="Atașează o fotografie">＋ Fotografie</button><span class="aiUploadHint">JPG, PNG sau WebP · max. 12 MB</span></div><div id="aiImagePreview" class="aiImagePreview" hidden><img id="aiImagePreviewImg" alt="Previzualizare fotografie atașată"><span id="aiImagePreviewName"></span><button id="aiRemoveImage" type="button" aria-label="Elimină fotografia">×</button></div><form id="aiForm" class="aiForm"><label class="srOnly" for="aiQuestion">Scrie mesajul pentru AI</label><textarea id="aiQuestion" aria-label="Scrie întrebarea pentru asistentul AI" maxlength="1200" rows="1" placeholder="Scrie o întrebare sau atașează o fotografie…"></textarea><button class="aiSendButton" id="aiSend" type="submit" aria-label="Trimite mesajul">↑</button></form>
+  <div class="aiComposerFoot">Poți trimite o fotografie dintr-un proiect sau plan. AI-ul explică elementele vizibile, dar nu verifică siguranța ori corectitudinea instalației.</div>
  </div>
 </div>
 </section>
@@ -1337,20 +1337,59 @@ function aiLessonContext(question){
  .filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,4)
  .map(x=>({title:x.lesson.title,content:String(x.lesson.content||'').slice(0,1800)}));
 }
-async function aiAsk(question){
- const q=String(question||'').trim();if(!q||q.length>1200)return;
- $('aiQuestion').value='';$('aiSend').disabled=true;$('aiStatus').textContent='Profesorul pregătește explicația…';
- aiAddMessage('user',q);aiConversation.push({role:'user',content:q});
+let aiSelectedImage=null,aiSelectedImageUrl='';
+async function aiCompressImage(file){
+ if(!file||!['image/jpeg','image/png','image/webp'].includes(file.type))throw new Error('Alege o fotografie JPG, PNG sau WebP.');
+ if(file.size>12*1024*1024)throw new Error('Fotografia originală trebuie să fie mai mică de 12 MB.');
+ const url=URL.createObjectURL(file);
  try{
-  const response=await fetch(SUPABASE_URL+'/functions/v1/ai-tutor',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY},body:JSON.stringify({question:q,history:aiConversation.slice(-8),lesson_context:aiLessonContext(q)})});
+  const img=new Image();img.src=url;await img.decode();
+  const scale=Math.min(1,1600/Math.max(img.naturalWidth,img.naturalHeight));
+  const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
+  const ctx=canvas.getContext('2d');if(!ctx)throw new Error('Nu am putut pregăti fotografia în acest browser.');
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);
+  let dataUrl=canvas.toDataURL('image/jpeg',0.82);
+  if(dataUrl.length>5_300_000)dataUrl=canvas.toDataURL('image/jpeg',0.68);
+  if(dataUrl.length>5_300_000)throw new Error('Fotografia este prea mare după comprimare. Alege o imagine mai mică.');
+  return {mimeType:'image/jpeg',data:dataUrl.split(',')[1]};
+ }finally{URL.revokeObjectURL(url);}
+}
+function aiShowImagePreview(file,url){
+ $('aiImagePreviewImg').src=url;$('aiImagePreviewName').textContent=file.name||'Fotografie atașată';$('aiImagePreview').hidden=false;
+}
+$('aiAttach').addEventListener('click',()=>$('aiImageFile').click());
+$('aiImageFile').addEventListener('change',async e=>{
+ const file=e.target.files&&e.target.files[0];if(!file)return;
+ $('aiStatus').textContent='Pregătesc fotografia…';$('aiAttach').disabled=true;
+ try{
+  const payload=await aiCompressImage(file);
+  if(aiSelectedImageUrl)URL.revokeObjectURL(aiSelectedImageUrl);
+  aiSelectedImage=payload;aiSelectedImageUrl=URL.createObjectURL(file);aiShowImagePreview(file,aiSelectedImageUrl);
+  $('aiStatus').textContent='Fotografie pregătită. Poți adăuga o întrebare și trimite.';
+ }catch(err){$('aiStatus').textContent=err.message||'Fotografia nu a putut fi pregătită.';aiSelectedImage=null;}
+ finally{$('aiAttach').disabled=false;e.target.value='';}
+});
+$('aiRemoveImage').addEventListener('click',()=>{
+ aiSelectedImage=null;if(aiSelectedImageUrl)URL.revokeObjectURL(aiSelectedImageUrl);aiSelectedImageUrl='';
+ $('aiImagePreview').hidden=true;$('aiImagePreviewImg').removeAttribute('src');$('aiImagePreviewName').textContent='';$('aiStatus').textContent='Fotografia a fost eliminată.';
+});
+async function aiAsk(question,imagePayload=null){
+ const q=String(question||'').trim();if((!q&&!imagePayload)||q.length>1200)return;
+ const userText=q||'Analizează fotografia atașată și explică elementele vizibile.';
+ $('aiQuestion').value='';$('aiSend').disabled=true;$('aiAttach').disabled=true;$('aiStatus').textContent=imagePayload?'Profesorul analizează fotografia și întrebarea…':'Profesorul pregătește explicația…';
+ aiAddMessage('user',userText);if(imagePayload){const bubble=$('aiMessages').lastElementChild;const thumb=document.createElement('img');thumb.className='aiAttachedThumb';thumb.src=aiSelectedImageUrl;thumb.alt='Fotografie atașată pentru analiză';bubble.append(thumb);}
+ aiConversation.push({role:'user',content:userText});
+ try{
+  const response=await fetch(SUPABASE_URL+'/functions/v1/ai-tutor',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY},body:JSON.stringify({question:q||'Analizează fotografia atașată și descrie elementele vizibile.',image:imagePayload,history:aiConversation.slice(-8),lesson_context:aiLessonContext(q)})});
   const data=await response.json().catch(()=>({}));
   if(!response.ok)throw new Error(data.error==='ai_not_configured'?'Profesorul AI nu este încă activat. Administratorul trebuie să configureze cheia furnizorului AI în Supabase.':(data.message||'Serviciul AI nu este disponibil momentan. Încearcă din nou mai târziu.'));
-  const answer=String(data.answer||'Nu am putut formula un răspuns. Încearcă o întrebare mai precisă.');
-  aiAddMessage('assistant',answer,'',q);aiConversation.push({role:'assistant',content:answer});$('aiStatus').textContent='Răspuns generat · verifică informațiile în surse de încredere';
+  const answer=String(data.answer||'Nu am putut formula un răspuns. Încearcă o fotografie mai clară.');
+  aiAddMessage('assistant',answer,'',q||'Analiza fotografiei atașate');aiConversation.push({role:'assistant',content:answer});$('aiStatus').textContent='Analiză generată · verifică informațiile în documentația proiectului.';
+  if(imagePayload){aiSelectedImage=null;if(aiSelectedImageUrl)URL.revokeObjectURL(aiSelectedImageUrl);aiSelectedImageUrl='';$('aiImagePreview').hidden=true;$('aiImagePreviewImg').removeAttribute('src');$('aiImagePreviewName').textContent='';}
  }catch(error){aiAddMessage('assistant',error.message||'A apărut o eroare. Încearcă din nou.', 'error');$('aiStatus').textContent='Serviciu indisponibil';}
- finally{$('aiSend').disabled=false;$('aiQuestion').focus();}
+ finally{$('aiSend').disabled=false;$('aiAttach').disabled=false;$('aiQuestion').focus();}
 }
-$('aiForm').addEventListener('submit',e=>{e.preventDefault();aiAsk($('aiQuestion').value);});
+$('aiForm').addEventListener('submit',e=>{e.preventDefault();aiAsk($('aiQuestion').value,aiSelectedImage);});
 $('aiQuestion').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();if(!$('aiSend').disabled)$('aiForm').requestSubmit();}});
 $('aiQuestion').addEventListener('input',()=>{const field=$('aiQuestion');field.style.height='auto';field.style.height=Math.min(field.scrollHeight,130)+'px';});
 $('aiClear').addEventListener('click',()=>{aiConversation.length=0;$('aiMessages').innerHTML='<div class="aiWelcome"><b>Conversație nouă</b><p>Ce ai vrea să înveți astăzi?</p></div>';$('aiStatus').textContent='Pregătit pentru întrebări';});
