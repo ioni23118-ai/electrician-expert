@@ -224,6 +224,12 @@ window.filterFeatureTiles=function(query){var q=String(query||'').trim().toLocal
  <div class="model3d-controls"><button class="btn" id="babylonLessonPrev" type="button" disabled>Pasul anterior</button><button class="btn primary" id="babylonLessonNext" type="button">Următorul pas</button><span class="tag" id="babylonLessonCount">Pasul 1 din 3</span></div>
  <h4 id="babylonLessonTitle">Observă modelul</h4><p id="babylonLessonText" class="muted" aria-live="polite">Selectează o componentă pentru a începe explorarea.</p>
  <p class="muted" id="babylonLessonTask">Sarcină: rotește scena și identifică elementele principale.</p></div>
+ <div class="panel" style="margin-top:12px" id="babylonQuizPanel"><div class="sectionHead"><div><div class="eyebrow">Verifică ce ai învățat</div><h3>Test interactiv pentru modelul 3D</h3></div><span class="tag">Autoevaluare</span></div>
+ <p class="muted">Răspunde la întrebări despre modelul selectat. Primești feedback după verificarea fiecărui răspuns.</p>
+ <p id="babylonQuizQuestion" aria-live="polite">Întrebarea 1</p>
+ <select class="field" id="babylonQuizAnswer" aria-label="Alege răspunsul"><option value="">Alege un răspuns</option></select>
+ <div class="model3d-controls"><button class="btn primary" id="babylonQuizCheck" type="button">Verifică răspunsul</button><button class="btn" id="babylonQuizNext" type="button" disabled>Următoarea întrebare</button><button class="btn" id="babylonQuizRestart" type="button">Reia testul</button></div>
+ <p id="babylonQuizFeedback" class="muted" role="status">Scor: 0 din 0 răspunsuri verificate.</p></div>
  <div class="panel" style="margin-top:12px"><div class="sectionHead"><div><div class="eyebrow">Iluminare și atmosferă</div><h3>Configurează lumina scenei</h3></div><span class="tag">Randare 3D</span></div>
  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px">
  <label class="muted">Lumină ambientală <input class="field" id="babylonAmbient" type="range" min="0.1" max="1.8" step=".05" value=".9"><output id="babylonAmbientVal">0.90</output></label>
@@ -1861,7 +1867,32 @@ function initBabylonStudio(){
   document.getElementById('babylonLessonPrev').addEventListener('click',()=>{lessonStep=Math.max(0,lessonStep-1);renderLesson();});
   document.getElementById('babylonLessonNext').addEventListener('click',()=>{const n=(lessonContent[active]||lessonContent.transformer).length;lessonStep=lessonStep===n-1?0:lessonStep+1;renderLesson();});
   renderLesson();
-  document.querySelectorAll('[data-babylon-model]').forEach(b=>b.addEventListener('click',()=>select(b.dataset.babylonModel)));
+  document.querySelectorAll('[data-babylon-model]').forEach(b=>b.addEventListener('click',()=>select(b.dataset.babylonModel)));  const quizBank={
+   transformer:[
+    {q:'Care este rolul principal al miezului magnetic într-un transformator?',o:['Ajută la ghidarea fluxului magnetic','Stochează combustibil','Produce lumină'],a:0,why:'Miezul magnetic oferă o cale pentru fluxul magnetic variabil.'},
+    {q:'Ce reprezintă cele două grupuri colorate din model?',o:['Învelișuri atomice','Înfășurări ilustrative','Polii unui magnet'],a:1,why:'Bobinele colorate reprezintă înfășurări, desenate separat pentru învățare.'},
+    {q:'Cum transferă un transformator energia între înfășurări?',o:['Prin inducție electromagnetică','Prin ardere','Prin frecare mecanică'],a:0,why:'Transformatorul funcționează pe baza inducției electromagnetice.'}
+   ],
+   atom:[
+    {q:'Ce se află în centrul reprezentării atomice?',o:['Un miez magnetic','Nucleul','O bobină'],a:1,why:'Nucleul este reprezentat în centrul modelului atomic.'},
+    {q:'Ce ilustrează sferele mici din model?',o:['Electronii','Polii magnetici','Înfășurările'],a:0,why:'Sferele mici sunt reprezentări didactice ale electronilor.'},
+    {q:'Cum trebuie interpretate inelele modelului?',o:['Ca orbite exacte la scară','Ca învelișuri electronice simplificate','Ca fire electrice'],a:1,why:'Inelele sunt o schemă vizuală simplificată, nu traiectorii exacte.'}
+   ],
+   magnet:[
+    {q:'Ce indică etichetele nord și sud?',o:['Polii magnetului','Terminalele unei prize','Straturile atomului'],a:0,why:'Nord și sud sunt denumirile celor doi poli magnetici.'},
+    {q:'Ce ilustrează liniile curbe din jurul magnetului?',o:['Linii de câmp magnetic','Trasee de cabluri','Raze de lumină'],a:0,why:'Liniile sunt o reprezentare schematică a câmpului magnetic.'},
+    {q:'Ce fel de reprezentare este scena magnetică?',o:['O măsurare certificată','O schemă conceptuală','O instrucțiune de instalare'],a:1,why:'Modelul este conceptual și nu reprezintă un instrument de măsurare.'}
+   ]
+  };
+  let quizIndex=0,quizScore=0,quizChecked=0,quizLocked=false;
+  const quizQuestion=document.getElementById('babylonQuizQuestion'),quizAnswer=document.getElementById('babylonQuizAnswer'),quizFeedback=document.getElementById('babylonQuizFeedback'),quizCheck=document.getElementById('babylonQuizCheck'),quizNext=document.getElementById('babylonQuizNext');
+  function renderQuiz(){const qs=quizBank[active]||quizBank.transformer,q=qs[quizIndex];quizQuestion.textContent='Întrebarea '+(quizIndex+1)+' din '+qs.length+': '+q.q;quizAnswer.replaceChildren(new Option('Alege un răspuns',''));q.o.forEach((v,i)=>quizAnswer.add(new Option(v,String(i))));quizAnswer.disabled=false;quizCheck.disabled=false;quizNext.disabled=true;quizLocked=false;quizFeedback.textContent='Scor: '+quizScore+' din '+quizChecked+' răspunsuri verificate.';}
+  quizCheck.addEventListener('click',()=>{if(quizLocked)return;if(quizAnswer.value===''){quizFeedback.textContent='Alege un răspuns înainte de verificare.';return;}const q=quizBank[active][quizIndex],correct=Number(quizAnswer.value)===q.a;quizChecked++;if(correct)quizScore++;quizLocked=true;quizAnswer.disabled=true;quizCheck.disabled=true;quizNext.disabled=false;quizFeedback.textContent=(correct?'Corect! ':'Nu chiar. Răspuns corect: '+q.o[q.a]+'. ')+q.why+' Scor: '+quizScore+' din '+quizChecked+'.';});
+  quizNext.addEventListener('click',()=>{const qs=quizBank[active];if(quizIndex<qs.length-1){quizIndex++;renderQuiz();}else{quizQuestion.textContent='Test încheiat!';quizAnswer.replaceChildren(new Option('Test finalizat',''));quizAnswer.disabled=true;quizCheck.disabled=true;quizNext.disabled=true;quizFeedback.textContent='Rezultat final: '+quizScore+' din '+quizChecked+'. Apasă „Reia testul” pentru o nouă încercare.';}});
+  document.getElementById('babylonQuizRestart').addEventListener('click',()=>{quizIndex=0;quizScore=0;quizChecked=0;renderQuiz();});
+  renderQuiz();
+  document.querySelectorAll('[data-babylon-model]').forEach(b=>b.addEventListener('click',()=>{quizIndex=0;quizScore=0;quizChecked=0;renderQuiz();}));
+
   document.getElementById('babylonReset').onclick=()=>{camera.alpha=-Math.PI/2.2;camera.beta=Math.PI/2.55;camera.radius=active==='transformer'?8:6.5;camera.setTarget(B.Vector3.Zero());};
   document.getElementById('babylonWire').onclick=()=>applyWire(!wire);
   document.getElementById('babylonSpin').onclick=()=>{spin=!spin;const b=document.getElementById('babylonSpin');b.textContent=spin?'Oprește rotirea':'Pornește rotirea';b.setAttribute('aria-pressed',String(spin));};
