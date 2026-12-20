@@ -1854,7 +1854,7 @@ function initBabylonStudio(){
   for(let i=-8;i<=8;i++){const a=B.MeshBuilder.CreateLines('gridX'+i,{points:[new B.Vector3(i,-1.64,-8),new B.Vector3(i,-1.64,8)]},scene);a.color=new B.Color3(.12,.23,.34);const b=B.MeshBuilder.CreateLines('gridZ'+i,{points:[new B.Vector3(-8,-1.64,i),new B.Vector3(8,-1.64,i)]},scene);b.color=new B.Color3(.12,.23,.34);}
   const mat=(name,hex,metal=.3,rough=.35)=>{const m=new B.PBRMaterial(name,scene);m.albedoColor=B.Color3.FromHexString(hex);m.metallic=metal;m.roughness=rough;return m;};
   const M={core:mat('Core','#315a7b',.8),copper:mat('Copper','#c87543',.72),gold:mat('Gold','#e9bd62',.55),blue:mat('Blue','#258fce',.45),violet:mat('Violet','#9874e8',.4),white:mat('Ceramic','#dce9f4',.15),red:mat('Red','#e16f68',.35)};
-  function clear(){if(root){root.getChildMeshes().forEach(x=>x.dispose(false,true));root.dispose();}root=new B.TransformNode('modelRoot',scene);}
+  function clear(){if(root){root.getChildMeshes().forEach(x=>{const custom=x.metadata?.studioMaterial;if(custom?.material&&custom.material!==x.metadata?.baseMaterial)x.material=null;x.dispose(false,false);});root.dispose(false,false);}root=new B.TransformNode('modelRoot',scene);}
   function add(name,obj,material,description,pos){obj.name=name;obj.position.set(...pos);obj.material=material;obj.parent=root;obj.metadata={title:name,description,baseMaterialName:material.name};obj.isPickable=true;return obj;}
   function box(name,size,material,description,pos){return add(name,B.MeshBuilder.CreateBox(name,{width:size[0],height:size[1],depth:size[2]},scene),material,description,pos);}
   function sphere(name,d,material,description,pos){return add(name,B.MeshBuilder.CreateSphere(name,{diameter:d,segments:32},scene),material,description,pos);}
