@@ -143,6 +143,10 @@
 .lamp-scene-foot{text-align:center;color:#b9d3e8;font-size:10px;padding:10px 2px 1px}
 @media(max-width:560px){.lamp-stage-board{min-height:255px;padding:12px 6px;gap:7px}.fallback-switch{min-height:76px}.fallback-switch b{font-size:10px}.lamp-unit-label{font-size:9px}.fallback-bulb{width:62px;height:78px}.fallback-bulb:before{left:16px;right:16px}.fallback-bulb:after{left:27px;height:37px}.lamp-socket-face{width:62px;height:46px}}
 
+
+.lamp3d-status{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:1;padding:8px 14px;border:1px solid #a67c2a;border-radius:20px;background:#091a2deF;color:#ffdc76;font-weight:900;font-size:12px;letter-spacing:.04em;pointer-events:none;white-space:nowrap;box-shadow:0 4px 18px #0008}
+.lamp3d-status.is-on{color:#8dffae;border-color:#22ce69;box-shadow:0 0 20px #22ce6966}
+
 </style></head>
 <body><div id="splash" role="status" aria-label="Se încarcă ELECTRICIAN-EXPERT"><div class="splashInner"><img class="splashLogo" src="./icon.svg" alt="Logo ELECTRICIAN-EXPERT"><div class="splashName">ELECTRICIAN-EXPERT</div><div class="splashSub">ÎNVĂȚARE • TEHNOLOGIE • SIGURANȚĂ</div></div></div><script>
 /* Ecranul de pornire nu trebuie să depindă de încărcarea bibliotecilor externe. */
@@ -1610,20 +1614,51 @@ function initInteractive3D(){
   for(let i=0;i<5;i++){const x=-.3+i*.15;const flow=tube(world,[[x,-1.48,.55],[x+.08,-.8,.55],[x-.08,0,.55],[x+.08,.8,.55],[x,1.48,.55]],.012,gold);animated.push({object:flow,kind:'flow',phase:i});}
  }
  function lampModel(){
-  // Dioramă 3D educațională: componente independente, fără trasee sau borne de cablare.
-  const base=mat(0x70452b,.15,.7),edge=mat(0x9b6337,.2,.6),ivory=mat(0xe5edf5,.15,.28),rocker=mat(0xffffff,.08,.22),glow=mat(0xffd34e,.1,.18,0xffb900);
+  // Dioramă 3D interactivă: întrerupătoare și bec virtual, fără cablaje reale.
+  const base=mat(0x70452b,.15,.7),edge=mat(0x9b6337,.2,.6),ivory=mat(0xe5edf5,.15,.28),rockerMat=mat(0xffffff,.08,.22),metal=mat(0xb8c7d3,.72,.24),darkSocket=mat(0x25394b,.55,.35);
   box(world,[5.2,.22,3.2],base,[0,-1.28,0]);box(world,[5.28,.08,3.28],edge,[0,-1.43,0]);
-  // Două întrerupătoare virtuale, desenate separat.
-  [-1.65,1.65].forEach((x,i)=>{box(world,[.92,.24,.72],dark,[x,-.98,0]);box(world,[.72,.16,.56],ivory,[x,-.78,0]);const rockerMesh=box(world,[.38,.13,.4],rocker,[x,-.65,.03]);rockerMesh.rotation.z=.08;box(world,[.18,.035,.08],i?blue:gold,[x,-.56,.26]);});
-  // Bec central stilizat, cu suport și halou luminos.
-  const socket=new THREE.Mesh(new THREE.CylinderGeometry(.34,.42,.38,32),ivory);socket.position.set(0,-.83,0);world.add(socket);
-  const neck=new THREE.Mesh(new THREE.CylinderGeometry(.19,.22,.25,24),gold);neck.position.set(0,-.51,0);world.add(neck);
-  const bulb=sphere(world,.48,glow,[0,.04,0]);bulb.scale.set(.82,1.16,.82);
-  const tip=new THREE.Mesh(new THREE.CylinderGeometry(.09,.12,.22,20),gold);tip.position.set(0,-.34,0);world.add(tip);
-  const halo=new THREE.PointLight(0xffc94a,7,5);halo.position.set(0,.1,0);world.add(halo);
-  animated.push({object:bulb,kind:'bulbGlow',phase:0},{object:halo,kind:'lampLight',phase:0});
-  const labelMat=mat(0x183b68,.2,.4);
-  [-1.65,1.65].forEach((x,i)=>{const plaque=box(world,[1.02,.12,.3],labelMat,[x,-.38,.05]);plaque.rotation.x=-.08;});
+  const lampState={a:false,b:false};
+  const switchMeshes=[];
+  const bulbMat=new THREE.MeshStandardMaterial({color:0xffdf72,roughness:.18,metalness:.05,emissive:0x241600,emissiveIntensity:.08});
+  const bulb=sphere(world,.43,bulbMat,[0,.34,0]);bulb.scale.set(.82,1.16,.82);
+  const bulbLight=new THREE.PointLight(0xffc94a,0,6);bulbLight.position.set(0,.35,0);world.add(bulbLight);
+  const status=document.createElement('div');status.className='lamp3d-status';status.textContent='BECUL ESTE STINS';stage.appendChild(status);
+  const switchGroups=[];
+  [-1.72,1.72].forEach((x,i)=>{
+   const key=i?'b':'a',group=new THREE.Group();group.position.set(x,-.55,.15);world.add(group);
+   box(group,[.92,.2,.72],dark,[0,-.38,0]);box(group,[.78,.16,.62],ivory,[0,-.22,.03]);
+   const rockerGroup=new THREE.Group();rockerGroup.position.set(0,-.08,.12);group.add(rockerGroup);
+   const plate=box(rockerGroup,[.42,.14,.43],rockerMat,[0,0,0]);plate.userData.switchKey=key;plate.userData.isLampSwitch=true;
+   const indicator=box(rockerGroup,[.2,.035,.075],mat(0x526779,.15,.25),[0,-.09,.25]);
+   indicator.userData.switchKey=key;indicator.userData.isLampSwitch=true;
+   const hit=box(rockerGroup,[.62,.22,.62],mat(0xffffff,0,1),[0,0,0]);hit.material.transparent=true;hit.material.opacity=0;hit.userData.switchKey=key;hit.userData.isLampSwitch=true;
+   switchGroups.push({key,rockerGroup,indicator});switchMeshes.push(hit,plate,indicator);
+  });
+  // Becul are soclu propriu, iar priza este un obiect 3D separat, decorativ.
+  const socket=new THREE.Mesh(new THREE.CylinderGeometry(.32,.39,.34,32),ivory);socket.position.set(0,-.62,0);world.add(socket);
+  const thread=new THREE.Mesh(new THREE.CylinderGeometry(.2,.23,.2,24),metal);thread.position.set(0,-.39,0);world.add(thread);
+  for(let k=0;k<3;k++){const ring=torus(world,.205,.018,metal,[Math.PI/2,0,0],[0,-.35+k*.055,0]);}
+  const filament=tube(world,[[-.09,.03,0],[-.04,.22,0],[0,.27,0],[.04,.22,0],[.09,.03,0]],.012,gold);
+  // Priză virtuală pe placa de prezentare, fără terminale sau trasee.
+  const outlet=new THREE.Group();outlet.position.set(0,-1.04,1.05);world.add(outlet);
+  box(outlet,[1.12,.18,.82],darkSocket,[0,0,0]);box(outlet,[.96,.12,.68],ivory,[0,.1,0]);
+  const face=new THREE.Mesh(new THREE.CylinderGeometry(.28,.28,.035,48),metal);face.rotation.x=Math.PI/2;face.position.set(0,.18,.25);outlet.add(face);
+  [-.105,.105].forEach(x=>{const hole=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.02,20),darkSocket);hole.rotation.x=Math.PI/2;hole.position.set(x,.19,.276);outlet.add(hole);});
+  const earth=new THREE.Mesh(new THREE.SphereGeometry(.027,16,12),gold);earth.position.set(0,.19,.28);outlet.add(earth);
+  function updateLamp(){
+   const on=lampState.a&&lampState.b;
+   bulbMat.emissive.setHex(on?0xffb900:0x241600);bulbMat.emissiveIntensity=on?1.15:.08;
+   bulbMat.color.setHex(on?0xfff1b2:0x9a8a5c);bulbLight.intensity=on?8:0;
+   switchGroups.forEach(item=>{const active=lampState[item.key];item.rockerGroup.rotation.x=active?-.22:.22;item.indicator.material.color.setHex(active?0x35df7b:0x526779);});
+   status.textContent=on?'BECUL ESTE APRINS':'BECUL ESTE STINS';status.classList.toggle('is-on',on);
+  }
+  const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
+  renderer.domElement.addEventListener('pointerup',event=>{
+   const rect=renderer.domElement.getBoundingClientRect();pointer.x=((event.clientX-rect.left)/rect.width)*2-1;pointer.y=-((event.clientY-rect.top)/rect.height)*2+1;
+   raycaster.setFromCamera(pointer,camera);const hit=raycaster.intersectObjects(switchMeshes,false)[0];
+   if(hit&&hit.object.userData.switchKey){const key=hit.object.userData.switchKey;lampState[key]=!lampState[key];updateLamp();}
+  });
+  updateLamp();
  }
  function atomsModel(){
   const nucleus=new THREE.Group();world.add(nucleus);
@@ -1648,7 +1683,7 @@ function initInteractive3D(){
  if('ResizeObserver' in window)new ResizeObserver(resize).observe(stage);else window.addEventListener('resize',resize);
  const clock=new THREE.Clock();
  function animate(){raf=requestAnimationFrame(animate);const t=clock.getElapsedTime();if(!paused){world.rotation.y+=.0015;animated.forEach(a=>{if(a.kind==='orbit'){const angle=t*a.speed+a.phase;a.object.position.set(a.radius*Math.cos(angle),0,a.radius*Math.sin(angle));}else if(a.kind==='glow'){a.object.material.opacity=.65+.25*Math.sin(t*2+a.phase);a.object.material.transparent=true;}else if(a.kind==='coil'){a.object.rotation.y=Math.sin(t+a.phase)*.025;}else if(a.kind==='flow'){a.object.material.opacity=.45+.45*Math.sin(t*2+a.phase);a.object.material.transparent=true;}else if(a.kind==='bulbGlow'){a.object.material.emissiveIntensity=.18+.22*(.5+.5*Math.sin(t*2));}else if(a.kind==='lampLight'){a.object.intensity=5+2*(.5+.5*Math.sin(t*2));}});}controls.update();renderer.render(scene,camera);}
- select('lamp');resize();animate();stage.dispatchEvent(new Event('model3d-ready'));
+ select('lamp');resize();animate();const fallback=document.getElementById('model3dFallback');if(fallback)fallback.hidden=true;stage.addEventListener('model3d-ready',()=>{if(fallback)fallback.hidden=true;});stage.dispatchEvent(new Event('model3d-ready'));
 }
 
 
