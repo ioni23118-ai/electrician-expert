@@ -2861,12 +2861,12 @@ await loadData();await refreshUser();await loadQuiz();
   'Carieră':'https://commons.wikimedia.org/wiki/Special:FilePath/Electrical_parts_installed_in_apartment_building.JPG?width=900'
  };
  const photo=document.createElement('img');photo.src=photoByGroup[x.group]||photoByGroup['Fundamente'];photo.alt='Fotografie educativă pentru modulul '+x.group;photo.loading='lazy';photo.style.cssText='display:block;width:100%;max-height:250px;object-fit:contain;background:#fff;border-radius:12px;margin:10px 0';
- photo.onerror=()=>{photo.onerror=null;photo.src=photoByGroup['Fundamente'];photo.alt='Imagine alternativă: priză și fișă';};
+ photo.onerror=()=>{photo.onerror=null;photo.src='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420"><rect width="800" height="420" rx="24" fill="#eef3f8"/><g fill="none" stroke="#42627d" stroke-width="12"><rect x="315" y="105" width="170" height="170" rx="28"/><path d="M365 155v45m70-45v45M400 245v55"/></g><text x="400" y="365" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" fill="#29445b">Imagine educativă indisponibilă</text></svg>');photo.alt='Ilustrație educativă de rezervă';};
  const photoNote=document.createElement('p');photoNote.className='muted';photoNote.textContent='Fotografie ilustrativă pentru modulul '+x.group+'. Folosește-o doar pentru recunoaștere vizuală, nu ca model de intervenție.';
- const videoId=x.group==='Documente și clădiri'?'Qp8lJYEKpnM':'cpvW2kFMuYo';
- const videoTitle=x.group==='Documente și clădiri'?'Prezentare video despre proiectul unei instalații':'Prezentare video generală despre sistemul electric al locuinței';
+ const videoId='Ogtdy4VRwAc';
+ const videoTitle='Siguranța electrică pentru elevi — American Electric Power';
  const videoFrame=document.createElement('iframe');videoFrame.src='https://www.youtube-nocookie.com/embed/'+videoId;videoFrame.title=videoTitle;videoFrame.loading='lazy';videoFrame.allow='accelerometer; encrypted-media; gyroscope; picture-in-picture';videoFrame.referrerPolicy='strict-origin-when-cross-origin';videoFrame.allowFullscreen=true;videoFrame.style.cssText='display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:10px;margin:8px 0';
- const videoLink=document.createElement('a');videoLink.href='https://www.youtube.com/watch?v='+videoId;videoLink.target='_blank';videoLink.rel='noopener';videoLink.textContent='Dacă videoclipul nu pornește, deschide-l pe YouTube ↗';
+ const videoLink=document.createElement('a');videoLink.href='https://www.youtube.com/watch?v='+videoId;videoLink.target='_blank';videoLink.rel='noopener';videoLink.textContent='Deschide videoclipul pe YouTube dacă playerul nu pornește ↗';
  const videoNote=document.createElement('p');videoNote.className='muted';videoNote.textContent='Material video extern. Explicația și sarcina lecției sunt în română; clipul sursă poate avea altă limbă.';
  const mediaTitle=document.createElement('h4');mediaTitle.textContent='Fotografie și videoclip pentru această lecție';
  const mediaBox=document.createElement('div');mediaBox.className='topic';mediaBox.append(mediaTitle,photo,photoNote,videoFrame,videoNote,videoLink);
