@@ -90,6 +90,19 @@
 .smartTruthTableWrap{overflow-x:auto;margin-top:13px}.smartTruthTable{width:100%;border-collapse:collapse;font-size:12px}.smartTruthTable th,.smartTruthTable td{padding:10px 12px;text-align:left;border-bottom:1px solid #1b4c78}.smartTruthTable th{color:#7ddcff;background:#0b3159}.smartTruthTable td{color:#e2eefb}.smartTruthTable tr.is-current{background:#07523c;outline:1px solid #2ee58b}.smartTruthTable tr.is-current td:last-child{color:#a8ffc2;font-weight:800}.smartTruthNote{font-size:11px;color:#b5cce2;margin:10px 0 0}
 @media(max-width:560px){.smartTruthHead{align-items:flex-start;flex-direction:column}.smartTruthHead .btn{width:100%}.smartTruthTable th,.smartTruthTable td{padding:9px 7px;font-size:11px}}
 
+
+.model3d-stage{position:relative;isolation:isolate}
+.model3d-fallback{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;background:radial-gradient(ellipse at 50% 42%,#173b5b,#07111f 72%);color:#eaf6ff}
+.model3d-fallback[hidden]{display:none}
+.fallback-platform{width:min(90%,540px);min-height:260px;padding:24px 18px;border:2px solid #2976a4;border-radius:22px;background:linear-gradient(145deg,#8a5734,#58341f);box-shadow:0 20px 40px #0008,inset 0 2px 8px #f6c18b55;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transform:perspective(900px) rotateX(5deg)}
+.fallback-bulb{font-size:76px;line-height:1.2;filter:grayscale(1) brightness(.55);transition:filter .2s,transform .2s}
+.fallback-bulb.is-on{filter:drop-shadow(0 0 24px #ffdb4c) brightness(1.3);transform:scale(1.12)}
+.fallback-switches{display:flex;gap:16px;width:100%;justify-content:center;flex-wrap:wrap}
+.fallback-switch{min-width:130px;padding:14px;border:2px solid #8eb6d0;border-radius:13px;background:linear-gradient(#f5f8fc,#aebdca);color:#08213a;font-weight:800;box-shadow:0 6px 12px #0008}
+.fallback-switch span{display:block;margin-top:6px;color:#b33b35;font-size:11px}
+.fallback-switch[aria-pressed=true] span{color:#087a3c}
+.model3d-fallback small{color:#b7cee1;text-align:center}
+
 </style></head>
 <body><div id="splash" role="status" aria-label="Se încarcă ELECTRICIAN-EXPERT"><div class="splashInner"><img class="splashLogo" src="./icon.svg" alt="Logo ELECTRICIAN-EXPERT"><div class="splashName">ELECTRICIAN-EXPERT</div><div class="splashSub">ÎNVĂȚARE • TEHNOLOGIE • SIGURANȚĂ</div></div></div><script>
 /* Ecranul de pornire nu trebuie să depindă de încărcarea bibliotecilor externe. */
@@ -128,7 +141,7 @@ window.filterFeatureTiles=function(query){var q=String(query||'').trim().toLocal
    <button class="btn" type="button" data-model="atoms">Structură atomică</button>
    <button class="btn" type="button" data-model="lamp">Bec și două comenzi</button>
   </div>
-  <div class="model3d-stage"><canvas id="model3dCanvas" aria-label="Model 3D interactiv. Trage pentru rotire."></canvas><div class="model3d-hint">Trage pentru rotire · Gest de apropiere sau butoanele +/- pentru zoom</div></div>
+  <div class="model3d-stage"><canvas id="model3dCanvas" aria-label="Model 3D interactiv. Trage pentru rotire."></canvas><div class="model3d-fallback" id="model3dFallback"><div class="fallback-platform"><div class="fallback-bulb" id="fallbackBulb">💡</div><div class="fallback-switches"><button type="button" class="fallback-switch" data-fallback-switch="a" aria-pressed="false">Comanda A <span>OPRIT</span></button><button type="button" class="fallback-switch" data-fallback-switch="b" aria-pressed="false">Comanda B <span>OPRIT</span></button></div><p id="fallbackStatus">Activează ambele comenzi pentru a aprinde becul virtual.</p></div><small>Previzualizare 3D de rezervă · model conceptual, fără cablaje</small></div><div class="model3d-hint">Trage pentru rotire · Gest de apropiere sau butoanele +/- pentru zoom</div></div>
   <div class="model3d-controls model3d-zoom"><button class="btn" id="model3dMinus" type="button" aria-label="Micșorează">−</button><button class="btn" id="model3dReset" type="button">Resetează vederea</button><button class="btn" id="model3dPlus" type="button" aria-label="Mărește">+</button><button class="btn" id="model3dPause" type="button">Pauză animație</button></div>
   <h3 id="model3dTitle">Electroni în mișcare</h3><p id="model3dDescription" class="muted">Model abstract care ilustrează deplasarea periodică a unor particule într-o reprezentare simplificată. Nu reprezintă un circuit real.</p>
   <div class="notice">Modelele explică idei științifice la nivel vizual. Nu sunt instrumente pentru proiectarea, conectarea sau testarea instalațiilor electrice.</div>
@@ -809,6 +822,20 @@ montaj sau intervenție.</li></ol></div></section>
     var button=event.target.closest('.nav button[data-view]');
     if(button){event.preventDefault();showView(button.dataset.view);}
   });
+})();
+</script>
+<script>
+(function(){
+ var state={a:false,b:false};
+ function paint(){
+  var on=state.a&&state.b,bulb=document.getElementById('fallbackBulb'),status=document.getElementById('fallbackStatus');
+  if(bulb)bulb.classList.toggle('is-on',on);
+  if(status)status.textContent=on?'Becul virtual este APRINS!':'Activează ambele comenzi pentru a aprinde becul virtual.';
+  document.querySelectorAll('[data-fallback-switch]').forEach(function(btn){var key=btn.getAttribute('data-fallback-switch'),active=state[key];btn.setAttribute('aria-pressed',String(active));btn.querySelector('span').textContent=active?'PORNIT':'OPRIT';});
+ }
+ document.querySelectorAll('[data-fallback-switch]').forEach(function(btn){btn.addEventListener('click',function(){var key=btn.getAttribute('data-fallback-switch');state[key]=!state[key];paint();});});
+ window.addEventListener('model3d-ready',function(){var fallback=document.getElementById('model3dFallback');if(fallback)fallback.hidden=true;});
+ paint();
 })();
 </script>
 <script type="module">
@@ -1576,7 +1603,7 @@ function initInteractive3D(){
  if('ResizeObserver' in window)new ResizeObserver(resize).observe(stage);else window.addEventListener('resize',resize);
  const clock=new THREE.Clock();
  function animate(){raf=requestAnimationFrame(animate);const t=clock.getElapsedTime();if(!paused){world.rotation.y+=.0015;animated.forEach(a=>{if(a.kind==='orbit'){const angle=t*a.speed+a.phase;a.object.position.set(a.radius*Math.cos(angle),0,a.radius*Math.sin(angle));}else if(a.kind==='glow'){a.object.material.opacity=.65+.25*Math.sin(t*2+a.phase);a.object.material.transparent=true;}else if(a.kind==='coil'){a.object.rotation.y=Math.sin(t+a.phase)*.025;}else if(a.kind==='flow'){a.object.material.opacity=.45+.45*Math.sin(t*2+a.phase);a.object.material.transparent=true;}else if(a.kind==='bulbGlow'){a.object.material.emissiveIntensity=.18+.22*(.5+.5*Math.sin(t*2));}else if(a.kind==='lampLight'){a.object.intensity=5+2*(.5+.5*Math.sin(t*2));}});}controls.update();renderer.render(scene,camera);}
- select('electrons');resize();animate();
+ select('lamp');resize();animate();stage.dispatchEvent(new Event('model3d-ready'));
 }
 
 
