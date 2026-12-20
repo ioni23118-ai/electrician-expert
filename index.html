@@ -207,6 +207,13 @@
 .house3d-roof{transition:opacity .3s ease,transform .3s ease}
 .house3d-wall{transition:background .3s ease}
 #house3dCutaway[aria-pressed="true"]{background:#0f766e;color:#fff;border-color:#0f766e}
+
+.house3d-explorer{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.house3d-explorer h4{margin:5px 0;font-size:17px}
+.house3d-topic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.house3d-topic-grid button{min-height:42px;padding:9px 10px;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--card,var(--panel));color:var(--text);font:inherit;font-size:13px;cursor:pointer}
+.house3d-topic-grid button[aria-pressed="true"]{border-color:#0f766e;background:#e6fffa;color:#115e59;font-weight:700}
+@media(max-width:600px){.house3d-topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head>
 <body><div id="splash" role="status" aria-label="Se încarcă ELECTRICIAN-EXPERT"><div class="splashInner"><img class="splashLogo" src="./icon.svg" alt="Logo ELECTRICIAN-EXPERT"><div class="splashName">ELECTRICIAN-EXPERT</div><div class="splashSub">ÎNVĂȚARE • TEHNOLOGIE • SIGURANȚĂ</div></div></div><script>
 /* Ecranul de pornire nu trebuie să depindă de încărcarea bibliotecilor externe. */
@@ -483,6 +490,19 @@ window.filterFeatureTiles=function(query){var q=String(query||'').trim().toLocal
    </div>
   </div></div>
   <p class="muted">*Marcaj simbolic. Modelul nu indică amplasări normative sau cablare.</p><div class="house3d-info" id="house3dInfo" aria-live="polite"><b>Alege o zonă din model</b><p>Vei vedea explicația pe înțelesul tău.</p></div>
+  <div class="house3d-explorer"><div class="eyebrow">Ghid de explorare</div><h4>Selectează o încăpere sau un subiect</h4><p class="muted">Poți folosi aceste butoane și fără să rotești modelul.</p>
+   <div class="house3d-topic-grid">
+    <button type="button" data-house-topic="lighting">Dormitor · iluminat</button>
+    <button type="button" data-house-topic="outlets">Living · prize</button>
+    <button type="button" data-house-topic="appliances">Consumatori casnici</button>
+    <button type="button" data-house-topic="panel">Tablou și protecții</button>
+    <button type="button" data-house-topic="bathroom">Baie · mediu umed</button>
+    <button type="button" data-house-topic="earthing">Împământare</button>
+    <button type="button" data-house-topic="kitchen">Bucătărie</button>
+    <button type="button" data-house-topic="switches">Comenzi de iluminat</button>
+    <button type="button" data-house-topic="exterior">Spații exterioare</button>
+   </div>
+  </div>
  </div>
  <div class="panel" style="margin:16px 0"><div class="eyebrow">Programa cursului · de la A la Z</div><h3>Toate lecțiile</h3><div class="house-course-grid">
   <article><b>01 · Noțiuni de bază</b><p>Tensiune, curent, putere și energie; alimentare și utilizatori.</p></article>
@@ -2657,6 +2677,6 @@ await loadData();await refreshUser();await loadQuiz();
  cutaway?.addEventListener("click",()=>{const opened=model.classList.toggle("house3d-open");cutaway.setAttribute("aria-pressed",String(opened));cutaway.textContent=opened?"Arată acoperișul":"Arată interiorul";});
 
  const lessons={lighting:["Iluminatul","Corpurile de iluminat transformă energia electrică în lumină. Proiectarea ține cont de activitatea din încăpere, confort și protecțiile necesare."],outlets:["Prizele","Prizele sunt puncte de utilizare pentru aparate compatibile. Orice defect se semnalează unui adult și unui electrician calificat."],appliances:["Consumatorii","Aparatele au puteri și cerințe diferite. Proiectantul evaluează utilizarea simultană și condițiile fiecărei încăperi."],panel:["Tabloul electric","Tabloul adăpostește echipamente de distribuție și protecție. Nu se deschide și nu se atinge; verificarea aparține personalului calificat."],bathroom:["Baia","Umezeala schimbă cerințele de siguranță pentru echipamentele electrice. Produsele și măsurile de protecție sunt stabilite prin proiect și reguli aplicabile."],earthing:["Măsuri de protecție","Împământarea și legăturile echipotențiale fac parte din protecția împotriva șocului electric. Eficiența lor trebuie verificată profesional."],kitchen:["Bucătăria","Aparatele pot avea puteri diferite și pot funcționa simultan. Proiectarea ține cont de consum, mediu și instrucțiunile producătorilor."],switches:["Comenzi","Întrerupătoarele comandă iluminatul sau alte funcții. Tipul potrivit depinde de sistemul proiectat și de produs; intervențiile sunt pentru personal calificat."],exterior:["Spații exterioare","Echipamentele exterioare trebuie alese pentru expunerea la apă, praf, temperatură și solicitări mecanice. Se folosesc doar produse potrivite mediului."]};
- document.querySelectorAll("[data-house-topic]").forEach(b=>b.addEventListener("click",()=>{const v=lessons[b.dataset.houseTopic];if(v){const title=document.createElement("b"),p=document.createElement("p");title.textContent=v[0];p.textContent=v[1];info.replaceChildren(title,p);}}));
+ document.querySelectorAll("[data-house-topic]").forEach(b=>b.addEventListener("click",()=>{const v=lessons[b.dataset.houseTopic];if(v){const title=document.createElement("b"),p=document.createElement("p");title.textContent=v[0];p.textContent=v[1];info.replaceChildren(title,p);document.querySelectorAll("[data-house-topic]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));}}));
 })();
 </script>
