@@ -126,6 +126,7 @@ window.filterFeatureTiles=function(query){var q=String(query||'').trim().toLocal
    <button class="btn" type="button" data-model="magnetic">Câmp magnetic</button>
    <button class="btn" type="button" data-model="transformer">Transformator</button>
    <button class="btn" type="button" data-model="atoms">Structură atomică</button>
+   <button class="btn" type="button" data-model="lamp">Bec și două comenzi</button>
   </div>
   <div class="model3d-stage"><canvas id="model3dCanvas" aria-label="Model 3D interactiv. Trage pentru rotire."></canvas><div class="model3d-hint">Trage pentru rotire · Gest de apropiere sau butoanele +/- pentru zoom</div></div>
   <div class="model3d-controls model3d-zoom"><button class="btn" id="model3dMinus" type="button" aria-label="Micșorează">−</button><button class="btn" id="model3dReset" type="button">Resetează vederea</button><button class="btn" id="model3dPlus" type="button" aria-label="Mărește">+</button><button class="btn" id="model3dPause" type="button">Pauză animație</button></div>
@@ -1536,17 +1537,34 @@ function initInteractive3D(){
   for(let side of [-1,1])for(let i=0;i<9;i++){const y=-.78+i*.195;const coil=torus(world,.42,.055,side<0?copper:red,[Math.PI/2,0,0],[side*.9,y,.0]);coil.scale.set(1,1.2,1);animated.push({object:coil,kind:'coil',phase:i*.18});}
   for(let i=0;i<5;i++){const x=-.3+i*.15;const flow=tube(world,[[x,-1.48,.55],[x+.08,-.8,.55],[x-.08,0,.55],[x+.08,.8,.55],[x,1.48,.55]],.012,gold);animated.push({object:flow,kind:'flow',phase:i});}
  }
+ function lampModel(){
+  // Dioramă 3D educațională: componente independente, fără trasee sau borne de cablare.
+  const base=mat(0x70452b,.15,.7),edge=mat(0x9b6337,.2,.6),ivory=mat(0xe5edf5,.15,.28),rocker=mat(0xffffff,.08,.22),glow=mat(0xffd34e,.1,.18,0xffb900);
+  box(world,[5.2,.22,3.2],base,[0,-1.28,0]);box(world,[5.28,.08,3.28],edge,[0,-1.43,0]);
+  // Două întrerupătoare virtuale, desenate separat.
+  [-1.65,1.65].forEach((x,i)=>{box(world,[.92,.24,.72],dark,[x,-.98,0]);box(world,[.72,.16,.56],ivory,[x,-.78,0]);const rockerMesh=box(world,[.38,.13,.4],rocker,[x,-.65,.03]);rockerMesh.rotation.z=.08;box(world,[.18,.035,.08],i?blue:gold,[x,-.56,.26]);});
+  // Bec central stilizat, cu suport și halou luminos.
+  const socket=new THREE.Mesh(new THREE.CylinderGeometry(.34,.42,.38,32),ivory);socket.position.set(0,-.83,0);world.add(socket);
+  const neck=new THREE.Mesh(new THREE.CylinderGeometry(.19,.22,.25,24),gold);neck.position.set(0,-.51,0);world.add(neck);
+  const bulb=sphere(world,.48,glow,[0,.04,0]);bulb.scale.set(.82,1.16,.82);
+  const tip=new THREE.Mesh(new THREE.CylinderGeometry(.09,.12,.22,20),gold);tip.position.set(0,-.34,0);world.add(tip);
+  const halo=new THREE.PointLight(0xffc94a,7,5);halo.position.set(0,.1,0);world.add(halo);
+  animated.push({object:bulb,kind:'bulbGlow',phase:0},{object:halo,kind:'lampLight',phase:0});
+  const labelMat=mat(0x183b68,.2,.4);
+  [-1.65,1.65].forEach((x,i)=>{const plaque=box(world,[1.02,.12,.3],labelMat,[x,-.38,.05]);plaque.rotation.x=-.08;});
+ }
  function atomsModel(){
   const nucleus=new THREE.Group();world.add(nucleus);
   for(let i=0;i<11;i++){const a=i*2.4,z=(i%4-1.5)*.13; sphere(nucleus,.16,i%2?blue:gold,[.28*Math.cos(a),.28*Math.sin(a),z]);}
   for(let k=0;k<3;k++){const orbit=new THREE.Group();orbit.rotation.set(.45+k*.55,.35+k*.82,.2+k*.4);world.add(orbit);torus(orbit,.82+k*.32,.014,mat([0x55b7ff,0x9b83ef,0x55d2a1][k]));const e=sphere(orbit,.09,white,[.82+k*.32,0,0]);animated.push({object:e,kind:'orbit',speed:1.25+k*.3,phase:k*1.6,radius:.82+k*.32});}
  }
- const models={electrons:electronsModel,magnetic:magneticModel,transformer:transformerModel,atoms:atomsModel};
+ const models={electrons:electronsModel,magnetic:magneticModel,transformer:transformerModel,atoms:atomsModel,lamp:lampModel};
  const info={
  electrons:['Electroni în mișcare','Model 3D interactiv: particule stilizate pe orbite conceptuale. Nu reprezintă un circuit sau traiectorii fizice exacte.'],
  magnetic:['Câmp magnetic','Reprezentare tridimensională conceptuală a liniilor de câmp în jurul unui dipol.'],
  transformer:['Transformator','Model 3D educațional cu miez și înfășurări stilizate. Nu indică borne sau conexiuni de realizare.'],
- atoms:['Structură atomică','Model atomic didactic cu nucleu și învelișuri electronice stilizate; nu este la scară.']
+ atoms:['Structură atomică','Model atomic didactic cu nucleu și învelișuri electronice stilizate; nu este la scară.'],
+ lamp:['Bec și două comenzi','Dioramă tridimensională cu două întrerupătoare virtuale și un bec. Componentele sunt independente și nu reprezintă conexiuni electrice reale.']
  };
  function select(mode){active=mode;clearWorld();animated.length=0;models[mode]();document.querySelectorAll('[data-model]').forEach(b=>b.classList.toggle('primary',b.dataset.model===mode));$('model3dTitle').textContent=info[mode][0];$('model3dDescription').textContent=info[mode][1];}
  document.querySelectorAll('[data-model]').forEach(b=>b.addEventListener('click',()=>select(b.dataset.model)));
@@ -1557,7 +1575,7 @@ function initInteractive3D(){
  function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
  if('ResizeObserver' in window)new ResizeObserver(resize).observe(stage);else window.addEventListener('resize',resize);
  const clock=new THREE.Clock();
- function animate(){raf=requestAnimationFrame(animate);const t=clock.getElapsedTime();if(!paused){world.rotation.y+=.0015;animated.forEach(a=>{if(a.kind==='orbit'){const angle=t*a.speed+a.phase;a.object.position.set(a.radius*Math.cos(angle),0,a.radius*Math.sin(angle));}else if(a.kind==='glow'){a.object.material.opacity=.65+.25*Math.sin(t*2+a.phase);a.object.material.transparent=true;}else if(a.kind==='coil'){a.object.rotation.y=Math.sin(t+a.phase)*.025;}else if(a.kind==='flow'){a.object.material.opacity=.45+.45*Math.sin(t*2+a.phase);a.object.material.transparent=true;}});}controls.update();renderer.render(scene,camera);}
+ function animate(){raf=requestAnimationFrame(animate);const t=clock.getElapsedTime();if(!paused){world.rotation.y+=.0015;animated.forEach(a=>{if(a.kind==='orbit'){const angle=t*a.speed+a.phase;a.object.position.set(a.radius*Math.cos(angle),0,a.radius*Math.sin(angle));}else if(a.kind==='glow'){a.object.material.opacity=.65+.25*Math.sin(t*2+a.phase);a.object.material.transparent=true;}else if(a.kind==='coil'){a.object.rotation.y=Math.sin(t+a.phase)*.025;}else if(a.kind==='flow'){a.object.material.opacity=.45+.45*Math.sin(t*2+a.phase);a.object.material.transparent=true;}else if(a.kind==='bulbGlow'){a.object.material.emissiveIntensity=.18+.22*(.5+.5*Math.sin(t*2));}else if(a.kind==='lampLight'){a.object.intensity=5+2*(.5+.5*Math.sin(t*2));}});}controls.update();renderer.render(scene,camera);}
  select('electrons');resize();animate();
 }
 
