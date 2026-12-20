@@ -214,6 +214,19 @@
 .house3d-topic-grid button{min-height:42px;padding:9px 10px;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--card,var(--panel));color:var(--text);font:inherit;font-size:13px;cursor:pointer}
 .house3d-topic-grid button[aria-pressed="true"]{border-color:#0f766e;background:#e6fffa;color:#115e59;font-weight:700}
 @media(max-width:600px){.house3d-topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.apartment-visual-library{margin:16px 0}
+.apartment-video-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.apartment-video-card{overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--card,var(--panel))}
+.apartment-video-frame{width:100%;aspect-ratio:16/9;background:#101827}
+.apartment-video-frame iframe{width:100%;height:100%;border:0}
+.apartment-video-placeholder{aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px;text-align:center;color:#fff;background:linear-gradient(140deg,#173b63,#277b83)}
+.apartment-video-placeholder.safety{background:linear-gradient(140deg,#17334c,#9a6731)}
+.apartment-video-placeholder span{font-size:34px}
+.apartment-video-placeholder small{opacity:.9}
+.apartment-video-card h4{margin:8px 0;font-size:16px}
+@media(max-width:850px){.apartment-video-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.apartment-video-grid{grid-template-columns:1fr}}
 </style></head>
 <body><div id="splash" role="status" aria-label="Se încarcă ELECTRICIAN-EXPERT"><div class="splashInner"><img class="splashLogo" src="./icon.svg" alt="Logo ELECTRICIAN-EXPERT"><div class="splashName">ELECTRICIAN-EXPERT</div><div class="splashSub">ÎNVĂȚARE • TEHNOLOGIE • SIGURANȚĂ</div></div></div><script>
 /* Ecranul de pornire nu trebuie să depindă de încărcarea bibliotecilor externe. */
@@ -470,6 +483,55 @@ window.filterFeatureTiles=function(query){var q=String(query||'').trim().toLocal
   <div class="eyebrow">Ce vei învăța</div><h3>De la cameră la componentele instalației</h3>
   <p>Într-un apartament, instalația este un sistem proiectat pentru alimentarea iluminatului și a aparatelor, cu protecții și reguli de siguranță. Învață să identifici elementele vizibile și să înțelegi ce rol au — fără să reproduci montajul.</p>
   <div class="apartment-learning-path"><span>01 · Priză</span><span>02 · Întrerupător</span><span>03 · Cabluri și tuburi</span><span>04 · Tablou și protecții</span><span>05 · Verificare profesională</span></div>
+
+ </div>
+ <section class="panel apartment-visual-library" aria-label="Videoclipuri și fotografii pentru curs">
+  <div class="eyebrow">Bibliotecă vizuală · video și fotografii</div>
+  <h3>Privește, apoi învață</h3>
+  <p>Materialele video și fotografiile te ajută să recunoști componentele și să înțelegi rolul lor. Unele materiale sunt în engleză; explicațiile din curs sunt în română.</p>
+  <div class="apartment-video-grid">
+   <article class="apartment-video-card">
+    <div class="apartment-video-frame"><iframe src="https://www.youtube-nocookie.com/embed/cpvW2kFMuYo" title="Eaton — sistemul electric al unei locuințe, prezentare generală" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+    <div class="apartment-photo-copy"><span class="tag">Video · 18 minute</span><h4>Cum funcționează sistemul electric al unei case</h4><p>Prezentare generală a componentelor unei locuințe, realizată de Eaton. Urmărește explicația conceptuală; nu reproduce demonstrații de instalare.</p><a href="https://www.youtube.com/watch?v=cpvW2kFMuYo" target="_blank" rel="noopener">Deschide videoclipul ↗</a></div>
+   </article>
+   <article class="apartment-video-card apartment-video-link">
+    <div class="apartment-video-placeholder"><span aria-hidden="true">▶</span><b>Electricity for Everyone</b><small>Video explicativ despre sistemul electric rezidențial</small></div>
+    <div class="apartment-photo-copy"><span class="tag">Video · Sikana</span><h4>Înțelegerea sistemului electric din locuință</h4><p>O lecție vizuală despre alimentarea locuinței, tabloul electric și rolul general al circuitelor. Materialul este în engleză.</p><a href="https://www.sikana.tv/en/diy/access-to-electricity/understanding-the-principles-of-a-residential-electrical-system" target="_blank" rel="noopener">Urmărește lecția video ↗</a></div>
+   </article>
+   <article class="apartment-video-card apartment-video-link">
+    <div class="apartment-video-placeholder safety"><span aria-hidden="true">▶</span><b>ESFI · Home Safety</b><small>Prezentare vizuală despre siguranța electrică acasă</small></div>
+    <div class="apartment-photo-copy"><span class="tag">Video · Siguranță</span><h4>Sistemul electric al casei și siguranța</h4><p>Material educativ despre componentele sistemului și prevenirea pericolelor. Recomandările tehnice locale pot fi diferite.</p><a href="https://www.esfi.org/understanding-your-home-electrical-system" target="_blank" rel="noopener">Deschide materialul video ESFI ↗</a></div>
+   </article>
+  </div>
+  <div class="eyebrow" style="margin-top:22px">Galerie foto · componente reale</div>
+  <h3>Fotografii explicate</h3>
+  <p class="muted">Selectează o fotografie pentru a vedea componenta și explicația ei. Sursele și licențele sunt afișate sub fiecare imagine.</p>
+ </section>
+ <div class="apartment-photo-grid">
+  <article class="course apartment-photo-card">
+   <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Electrical_outlet_and_plug_on_a_white_wall_in_a_home_setting.jpg?width=1280" alt="Priză de perete montată, cu ștecher introdus" loading="lazy">
+   <div class="apartment-photo-copy"><span class="tag">Lecția 1</span><h3>Prizele</h3><p>Priza este punctul de utilizare la care se conectează un aparat compatibil. Învață să recunoști carcasa, masca și semnele vizibile de deteriorare. O priză slăbită, crăpată sau încălzită trebuie verificată de un adult și de un electrician calificat.</p><a href="https://commons.wikimedia.org/wiki/File:Electrical_outlet_and_plug_on_a_white_wall_in_a_home_setting.jpg" target="_blank" rel="noopener">Foto: Shixart1985 · CC BY 2.0 · Sursa și licența</a></div>
+  </article>
+  <article class="course apartment-photo-card">
+   <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Impianto_elettrico.jpg?width=1280" alt="Tuburi și canalizații electrice vizibile într-un apartament" loading="lazy">
+   <div class="apartment-photo-copy"><span class="tag">Lecția 2</span><h3>Cabluri și tuburi de protecție</h3><p>Cablurile transportă energia, iar tuburile sau canalele de protecție le pot proteja mecanic. Fotografia ajută la recunoașterea unei canalizații vizibile; nu este un model de copiat și nu indică trasee sau dimensiuni pentru o locuință reală.</p><a href="https://commons.wikimedia.org/wiki/File:Impianto_elettrico.jpg" target="_blank" rel="noopener">Foto: A7N8X · CC BY-SA 3.0 · Sursa și licența</a></div>
+  </article>
+  <article class="course apartment-photo-card">
+   <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Electrical_parts_installed_in_apartment_building.JPG?width=1280" alt="Elemente electrice montate într-o clădire de apartamente" loading="lazy">
+   <div class="apartment-photo-copy"><span class="tag">Lecția 3</span><h3>Întrerupătoare și puncte de comandă</h3><p>Întrerupătorul comandă funcționarea unui corp de iluminat printr-un sistem proiectat corespunzător. În lecție comparăm forma și poziția componentelor vizibile, nu conexiunile din interior.</p><a href="https://commons.wikimedia.org/wiki/File:Electrical_parts_installed_in_apartment_building.JPG" target="_blank" rel="noopener">Foto: Dmitry G · CC BY-SA 3.0 · Sursa și licența</a></div>
+  </article>
+  <article class="course apartment-photo-card">
+   <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Electrical_panel_with_circuitry_visible_in_a_residential_setting_during_the_daytime.jpg?width=1280" alt="Tablou electric rezidențial fotografiat cu capacul deschis" loading="lazy">
+   <div class="apartment-photo-copy"><span class="tag">Lecția 4</span><h3>Tabloul electric și protecțiile</h3><p>Tabloul găzduiește echipamentele de distribuție și protecție ale instalației. Dispozitivele au funcții diferite, iar alegerea și verificarea lor depind de proiect și de normele aplicabile. Fotografia este doar pentru recunoaștere vizuală — nu atinge și nu deschide un tablou real.</p><a href="https://commons.wikimedia.org/wiki/File:Electrical_panel_with_circuitry_visible_in_a_residential_setting_during_the_daytime.jpg" target="_blank" rel="noopener">Foto: Shixart1985 · CC BY 2.0 · Sursa și licența</a></div>
+  </article>
+  <article class="course apartment-photo-card">
+   <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Circuit_Breaker.jpg?width=1280" alt="Disjunctor casnic fotografiat separat" loading="lazy">
+   <div class="apartment-photo-copy"><span class="tag">Lecția 5</span><h3>Disjunctorul</h3><p>Exemplu vizual al unui dispozitiv de protecție. Rolul și alegerea aparatelor de protecție țin de proiect și de verificarea electricianului; fotografia nu este un model pentru intervenții.</p><a href="https://commons.wikimedia.org/wiki/File:Circuit_Breaker.jpg" target="_blank" rel="noopener">Foto: Douglas Paul Perkins · CC0 · Sursa</a></div>
+  </article>
+  <article class="course apartment-photo-card">
+   <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Household_mini_grid_switchboard,_eliminating_the_need_for_extensive_household_wiring.jpg?width=1280" alt="Panou demonstrativ cu întrerupătoare și priză" loading="lazy">
+   <div class="apartment-photo-copy"><span class="tag">Lecția 6</span><h3>Comenzi și puncte de utilizare</h3><p>Fotografie demonstrativă pentru a compara aspectul exterior al comenzilor și al unei prize. Nu desface și nu încerca să reproduci configurația.</p><a href="https://commons.wikimedia.org/wiki/File:Household_mini_grid_switchboard,_eliminating_the_need_for_extensive_household_wiring.jpg" target="_blank" rel="noopener">Foto: Christopher Greacen · CC BY-SA 4.0 · Sursa</a></div>
+  </article>
  </div>
  <div class="panel house3d-panel" style="margin:16px 0">
   <div class="eyebrow">Simulator interactiv · model 3D educativ</div><h3>Explorează virtual o casă</h3>
@@ -532,24 +594,7 @@ window.filterFeatureTiles=function(query){var q=String(query||'').trim().toLocal
   <details class="house-lesson"><summary>10 · Exploatare sigură și întreținere</summary><div><p>Păstrează accesibile documentele instalației, folosește aparatele conform instrucțiunilor și solicită verificări periodice potrivit recomandărilor specialistului și cerințelor locale.</p><p>Nu supraîncărca adaptoare sau prelungitoare, nu utiliza cabluri deteriorate și nu interveni la tablouri, prize, întrerupătoare ori conductoare. Copiii și vizitatorii trebuie să știe că instalațiile electrice nu sunt obiecte de joacă.</p><p>La fum, incendiu sau pericol imediat, îndepărtează-te, avertizează persoanele din jur și contactează serviciile de urgență. Nu atinge o persoană sau un obiect care ar putea fi încă sub tensiune.</p></div></details>
   <div class="notice" style="margin-top:14px"><b>Obiectivul cursului:</b> să poți explica rolul fiecărei părți a instalației și să recunoști când este nevoie de specialist — nu să execuți singur instalația unei case.</div>
  </div>
- <div class="apartment-photo-grid">
-  <article class="course apartment-photo-card">
-   <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Electrical_outlet_and_plug_on_a_white_wall_in_a_home_setting.jpg?width=1280" alt="Priză de perete montată, cu ștecher introdus" loading="lazy">
-   <div class="apartment-photo-copy"><span class="tag">Lecția 1</span><h3>Prizele</h3><p>Priza este punctul de utilizare la care se conectează un aparat compatibil. Învață să recunoști carcasa, masca și semnele vizibile de deteriorare. O priză slăbită, crăpată sau încălzită trebuie verificată de un adult și de un electrician calificat.</p><a href="https://commons.wikimedia.org/wiki/File:Electrical_outlet_and_plug_on_a_white_wall_in_a_home_setting.jpg" target="_blank" rel="noopener">Foto: Shixart1985 · CC BY 2.0 · Sursa și licența</a></div>
-  </article>
-  <article class="course apartment-photo-card">
-   <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Impianto_elettrico.jpg?width=1280" alt="Tuburi și canalizații electrice vizibile într-un apartament" loading="lazy">
-   <div class="apartment-photo-copy"><span class="tag">Lecția 2</span><h3>Cabluri și tuburi de protecție</h3><p>Cablurile transportă energia, iar tuburile sau canalele de protecție le pot proteja mecanic. Fotografia ajută la recunoașterea unei canalizații vizibile; nu este un model de copiat și nu indică trasee sau dimensiuni pentru o locuință reală.</p><a href="https://commons.wikimedia.org/wiki/File:Impianto_elettrico.jpg" target="_blank" rel="noopener">Foto: A7N8X · CC BY-SA 3.0 · Sursa și licența</a></div>
-  </article>
-  <article class="course apartment-photo-card">
-   <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Electrical_parts_installed_in_apartment_building.JPG?width=1280" alt="Elemente electrice montate într-o clădire de apartamente" loading="lazy">
-   <div class="apartment-photo-copy"><span class="tag">Lecția 3</span><h3>Întrerupătoare și puncte de comandă</h3><p>Întrerupătorul comandă funcționarea unui corp de iluminat printr-un sistem proiectat corespunzător. În lecție comparăm forma și poziția componentelor vizibile, nu conexiunile din interior.</p><a href="https://commons.wikimedia.org/wiki/File:Electrical_parts_installed_in_apartment_building.JPG" target="_blank" rel="noopener">Foto: Dmitry G · CC BY-SA 3.0 · Sursa și licența</a></div>
-  </article>
-  <article class="course apartment-photo-card">
-   <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Electrical_panel_with_circuitry_visible_in_a_residential_setting_during_the_daytime.jpg?width=1280" alt="Tablou electric rezidențial fotografiat cu capacul deschis" loading="lazy">
-   <div class="apartment-photo-copy"><span class="tag">Lecția 4</span><h3>Tabloul electric și protecțiile</h3><p>Tabloul găzduiește echipamentele de distribuție și protecție ale instalației. Dispozitivele au funcții diferite, iar alegerea și verificarea lor depind de proiect și de normele aplicabile. Fotografia este doar pentru recunoaștere vizuală — nu atinge și nu deschide un tablou real.</p><a href="https://commons.wikimedia.org/wiki/File:Electrical_panel_with_circuitry_visible_in_a_residential_setting_during_the_daytime.jpg" target="_blank" rel="noopener">Foto: Shixart1985 · CC BY 2.0 · Sursa și licența</a></div>
-  </article>
- </div>
+
  <div class="panel" style="margin-top:16px">
   <div class="eyebrow">Înțelege sistemul · fără schemă de montaj</div><h3>Cum colaborează componentele?</h3>
   <div class="apartment-concept-flow"><div><b>Alimentarea clădirii</b><small>Energia ajunge în instalația locuinței prin infrastructura proiectată.</small></div><span aria-hidden="true">↓</span><div><b>Tablou și protecții</b><small>Distribuția și protecția sunt asigurate de echipamente alese pentru proiect.</small></div><span aria-hidden="true">↓</span><div><b>Circuite ale locuinței</b><small>Deservesc categorii de utilizare, conform documentației tehnice.</small></div><span aria-hidden="true">↓</span><div><b>Iluminat și prize</b><small>Puncte finale pentru lumină și aparate electrice compatibile.</small></div></div>
