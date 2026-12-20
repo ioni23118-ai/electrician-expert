@@ -727,6 +727,21 @@ montaj sau intervenție.</li></ol></div></section>
 <section id="achievements" class="view"><div class="sectionHead"><div><div class="eyebrow">Motivație și consecvență</div><h2>Realizările mele</h2></div></div><div class="panel"><p class="muted">Insignele se deblochează automat pe baza activităților înregistrate pe acest dispozitiv.</p><div id="ach-grid" class="grid"></div><p id="ach-summary" class="muted"></p></div></section>
 <section id="dictionary" class="view"><div class="sectionHead"><div><div class="eyebrow">Referință rapidă</div><h2>Dicționar tehnic</h2></div></div><div class="panel"><div class="searchrow"><input class="field" id="dict-search" placeholder="Caută termen, abreviere sau definiție…"><select class="field" id="dict-filter"><option value="">Toate categoriile</option><option>Mărimi</option><option>Componente</option><option>Sisteme</option><option>Documentație</option><option>Siguranță</option></select></div><div id="dict-list"></div><p id="dict-count" class="muted"></p></div></section></main><footer class="footer">ELECTRICIAN-EXPERT · Educație și responsabilitate</footer></div>
 <div id="authModal" class="hidden" style="position:fixed;inset:0;background:#000b;z-index:10;display:grid;place-items:center;padding:18px"><div class="panel" style="width:min(420px,100%);background:#101d2e"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Contul meu</h2><button class="btn" id="closeAuth">✕</button></div><p class="muted">Autentifică-te pentru a salva progresul lecțiilor.</p><input class="field" id="authEmail" type="email" placeholder="Adresa de e-mail" style="width:100%;margin:5px 0"><input class="field" id="authPassword" type="password" placeholder="Parola" style="width:100%;margin:5px 0"><input class="field" id="authName" placeholder="Nume afișat (la înregistrare)" style="width:100%;margin:5px 0"><div class="searchrow" style="margin-top:12px"><button class="btn primary" id="signIn">Intră în cont</button><button class="btn gold" id="signUp">Creează cont</button></div><button class="btn" id="signOut" style="margin-top:10px">Ieșire din cont</button><p id="authMessage" class="muted"></p></div></div>
+<script>
+/* Navigarea de bază rămâne funcțională chiar dacă un modul extern nu se încarcă. */
+(function(){
+  function showView(view){
+    document.querySelectorAll('.view').forEach(function(section){section.classList.toggle('active',section.id===view);});
+    document.querySelectorAll('.nav button').forEach(function(button){button.classList.toggle('active',button.dataset.view===view);});
+    window.scrollTo({top:0,behavior:'auto'});
+  }
+  window.go=showView;
+  document.addEventListener('click',function(event){
+    var button=event.target.closest('.nav button[data-view]');
+    if(button){event.preventDefault();showView(button.dataset.view);}
+  });
+})();
+</script>
 <script type="module">
 import * as THREE from 'https://esm.sh/three@0.160.0';
 import { OrbitControls } from 'https://esm.sh/three@0.160.0/examples/jsm/controls/OrbitControls.js';
