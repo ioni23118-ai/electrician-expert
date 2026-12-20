@@ -43,6 +43,7 @@
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:18px}.heroAside{display:none}.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.stat{padding:10px}.stat b{font-size:19px}.top{align-items:flex-start}.brand b{font-size:13px}.actions .btn{padding:8px 10px}.calc{grid-template-columns:1fr}.shell{padding-left:13px;padding-right:13px}.heroMain{padding:22px}.heroLogo{width:86px;height:86px;margin-bottom:12px}}
 
 .model3d-controls{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.model3d-controls button{font-size:13px}
+.solar-part-explorer{margin:14px 0;padding:14px;border:1px solid #31506e;border-radius:15px;background:linear-gradient(135deg,#102b46,#0b1728)}.solar-part-explorer [data-solar-view]{flex:1 1 125px;min-height:42px}.solar-part-explorer [data-solar-view]:focus-visible{outline:2px solid #76c8ff;outline-offset:2px}#solarProjectGuide[hidden]{display:none!important}
 .visual-home{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;margin:18px 0 12px;padding:18px;border:1px solid #31506e;border-radius:22px;background:linear-gradient(135deg,#102b46,#0b1728 65%);overflow:hidden}.visual-home-copy{align-self:center;padding:10px}.visual-home-copy h2{font-size:clamp(25px,4vw,39px);line-height:1.1;margin:12px 0}.visual-home-copy p{color:var(--muted);max-width:560px}.visual-home-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.visual-home-photo{position:relative;min-height:260px;border-radius:15px;overflow:hidden;background:#07111f}.visual-home-photo img{width:100%;height:100%;min-height:260px;max-height:370px;object-fit:cover;display:block}.visual-home-photo span{position:absolute;left:12px;bottom:12px;padding:7px 10px;border-radius:8px;background:#06101ddd;color:#fff;font-size:10px;letter-spacing:.12em}.visual-feature-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 22px}.visual-feature{display:flex;align-items:center;gap:11px;text-align:left;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--text);min-width:0}.visual-feature:hover{border-color:var(--blue);transform:translateY(-2px)}.visual-feature-icon{font-size:25px;color:var(--gold)}.visual-feature b,.visual-feature small{display:block}.visual-feature small{font-size:11px;color:var(--muted)}@media(max-width:700px){.visual-home{grid-template-columns:1fr}.visual-home-photo{min-height:200px}.visual-home-photo img{min-height:200px;max-height:260px}.visual-feature-row{grid-template-columns:1fr}.visual-home-copy{padding:3px}}\n.model3d-stage{position:relative;width:100%;height:clamp(340px,62vw,620px);background:radial-gradient(ellipse at 50% 42%,#173657,#07111f 72%);border:1px solid #31506e;border-radius:16px;overflow:hidden;touch-action:none}
 #model3dCanvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}#model3dCanvas:active{cursor:grabbing}
 .model3d-hint{position:absolute;left:12px;bottom:10px;padding:6px 10px;border-radius:9px;background:#07101dcc;color:#b9cbe0;font-size:11px;pointer-events:none}
@@ -289,6 +290,19 @@ window.filterFeatureTiles=function(query){var q=String(query||'').trim().toLocal
    <div class="eyebrow">Proiect explicat · sistem rezidențial conectat la rețea cu stocare</div>
    <h3>Componentele proiectului fotovoltaic</h3>
    <p class="muted">Selectează „Sistem fotovoltaic complet” în lista de modele. În scenă poți roti și apropia modelul pentru a identifica piesele. Configurația este un exemplu didactic: arhitectura exactă diferă în funcție de echipamente și de proiectul autorizat.</p>
+   <div class="solar-part-explorer" role="group" aria-label="Alege componenta pe care vrei să o vezi în modelul 3D">
+    <div class="eyebrow">Explorează componentele în 3D</div>
+    <div class="model3d-controls">
+     <button class="btn" type="button" data-solar-view="panels">☀ Panouri</button>
+     <button class="btn" type="button" data-solar-view="inverter">Invertor</button>
+     <button class="btn" type="button" data-solar-view="battery">Baterie</button>
+     <button class="btn" type="button" data-solar-view="meter">Contor</button>
+     <button class="btn" type="button" data-solar-view="loads">Consumatori</button>
+     <button class="btn" type="button" data-solar-view="grid">Rețea publică</button>
+     <button class="btn" type="button" data-solar-view="overview">Întregul proiect</button>
+    </div>
+    <p class="muted" id="solarPartStatus" aria-live="polite">Alege o componentă pentru a centra camera pe ea. Poți continua să rotești și să mărești modelul.</p>
+   </div>
    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px">
     <article class="course"><h3>1. Panouri fotovoltaice</h3><p>Pe acoperiș. Transformă lumina în energie electrică de curent continuu (DC).</p></article>
     <article class="course"><h3>2. Invertor</h3><p>Convertește energia DC în curent alternativ (AC), compatibil cu sistemul clădirii.</p></article>
@@ -2111,13 +2125,31 @@ function initInteractive3D(){
  atoms:['Structură atomică','Model atomic didactic cu nucleu și învelișuri electronice stilizate; nu este la scară.'],
  lamp:['Bec și două comenzi','Dioramă tridimensională cu două întrerupătoare virtuale și un bec. Componentele sunt independente și nu reprezintă conexiuni electrice reale.']
  };
- function select(mode){active=mode;clearWorld();animated.length=0;originalWireframes.clear();if(wireframe){wireframe=false;$('model3dWire').textContent='Mod wireframe';$('model3dWire').setAttribute('aria-pressed','false');}models[mode]();if(mode==='solar'){camera.position.set(8,5.8,10);controls.target.set(0,.25,0);controls.minDistance=5;controls.maxDistance=22;controls.update();}else{camera.position.set(4.4,3.2,6.4);controls.target.set(0,0,0);controls.minDistance=2.8;controls.maxDistance=12;controls.update();}const remote=$('lamp3dRemote');if(remote)remote.hidden=mode!=='lamp';document.querySelectorAll('[data-model]').forEach(b=>b.classList.toggle('primary',b.dataset.model===mode));$('model3dTitle').textContent=info[mode][0];$('model3dDescription').textContent=info[mode][1];}
+ function select(mode){active=mode;clearWorld();animated.length=0;originalWireframes.clear();if(wireframe){wireframe=false;$('model3dWire').textContent='Mod wireframe';$('model3dWire').setAttribute('aria-pressed','false');}models[mode]();if(mode==='solar'){camera.position.set(8,5.8,10);controls.target.set(0,.25,0);controls.minDistance=5;controls.maxDistance=22;controls.update();}else{camera.position.set(4.4,3.2,6.4);controls.target.set(0,0,0);controls.minDistance=2.8;controls.maxDistance=12;controls.update();}const remote=$('lamp3dRemote');if(remote)remote.hidden=mode!=='lamp';const solarGuide=$('solarProjectGuide');if(solarGuide)solarGuide.hidden=mode!=='solar';document.querySelectorAll('[data-model]').forEach(b=>b.classList.toggle('primary',b.dataset.model===mode));$('model3dTitle').textContent=info[mode][0];$('model3dDescription').textContent=info[mode][1];}
  document.querySelectorAll('[data-model]').forEach(b=>b.addEventListener('click',()=>select(b.dataset.model)));
+ const solarViews={
+  panels:{label:'Panouri fotovoltaice',target:[-.95,2.15,0]},
+  inverter:{label:'Invertor',target:[-3.05,-.65,.15]},
+  battery:{label:'Baterie',target:[3.05,-.55,.05]},
+  meter:{label:'Contor',target:[3.05,.55,1]},
+  loads:{label:'Consumatori',target:[0,-.96,-2.5]},
+  grid:{label:'Rețeaua publică',target:[4.6,0,-2.15]}
+ };
+ document.querySelectorAll('[data-solar-view]').forEach(button=>button.addEventListener('click',()=>{
+  if(active!=='solar')select('solar');
+  const key=button.dataset.solarView;
+  if(key==='overview'){$('model3dReset').click();$('solarPartStatus').textContent='Vezi întregul proiect fotovoltaic.';return;}
+  const item=solarViews[key];if(!item)return;
+  world.rotation.y=0;autoRotate=false;$('model3dRotate').textContent='Pornește rotirea';$('model3dRotate').setAttribute('aria-pressed','false');
+  const [x,y,z]=item.target;controls.target.set(x,y,z);camera.position.set(x+3.2,y+2.2,z+4.2);controls.update();
+  $('solarPartStatus').textContent='Vizualizare focalizată: '+item.label+'. Rotește modelul sau folosește zoom pentru a-l examina.';
+  if(toolStatus)toolStatus.textContent='Camera este centrată pe: '+item.label+'.';
+ }));
  ['a','b'].forEach(key=>{const button=$(key==='a'?'lamp3dA':'lamp3dB');if(button)button.addEventListener('click',()=>lampController?.toggle(key));});
  const lampReset=$('lamp3dReset');if(lampReset)lampReset.addEventListener('click',()=>lampController?.reset());
  $('model3dMinus').onclick=()=>{camera.position.multiplyScalar(1.12);controls.update();};
  $('model3dPlus').onclick=()=>{camera.position.multiplyScalar(.89);controls.update();};
- $('model3dReset').onclick=()=>{camera.position.set(4.4,3.2,6.4);controls.target.set(0,0,0);controls.update();};
+ $('model3dReset').onclick=()=>{world.rotation.y=0;if(active==='solar'){camera.position.set(8,5.8,10);controls.target.set(0,.25,0);}else{camera.position.set(4.4,3.2,6.4);controls.target.set(0,0,0);}controls.update();if(toolStatus)toolStatus.textContent='Vizualizarea inițială a fost restabilită.';};
  $('model3dPause').onclick=()=>{paused=!paused;$('model3dPause').textContent=paused?'Pornește animația':'Pauză animație';};
  let autoRotate=true;
  const toolStatus=$('model3dToolStatus');
