@@ -174,6 +174,25 @@
 .solar3d-chart span{flex:1;min-width:0;background:linear-gradient(#65c8f2,#24628b);border-radius:5px 5px 0 0;position:relative}
 .solar3d-chart small{position:absolute;top:100%;left:50%;transform:translateX(-50%);font-size:10px;color:var(--muted);padding-top:5px}
 @media(max-width:760px){.solar3d-layout{grid-template-columns:1fr}.solar3d-scene{min-height:310px}.solar3d-house{transform:translate(-50%,-50%) scale(.83) rotateX(7deg) rotateY(-13deg)}}
+
+/* Ghid clar pentru citirea planșelor */
+.plans-guide{border:1px solid var(--line);border-radius:16px;padding:clamp(14px,2.5vw,24px);margin:16px 0;background:linear-gradient(145deg,#142b43,#0d1c2d)}
+.plans-guide .guide-lead{font-size:1.05rem;line-height:1.65;max-width:850px}
+.plans-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:12px;margin:16px 0}
+.plans-step{background:#102238;border:1px solid #36516a;border-radius:12px;padding:14px}
+.plans-step .step-no{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#24577b;color:#fff;font-weight:800;margin-bottom:8px}
+.plans-step h3{margin:4px 0 7px;font-size:1rem}
+.plans-step p{margin:0;color:var(--muted);line-height:1.55}
+.plans-doc-example{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.8fr);gap:12px;margin:14px 0}
+.plans-doc-sheet{background:#f1f5f8;color:#1b2b39;border:5px solid #8ca3b5;border-radius:8px;padding:14px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between}
+.plans-doc-sheet .fake-plan{border:2px solid #45677f;border-radius:5px;padding:15px;display:grid;grid-template-columns:1fr 1fr;gap:8px;background:repeating-linear-gradient(0deg,transparent 0 35px,#d7e0e7 36px 37px)}
+.plans-doc-sheet .fake-room{border:1px solid #8ba1b1;padding:9px;text-align:center;font-size:13px;font-weight:700;background:#e8eef2}
+.plans-doc-title{border-top:2px solid #45677f;padding-top:8px;font-size:12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.plans-doc-key{display:grid;gap:8px}
+.plans-doc-key div{padding:10px 12px;background:#102238;border:1px solid #36516a;border-radius:9px;color:#e5eef6}
+.plans-check{padding:14px;border:1px solid #47708b;border-radius:12px;background:#102238;margin-top:14px}
+.plans-check button{margin:5px 6px 0 0}
+@media(max-width:650px){.plans-doc-example{grid-template-columns:1fr}.plans-doc-sheet{min-height:170px}}
 </style></head>
 <body><div id="splash" role="status" aria-label="Se încarcă ELECTRICIAN-EXPERT"><div class="splashInner"><img class="splashLogo" src="./icon.svg" alt="Logo ELECTRICIAN-EXPERT"><div class="splashName">ELECTRICIAN-EXPERT</div><div class="splashSub">ÎNVĂȚARE • TEHNOLOGIE • SIGURANȚĂ</div></div></div><script>
 /* Ecranul de pornire nu trebuie să depindă de încărcarea bibliotecilor externe. */
@@ -550,9 +569,52 @@ window.filterFeatureTiles=function(query){var q=String(query||'').trim().toLocal
 <a class="bookLink" data-library-resource href="https://ibiblio.org/kuphaldt/electricCircuits/DC/index.html" target="_blank" rel="noopener noreferrer">📘 Volumul I – Curent continuu: concepte de bază și legea lui Ohm ↗<small style="display:block;color:var(--muted)">Link direct la cuprinsul volumului; include și un capitol de educație privind siguranța electrică.</small></a>
 <div class="notice">Linkurile duc la sursele editorilor. Aplicația nu copiază și nu redistribuie cărți protejate de drepturi de autor.</div></div></section><section id="projects" class="view"><div class="sectionHead"><div><div class="eyebrow">Galerie educațională</div><h2>Proiecte publicate</h2></div></div><div id="projectList" class="grid"><div class="empty">Se încarcă…</div></div></section>
 <section id="plans" class="view">
-<div class="sectionHead"><div><div class="eyebrow">Atelier de interpretare</div><h2>Citirea proiectelor electrice</h2></div></div>
+<div class="sectionHead"><div><div class="eyebrow">Atelier de interpretare</div><h2>Planuri electrice – ghid de citire și înțelegere</h2></div></div>
 <div class="notice">Modul de studiu pentru înțelegerea documentației. Exemplele sunt didactice și simplificate, nu proiecte de execuție. Proiectele reale se interpretează și se verifică numai de persoane calificate.</div>
 
+
+<div class="plans-guide" id="plansStartHere">
+ <div class="eyebrow">Ghid pentru începători · începe aici</div>
+ <h2>Planuri electrice: cum le citești pas cu pas</h2>
+ <p class="guide-lead">Un plan tehnic nu se citește ghicind simbolurile. Mai întâi identifici documentul, apoi legenda, încăperile, notele și legăturile cu celelalte foi. Scopul acestui modul este să înțelegi documentația și să observi informațiile lipsă sau contradictorii — nu să execuți o instalație.</p>
+ <div class="notice"><b>Important:</b> exemplele sunt fictive și educaționale. Nu sunt planuri de execuție și nu indică trasee, conexiuni sau poziții de montaj. Orice proiect real se verifică de personal calificat.</div>
+ <h3>Metoda în 6 pași</h3>
+ <div class="plans-steps">
+  <article class="plans-step"><span class="step-no">1</span><h3>Identifică planșa</h3><p>Citește titlul, codul foii, specialitatea, data și numărul reviziei. Confirmă că toate paginile aparțin aceluiași proiect.</p></article>
+  <article class="plans-step"><span class="step-no">2</span><h3>Caută legenda</h3><p>Legenda explică simbolurile și abrevierile folosite pe acea planșă. Nu presupune sensul unui simbol care nu este explicat.</p></article>
+  <article class="plans-step"><span class="step-no">3</span><h3>Orientează-te în spațiu</h3><p>Identifică numele încăperilor, contururile și reperele arhitecturale. Compară aceleași denumiri între documente.</p></article>
+  <article class="plans-step"><span class="step-no">4</span><h3>Citește notele</h3><p>Notele pot defini condiții, excepții sau trimiteri. Citește-le împreună cu desenul, nu separat.</p></article>
+  <article class="plans-step"><span class="step-no">5</span><h3>Verifică trimiterile</h3><p>Dacă foaia face referire la alt detaliu sau tabel, caută documentul indicat și verifică dacă este inclus în dosar.</p></article>
+  <article class="plans-step"><span class="step-no">6</span><h3>Notează neclaritățile</h3><p>Revizii diferite, simboluri neexplicate sau pagini lipsă se consemnează și se clarifică prin proiectant. Nu completa golurile prin presupuneri.</p></article>
+ </div>
+ <h3>Exemplu: ce informații citești pe o planșă?</h3>
+ <div class="plans-doc-example">
+  <div class="plans-doc-sheet" role="img" aria-label="Exemplu fictiv de cartuș și plan arhitectural cu încăperi etichetate, fără simboluri sau trasee electrice">
+   <div><b style="font-size:14px">EXEMPLU DIDACTIC · NU ESTE PLAN DE EXECUȚIE</b><div class="fake-plan" style="margin-top:12px"><div class="fake-room">Living</div><div class="fake-room">Bucătărie</div><div class="fake-room">Dormitor</div><div class="fake-room">Hol</div></div></div>
+   <div class="plans-doc-title"><span>Proiect: Casa-model A</span><span>Foaia: E-01</span><span>Revizia: B</span></div>
+  </div>
+  <div class="plans-doc-key">
+   <div><b>Proiect: Casa-model A</b><br><span class="muted">Numele dosarului la care aparține foaia.</span></div>
+   <div><b>Foaia: E-01</b><br><span class="muted">Identificatorul folosit în lista planșelor.</span></div>
+   <div><b>Revizia: B</b><br><span class="muted">Versiunea documentului. Compar-o cu lista oficială a foilor.</span></div>
+   <div><b>Numele încăperilor</b><br><span class="muted">Repere pentru a recunoaște aceeași încăpere în documentele coordonate.</span></div>
+  </div>
+ </div>
+ <details class="topic"><summary><b>Ce înseamnă termenii de bază?</b></summary>
+  <p><b>Planșă:</b> o pagină individuală dintr-un set de documente.</p>
+  <p><b>Cartuș:</b> zona cu datele de identificare ale planșei.</p>
+  <p><b>Legendă:</b> explicația simbolurilor și abrevierilor.</p>
+  <p><b>Revizie:</b> o versiune actualizată a documentului.</p>
+  <p><b>Referință:</b> trimitere către altă planșă, notă sau anexă.</p>
+ </details>
+ <div class="plans-check">
+  <b>Verifică dacă ai înțeles</b>
+  <p>Pe planșă apare un simbol care nu este explicat în legendă. Care este abordarea corectă?</p>
+  <button class="btn" type="button" data-plans-answer="wrong">Îi ghicesc funcția după formă.</button>
+  <button class="btn" type="button" data-plans-answer="right">Îl notez ca neclar și cer explicația proiectantului.</button>
+  <p id="plansCheckFeedback" class="muted" role="status" aria-live="polite">Alege un răspuns pentru feedback.</p>
+ </div>
+</div>
 <div class="panel" id="apartment3dLesson">
  <div class="eyebrow">Lecție vizuală · model fictiv</div>
  <h2>Apartament cu 3 camere – tur 3D explicativ</h2>
@@ -2240,6 +2302,20 @@ await loadData();await refreshUser();await loadQuiz();
  $('solar3dSave').addEventListener('click',()=>{const v={light:val('solar3dLight'),count:val('solar3dCount'),load:val('solar3dLoadInput'),capacity:val('solar3dCapacity')};try{localStorage.setItem(key,JSON.stringify(v));$('solar3dSaveStatus').textContent='Progresul simulării a fost salvat pe acest dispozitiv.';}catch(e){$('solar3dSaveStatus').textContent='Nu s-a putut salva în browser.';}});
  document.querySelectorAll('[data-solar3d-answer]').forEach(b=>b.addEventListener('click',()=>{$('solar3dQuizFeedback').textContent=b.dataset.solar3dAnswer==='right'?'Corect! Lumina mai slabă reduce, în general, producția.':'Mai încearcă. Gândește-te la energia disponibilă din lumină.';}));
  set(read());
+})();
+</script>
+
+<script>
+(function(){
+ const feedback=document.getElementById('plansCheckFeedback');
+ if(!feedback)return;
+ document.querySelectorAll('[data-plans-answer]').forEach(button=>{
+  button.addEventListener('click',()=>{
+   feedback.textContent=button.dataset.plansAnswer==='right'
+    ?'Corect! Un simbol neexplicat trebuie clarificat în documentația oficială, nu interpretat prin presupunere.'
+    :'Nu ghici sensul simbolurilor. Verifică legenda și cere clarificare dacă informația lipsește.';
+  });
+ });
 })();
 </script>
 </body></html>
