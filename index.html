@@ -147,7 +147,34 @@
 .lamp3d-status{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:1;padding:8px 14px;border:1px solid #a67c2a;border-radius:20px;background:#091a2deF;color:#ffdc76;font-weight:900;font-size:12px;letter-spacing:.04em;pointer-events:none;white-space:nowrap;box-shadow:0 4px 18px #0008}
 .lamp3d-status.is-on{color:#8dffae;border-color:#22ce69;box-shadow:0 0 20px #22ce6966}
 
-.babylon-stage{position:relative;height:clamp(300px,58vw,560px);overflow:hidden;border:1px solid #315b7e;border-radius:16px;background:radial-gradient(ellipse at 50% 40%,#183b5d,#06101d 75%)}#babylonCanvas{width:100%;height:100%;display:block;touch-action:none;outline:0}.babylon-overlay{position:absolute;inset:0;display:grid;place-items:center;background:#071525cc;color:#d8ecff;font-weight:700}.babylon-overlay[hidden]{display:none}.babylon-inspector{margin-top:12px;padding:16px;border:1px solid #315b7e;border-radius:14px;background:linear-gradient(145deg,#10263b,#091727)}.babylon-inspector h3{margin:6px 0}.babylon-inspector p{margin:6px 0}</style></head>
+.babylon-stage{position:relative;height:clamp(300px,58vw,560px);overflow:hidden;border:1px solid #315b7e;border-radius:16px;background:radial-gradient(ellipse at 50% 40%,#183b5d,#06101d 75%)}#babylonCanvas{width:100%;height:100%;display:block;touch-action:none;outline:0}.babylon-overlay{position:absolute;inset:0;display:grid;place-items:center;background:#071525cc;color:#d8ecff;font-weight:700}.babylon-overlay[hidden]{display:none}.babylon-inspector{margin-top:12px;padding:16px;border:1px solid #315b7e;border-radius:14px;background:linear-gradient(145deg,#10263b,#091727)}.babylon-inspector h3{margin:6px 0}.babylon-inspector p{margin:6px 0}
+/* Simulator fotovoltaic 3D educațional */
+.solar3d-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(270px,.8fr);gap:14px}
+.solar3d-scene{position:relative;min-height:340px;overflow:hidden;border:1px solid var(--line);border-radius:16px;background:linear-gradient(#102d49 0%,#204e70 57%,#183448 57%,#102536 100%);perspective:900px}
+.solar3d-sun{position:absolute;right:12%;top:10%;width:58px;height:58px;border-radius:50%;background:#ffd66e;box-shadow:0 0 40px #ffd66e99}
+.solar3d-house{position:absolute;left:50%;top:53%;width:230px;height:150px;transform:translate(-50%,-50%) rotateX(7deg) rotateY(-13deg);transform-style:preserve-3d}
+.solar3d-roof{position:absolute;left:4px;top:-61px;width:222px;height:125px;background:linear-gradient(135deg,#7c8994,#394b5d);transform:skewY(-23deg) rotateX(48deg);border:3px solid #a9b8c2;box-shadow:0 9px 18px #0005}
+.solar3d-panels{position:absolute;left:24px;top:-42px;width:178px;height:87px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:4px;transform:skewY(-23deg) rotateX(48deg);z-index:2}
+.solar3d-panel{border:2px solid #9ab9cc;background:repeating-linear-gradient(90deg,transparent 0 20px,#5d9fc8 21px 22px),repeating-linear-gradient(0deg,#123d68 0 17px,#4d88b1 18px 19px);box-shadow:0 2px 4px #0008}
+.solar3d-wall{position:absolute;left:18px;top:24px;width:190px;height:126px;background:linear-gradient(90deg,#d9c7a5,#a68c68);border:2px solid #78634b;box-shadow:8px 12px 18px #0007}
+.solar3d-side{position:absolute;right:-35px;top:9px;width:35px;height:126px;background:#806b53;transform:skewY(-35deg)}
+.solar3d-door{position:absolute;left:88px;bottom:0;width:38px;height:68px;background:#4b6172;border:3px solid #d8c7a6}
+.solar3d-window{position:absolute;left:28px;top:43px;width:38px;height:35px;background:#8ed7ef;border:4px solid #f4e6ca}
+.solar3d-inverter{position:absolute;left:calc(50% - 145px);bottom:18px;width:72px;height:65px;border:2px solid #9db7c8;border-radius:8px;background:#263e50;color:#bfeaff;display:grid;place-items:center;font-size:11px;box-shadow:0 5px 14px #0005}
+.solar3d-battery{position:absolute;right:calc(50% - 150px);bottom:18px;width:66px;height:65px;border:2px solid #a9c8a7;border-radius:8px;background:#294b3d;color:#d4ffd8;display:grid;place-items:center;font-size:11px}
+.solar3d-ground{position:absolute;left:0;right:0;bottom:0;height:24%;background:repeating-linear-gradient(110deg,#1c473c 0 22px,#204f42 23px 45px);opacity:.85}
+.solar3d-stat{padding:13px;border:1px solid var(--line);border-radius:12px;background:#0c1b2b}
+.solar3d-stat b{display:block;font-size:22px;color:var(--gold);margin-top:4px}
+.solar3d-controls label{display:block;margin:12px 0;color:var(--muted);font-size:13px}
+.solar3d-controls input{width:100%;accent-color:#45b5e8}
+.solar3d-flow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.solar3d-bar{height:10px;background:#1c3449;border-radius:8px;overflow:hidden;margin-top:7px}
+.solar3d-bar i{display:block;height:100%;background:#45b5e8;width:0}
+.solar3d-chart{display:flex;align-items:end;gap:8px;height:115px;padding:10px 4px 0;border-bottom:1px solid var(--line)}
+.solar3d-chart span{flex:1;min-width:0;background:linear-gradient(#65c8f2,#24628b);border-radius:5px 5px 0 0;position:relative}
+.solar3d-chart small{position:absolute;top:100%;left:50%;transform:translateX(-50%);font-size:10px;color:var(--muted);padding-top:5px}
+@media(max-width:760px){.solar3d-layout{grid-template-columns:1fr}.solar3d-scene{min-height:310px}.solar3d-house{transform:translate(-50%,-50%) scale(.83) rotateX(7deg) rotateY(-13deg)}}
+</style></head>
 <body><div id="splash" role="status" aria-label="Se încarcă ELECTRICIAN-EXPERT"><div class="splashInner"><img class="splashLogo" src="./icon.svg" alt="Logo ELECTRICIAN-EXPERT"><div class="splashName">ELECTRICIAN-EXPERT</div><div class="splashSub">ÎNVĂȚARE • TEHNOLOGIE • SIGURANȚĂ</div></div></div><script>
 /* Ecranul de pornire nu trebuie să depindă de încărcarea bibliotecilor externe. */
 window.setTimeout(function(){
@@ -172,7 +199,7 @@ window.filterFeatureTiles=function(query){var q=String(query||'').trim().toLocal
 <button class="stat statButton" type="button" onclick="go('courses')"><b id="lessonStat">0</b><span>Lecții disponibile</span><small>Vezi lecțiile din toate cursurile</small></button>
 <button class="stat statButton" type="button" onclick="go('progress')"><b id="progressStat">0</b><span>Lecții finalizate</span><small>Vezi progresul tău</small></button>
 </div>
-<nav class="nav" aria-label="Navigare principală"><button class="active" data-view="home">⌂ Acasă</button><button data-view="courses">▤ Cursuri</button><button data-view="lab">∿ Simulator virtual</button><button data-view="quiz">✓ Teste</button><button data-view="library">▣ Bibliotecă</button><button data-view="progress">◷ Progres</button><button data-view="aiTutor">✦ Profesor AI</button><button data-view="admin" id="adminNav" hidden>⚙ Administrare</button><details class="navMore"><summary>Mai multe instrumente ▾</summary><div class="navMoreItems"><button data-view="symbols">⌗ Simboluri</button><button data-view="safety">⛨ Siguranță</button><button data-view="videos">▤ Video</button><button data-view="projects">▦ Proiecte</button><button data-view="plans">⌑ Citire proiecte</button><button data-view="solarDesigner">☀ Proiectare solară</button><button data-view="model3d">◈ Modele 3D</button><button data-view="babylonStudio">✧ Studio 3D Pro</button><button data-view="academy">⚡ Academia</button><button data-view="workshop">▧ Atelier</button><button data-view="flashcards">▤ Flashcard-uri</button><button data-view="exam">★ Examen</button><button data-view="achievements">◆ Realizări</button><button data-view="dictionary">A–Z Dicționar</button><button data-view="about">ⓘ Despre</button></div></details></nav>
+<nav class="nav" aria-label="Navigare principală"><button class="active" data-view="home">⌂ Acasă</button><button data-view="courses">▤ Cursuri</button><button data-view="lab">∿ Simulator virtual</button><button data-view="solar3d">☀ Solar 3D</button><button data-view="quiz">✓ Teste</button><button data-view="library">▣ Bibliotecă</button><button data-view="progress">◷ Progres</button><button data-view="aiTutor">✦ Profesor AI</button><button data-view="admin" id="adminNav" hidden>⚙ Administrare</button><details class="navMore"><summary>Mai multe instrumente ▾</summary><div class="navMoreItems"><button data-view="symbols">⌗ Simboluri</button><button data-view="safety">⛨ Siguranță</button><button data-view="videos">▤ Video</button><button data-view="projects">▦ Proiecte</button><button data-view="plans">⌑ Citire proiecte</button><button data-view="solarDesigner">☀ Proiectare solară</button><button data-view="model3d">◈ Modele 3D</button><button data-view="babylonStudio">✧ Studio 3D Pro</button><button data-view="academy">⚡ Academia</button><button data-view="workshop">▧ Atelier</button><button data-view="flashcards">▤ Flashcard-uri</button><button data-view="exam">★ Examen</button><button data-view="achievements">◆ Realizări</button><button data-view="dictionary">A–Z Dicționar</button><button data-view="about">ⓘ Despre</button></div></details></nav>
 <main>
 <section id="solarDesigner" class="view">
  <div class="sectionHead"><div><div class="eyebrow">Atelier educațional · energie regenerabilă</div><h2>Proiectare conceptuală panouri solare</h2></div><span class="tag">2D · 3D · estimări</span></div>
@@ -230,6 +257,36 @@ window.filterFeatureTiles=function(query){var q=String(query||'').trim().toLocal
   </div>
   <p class="muted" style="margin-top:14px">Limitări: energia este calculată orientativ ca putere nominală × ore solare echivalente × factor didactic. Azimutul și înclinarea sunt vizualizate, nu corectează estimarea pe baza vremii, umbrei, coordonatelor sau sezonului. Nu este proiect pentru montaj, dimensionare electrică ori conectare. Un sistem real necesită evaluare și proiectare de specialiști autorizați.</p>
  </div>
+</section>
+
+<section id="solar3d" class="view">
+ <div class="sectionHead"><div><div class="eyebrow">Energie regenerabilă · laborator interactiv</div><h2>Instalație fotovoltaică – Simulator 3D</h2></div><span class="tag">SIMULARE EDUCAȚIONALĂ</span></div>
+ <div class="notice danger"><b>Doar simulare virtuală.</b> Casa și componentele sunt reprezentări conceptuale. Calculele sunt didactice, nu măsurători, proiect tehnic sau instrucțiuni pentru instalarea ori conectarea unui sistem real.</div>
+ <div class="solar3d-layout">
+  <div class="panel">
+   <h3>Casă virtuală și componente</h3>
+   <div class="solar3d-scene" role="img" aria-label="Reprezentare conceptuală 3D a unei case cu panouri solare, invertor și baterie">
+    <div class="solar3d-sun" id="solar3dSun"></div><div class="solar3d-ground"></div>
+    <div class="solar3d-house"><div class="solar3d-roof"></div><div class="solar3d-panels" id="solar3dPanels"><i class="solar3d-panel"></i><i class="solar3d-panel"></i><i class="solar3d-panel"></i><i class="solar3d-panel"></i><i class="solar3d-panel"></i><i class="solar3d-panel"></i></div><div class="solar3d-wall"><div class="solar3d-window"></div><div class="solar3d-door"></div><div class="solar3d-side"></div></div></div>
+    <div class="solar3d-inverter">INVERTOR<br>VIRTUAL</div><div class="solar3d-battery">BATERIE<br>VIRTUALĂ</div>
+   </div>
+   <div class="solar3d-flow"><div class="solar3d-stat"><span class="muted">Panouri</span><b id="solar3dPanelCount">6</b></div><div class="solar3d-stat"><span class="muted">Producție</span><b id="solar3dProduction">2.4 kW</b></div><div class="solar3d-stat"><span class="muted">Consum</span><b id="solar3dLoad">1.2 kW</b></div></div>
+  </div>
+  <div class="panel solar3d-controls">
+   <h3>Controlează condițiile virtuale</h3>
+   <label>Intensitatea luminii: <b id="solar3dLightValue">70%</b><input id="solar3dLight" type="range" min="0" max="100" value="70"></label>
+   <label>Numărul panourilor virtuale: <b id="solar3dCountValue">6</b><input id="solar3dCount" type="range" min="1" max="12" value="6"></label>
+   <label>Consum virtual: <b id="solar3dLoadValue">1.2 kW</b><input id="solar3dLoadInput" type="range" min="0" max="5" step=".1" value="1.2"></label>
+   <label>Capacitatea bateriei virtuale: <b id="solar3dCapacityValue">70%</b><input id="solar3dCapacity" type="range" min="0" max="100" value="70"></label>
+   <div class="solar3d-stat"><span class="muted">Starea bateriei</span><b id="solar3dBatteryValue">70%</b><div class="solar3d-bar"><i id="solar3dBatteryBar"></i></div><p class="muted" id="solar3dBalance" aria-live="polite">Se calculează balanța energetică…</p></div>
+   <button class="btn" id="solar3dReset" type="button" style="margin-top:12px">Resetează simularea</button>
+   <button class="btn primary" id="solar3dSave" type="button" style="margin-top:12px">Salvează progresul</button>
+   <p id="solar3dSaveStatus" class="muted" role="status">Setările sunt păstrate local în acest browser.</p>
+  </div>
+ </div>
+ <div class="panel"><h3>Monitorizare energetică</h3><p class="muted">Grafic conceptual al producției pe parcursul unei zile simulate.</p><div class="solar3d-chart" id="solar3dChart" aria-label="Grafic de producție energetică simulată"></div><div class="solar3d-flow"><div class="solar3d-stat"><span class="muted">Energie produsă/zi</span><b id="solar3dDaily">—</b></div><div class="solar3d-stat"><span class="muted">Energie consumată/zi</span><b id="solar3dUsed">—</b></div><div class="solar3d-stat"><span class="muted">Bilanț/zi</span><b id="solar3dNet">—</b></div></div></div>
+ <div class="panel"><h3>Rolul componentelor</h3><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr))"><article class="course"><h3>Panouri fotovoltaice</h3><p>Transformă energia luminii în energie electrică. Producția modelului depinde de intensitatea luminii.</p></article><article class="course"><h3>Invertor</h3><p>Într-un sistem real, convertește energia electrică produsă de panouri în forma necesară consumatorilor.</p></article><article class="course"><h3>Baterie</h3><p>Stochează energie pentru utilizare ulterioară, în limitele capacității și ale sistemului de management.</p></article><article class="course"><h3>Consumatori</h3><p>Reprezintă aparatele virtuale care folosesc energie în modelul didactic.</p></article></div></div>
+ <div class="panel"><h3>Lecție rapidă: cum se echilibrează energia?</h3><p>Modelul compară puterea produsă de panouri cu puterea cerută de consumatori. Dacă producția depășește consumul, diferența poate încărca bateria virtuală. Dacă producția este mai mică, modelul arată energia care ar trebui acoperită din stocare.</p><div class="topic"><b>Test educațional</b><p>Ce se întâmplă, în general, cu producția fotovoltaică atunci când intensitatea luminii scade?</p><div class="quizOptions"><button class="quizOption" type="button" data-solar3d-answer="wrong">Crește automat</button><button class="quizOption" type="button" data-solar3d-answer="right">Scade</button><button class="quizOption" type="button" data-solar3d-answer="wrong">Rămâne mereu identică</button></div><p class="muted" id="solar3dQuizFeedback" aria-live="polite"></p></div></div>
 </section>
 <section id="model3d" class="view">
  <div class="sectionHead"><div><div class="eyebrow">Laborator vizual interactiv</div><h2>Modele 3D explorabile</h2></div><span class="tag">Rotire · Zoom · Animație</span></div>
@@ -2151,4 +2208,38 @@ await loadData();await refreshUser();await loadQuiz();
  el('solarDeleteDesign').addEventListener('click',()=>{const n=Number(el('solarSavedDesigns').value),items=readDesigns();if(!Number.isInteger(n)||!items[n]){el('solarSaveStatus').textContent='Alege proiectul pe care vrei să-l ștergi.';return;}const removed=items.splice(n,1)[0];localStorage.setItem(storageKey,JSON.stringify(items));editingIndex=null;refreshDesigns();el('solarSaveStatus').textContent='Proiectul „'+removed.name+'” a fost șters.';});
  el('solarExportDesign').addEventListener('click',()=>{if(!layout())return;const name=currentName()||'Proiect solar conceptual',v=values(),r=lastResult;const report='<!doctype html><html lang="ro"><meta charset="utf-8"><title>Proiect solar conceptual</title><style>body{font:14px Arial,sans-serif;color:#172b3a;padding:28px}h1{color:#145b83}table{border-collapse:collapse;width:100%}td,th{border:1px solid #b8c8d3;padding:8px;text-align:left}.note{margin-top:24px;padding:12px;background:#eef5f8}</style><h1>Proiect solar conceptual</h1><h2>'+name.replace(/[&<>"]/g,'')+'</h2><table><tr><th>Indicator</th><th>Valoare</th></tr><tr><td>Suprafață</td><td>'+v[0]+' × '+v[1]+' m ('+r.roof.toFixed(2)+' m²)</td></tr><tr><td>Panou</td><td>'+v[2]+' × '+v[3]+' m; '+v[5]+' W</td></tr><tr><td>Spațiu</td><td>'+v[4]+' m</td></tr><tr><td>Număr panouri</td><td>'+r.count+'</td></tr><tr><td>Suprafață panouri</td><td>'+r.used.toFixed(2)+' m²</td></tr><tr><td>Putere nominală totală</td><td>'+r.totalKw.toFixed(2)+' kW</td></tr><tr><td>Azimut / înclinare</td><td>'+v[6]+'° / '+v[7]+'°</td></tr><tr><td>Estimare energie/zi</td><td>'+r.daily.toFixed(2)+' kWh</td></tr><tr><td>Estimare energie/an</td><td>'+r.year.toFixed(0)+' kWh</td></tr></table><div class="note"><b>Notă educațională:</b> estimare simplificată, nu prognoză pentru o locație reală. Nu include iradierea locală, anotimpurile, umbrele, temperaturile, pierderile specifice sau evaluarea acoperișului. Nu este document tehnic și nu poate fi folosit pentru montaj ori conectare. În fereastra de imprimare alege „Salvare ca PDF”.</div><script>window.onload=()=>window.print()<\/script></html>';const win=window.open('','_blank');if(!win){el('solarSaveStatus').textContent='Permite ferestrele pop-up pentru a genera PDF-ul prin funcția Imprimare.';return;}win.document.open();win.document.write(report);win.document.close();});
  refreshDesigns();layout();
-})();</script></body></html>
+})();</script>
+<script>
+(function(){
+ const $=id=>document.getElementById(id);
+ const ids=['solar3dLight','solar3dCount','solar3dLoadInput','solar3dCapacity'];
+ if(!ids.every(id=>$(id)))return;
+ const key='ee-solar3d-progress-v1';
+ const defaults={light:70,count:6,load:1.2,capacity:70};
+ function read(){try{return Object.assign({},defaults,JSON.parse(localStorage.getItem(key)||'{}'));}catch(e){return {...defaults};}}
+ function set(v){$('solar3dLight').value=v.light;$('solar3dCount').value=v.count;$('solar3dLoadInput').value=v.load;$('solar3dCapacity').value=v.capacity;render();}
+ function val(id){return Number($(id).value)||0;}
+ function render(){
+  const light=val('solar3dLight'),count=val('solar3dCount'),load=val('solar3dLoadInput'),capacity=val('solar3dCapacity');
+  const production=count*.4*light/100;
+  const daily=production*5,used=load*8,net=daily-used;
+  $('solar3dLightValue').textContent=light+'%';$('solar3dCountValue').textContent=count;
+  $('solar3dLoadValue').textContent=load.toFixed(1)+' kW';$('solar3dCapacityValue').textContent=capacity+'%';
+  $('solar3dPanelCount').textContent=count;$('solar3dProduction').textContent=production.toFixed(2)+' kW';$('solar3dLoad').textContent=load.toFixed(1)+' kW';
+  $('solar3dBatteryValue').textContent=capacity+'%';$('solar3dBatteryBar').style.width=capacity+'%';
+  $('solar3dBalance').textContent=net>=0?'Surplus virtual estimat: '+net.toFixed(1)+' kWh/zi.':'Deficit virtual estimat: '+Math.abs(net).toFixed(1)+' kWh/zi.';
+  $('solar3dDaily').textContent=daily.toFixed(1)+' kWh';$('solar3dUsed').textContent=used.toFixed(1)+' kWh';$('solar3dNet').textContent=(net>=0?'+':'')+net.toFixed(1)+' kWh';
+  const panels=$('solar3dPanels');panels.innerHTML='';for(let i=0;i<count;i++){const el=document.createElement('i');el.className='solar3d-panel';panels.appendChild(el);}
+  $('solar3dPanels').style.gridTemplateColumns='repeat(3,1fr)';
+  $('solar3dSun').style.opacity=String(.25+light/130);
+  const hours=[0,.25,.5,.75,1,.75,.5,.25,0];
+  $('solar3dChart').innerHTML=hours.map((h,i)=>'<span style="height:'+Math.max(2,production*h/4*100)+'%"><small>'+['6','8','10','12','14','16','18','20','22'][i]+'</small></span>').join('');
+ }
+ ids.forEach(id=>$(id).addEventListener('input',render));
+ $('solar3dReset').addEventListener('click',()=>{set(defaults);$('solar3dSaveStatus').textContent='Simularea a fost resetată.';});
+ $('solar3dSave').addEventListener('click',()=>{const v={light:val('solar3dLight'),count:val('solar3dCount'),load:val('solar3dLoadInput'),capacity:val('solar3dCapacity')};try{localStorage.setItem(key,JSON.stringify(v));$('solar3dSaveStatus').textContent='Progresul simulării a fost salvat pe acest dispozitiv.';}catch(e){$('solar3dSaveStatus').textContent='Nu s-a putut salva în browser.';}});
+ document.querySelectorAll('[data-solar3d-answer]').forEach(b=>b.addEventListener('click',()=>{$('solar3dQuizFeedback').textContent=b.dataset.solar3dAnswer==='right'?'Corect! Lumina mai slabă reduce, în general, producția.':'Mai încearcă. Gândește-te la energia disponibilă din lumină.';}));
+ set(read());
+})();
+</script>
+</body></html>
