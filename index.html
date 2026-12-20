@@ -186,7 +186,15 @@ window.filterFeatureTiles=function(query){var q=String(query||'').trim().toLocal
    <button class="btn primary" type="button" data-model="lamp">💡 Bec și două comenzi</button>
   </div>
   <div class="model3d-stage"><canvas id="model3dCanvas" aria-label="Model 3D interactiv. Trage pentru rotire."></canvas><div class="model3d-fallback" id="model3dFallback"><div class="lamp-scene"><div class="lamp-scene-head"><span>LABORATOR 3D · SIMULARE</span><strong id="fallbackStatus" aria-live="polite">BECUL ESTE STINS</strong></div><div class="lamp-stage-board"><div class="lamp-switch-unit"><span class="lamp-unit-label">ÎNTRERUPĂTOR 1</span><button type="button" class="fallback-switch" data-fallback-switch="a" aria-pressed="false"><i></i><b>Comanda A</b><span>OPRIT</span></button></div><div class="lamp-center"><div class="fallback-bulb" id="fallbackBulb"><i></i></div><span class="lamp-unit-label">BEC VIRTUAL</span></div><div class="lamp-switch-unit"><span class="lamp-unit-label">ÎNTRERUPĂTOR 2</span><button type="button" class="fallback-switch" data-fallback-switch="b" aria-pressed="false"><i></i><b>Comanda B</b><span>OPRIT</span></button></div><div class="lamp-socket"><div class="lamp-socket-face"><i></i><i></i><i></i></div><b>PRIZĂ VIRTUALĂ</b></div></div><div class="lamp-scene-foot">Componente ilustrate separat · conexiuni reale neafișate</div></div></div><div class="model3d-hint">Trage pentru rotire · Gest de apropiere sau butoanele +/- pentru zoom</div></div>
-  <div class="model3d-controls model3d-zoom"><button class="btn" id="model3dMinus" type="button" aria-label="Micșorează">−</button><button class="btn" id="model3dReset" type="button">Resetează vederea</button><button class="btn" id="model3dPlus" type="button" aria-label="Mărește">+</button><button class="btn" id="model3dPause" type="button">Pauză animație</button></div>
+  <div class="model3d-controls model3d-zoom"><button class="btn" id="model3dMinus" type="button" aria-label="Micșorează">−</button><button class="btn" id="model3dReset" type="button">Resetează vederea</button><button class="btn" id="model3dPlus" type="button" aria-label="Mărește">+</button><button class="btn" id="model3dPause" type="button">Pauză animație</button></div><div class="lamp3d-remote" id="lamp3dRemote" hidden style="margin:14px 0;padding:14px;border:1px solid #267db5;border-radius:16px;background:linear-gradient(135deg,#102b47,#08182a)">
+   <div style="font-weight:700;margin-bottom:10px">Comenzi interactive pentru modelul 3D</div>
+   <div class="model3d-controls">
+    <button class="btn" type="button" id="lamp3dA" aria-pressed="false">Întrerupător 1 · OPRIT</button>
+    <button class="btn" type="button" id="lamp3dB" aria-pressed="false">Întrerupător 2 · OPRIT</button>
+    <button class="btn" type="button" id="lamp3dReset">Resetează becul</button>
+   </div>
+   <p id="lamp3dExplanation" class="muted" aria-live="polite" style="margin:8px 0 0">Pornește ambele comenzi pentru a aprinde becul virtual.</p>
+  </div>
   <h3 id="model3dTitle">Electroni în mișcare</h3><p id="model3dDescription" class="muted">Model abstract care ilustrează deplasarea periodică a unor particule într-o reprezentare simplificată. Nu reprezintă un circuit real.</p>
   <div class="notice">Modelele explică idei științifice la nivel vizual. Nu sunt instrumente pentru proiectarea, conectarea sau testarea instalațiilor electrice.</div>
  </div>
@@ -1588,7 +1596,7 @@ function initInteractive3D(){
  const keyLight=new THREE.DirectionalLight(0xffffff,2.3);keyLight.position.set(5,7,6);scene.add(keyLight);
  const rimLight=new THREE.PointLight(0x248bff,24,15);rimLight.position.set(-4,2,-3);scene.add(rimLight);
  const grid=new THREE.GridHelper(12,24,0x244566,0x132c43);grid.position.y=-1.55;scene.add(grid);
- const world=new THREE.Group();scene.add(world);let active='electrons',paused=false,raf=0;
+ const world=new THREE.Group();scene.add(world);let active='electrons',paused=false,raf=0,lampController=null;
  const mat=(color,metalness=.25,roughness=.38,emissive=0x000000)=>new THREE.MeshStandardMaterial({color,metalness,roughness,emissive,emissiveIntensity:.25});
  const blue=mat(0x299de0,.55,.25),gold=mat(0xf2c35f,.45,.27),copper=mat(0xd87948,.72,.28),red=mat(0xf08072,.4,.3),dark=mat(0x294b68,.8,.28),white=mat(0xcce7ff,.2,.3);
  const sphere=(parent,r,m,pos=[0,0,0])=>{const o=new THREE.Mesh(new THREE.SphereGeometry(r,32,24),m);o.position.set(...pos);parent.add(o);return o;};
@@ -1615,12 +1623,15 @@ function initInteractive3D(){
  }
  function lampModel(){
   // Dioramă 3D interactivă: întrerupătoare și bec virtual, fără cablaje reale.
+  lampController=null;
   const base=mat(0x70452b,.15,.7),edge=mat(0x9b6337,.2,.6),ivory=mat(0xe5edf5,.15,.28),rockerMat=mat(0xffffff,.08,.22),metal=mat(0xb8c7d3,.72,.24),darkSocket=mat(0x25394b,.55,.35);
   box(world,[5.2,.22,3.2],base,[0,-1.28,0]);box(world,[5.28,.08,3.28],edge,[0,-1.43,0]);
   const lampState={a:false,b:false};
   const switchMeshes=[];
   const bulbMat=new THREE.MeshStandardMaterial({color:0xffdf72,roughness:.18,metalness:.05,emissive:0x241600,emissiveIntensity:.08});
-  const bulb=sphere(world,.43,bulbMat,[0,.34,0]);bulb.scale.set(.82,1.16,.82);
+  const bulbProfile=[new THREE.Vector2(0,0),new THREE.Vector2(.19,.04),new THREE.Vector2(.27,.16),new THREE.Vector2(.34,.38),new THREE.Vector2(.33,.62),new THREE.Vector2(.25,.82),new THREE.Vector2(.12,.94),new THREE.Vector2(0,.98)];
+  const bulbGeometry=new THREE.LatheGeometry(bulbProfile,48);
+  const bulb=new THREE.Mesh(bulbGeometry,bulbMat);bulb.position.set(0,.02,0);world.add(bulb);
   const bulbLight=new THREE.PointLight(0xffc94a,0,6);bulbLight.position.set(0,.35,0);world.add(bulbLight);
   const status=document.createElement('div');status.className='lamp3d-status';status.textContent='BECUL ESTE STINS';stage.appendChild(status);
   function addLabel(text,pos,size=[1.05,.24]){
@@ -1660,7 +1671,10 @@ function initInteractive3D(){
    bulbMat.color.setHex(on?0xfff1b2:0x9a8a5c);bulbLight.intensity=on?8:0;
    switchGroups.forEach(item=>{const active=lampState[item.key];item.rockerGroup.rotation.x=active?-.22:.22;item.indicator.material.color.setHex(active?0x35df7b:0x526779);});
    status.textContent=on?'BECUL ESTE APRINS':'BECUL ESTE STINS';status.classList.toggle('is-on',on);
+   ['a','b'].forEach(key=>{const button=document.getElementById(key==='a'?'lamp3dA':'lamp3dB');if(button){button.setAttribute('aria-pressed',String(lampState[key]));button.textContent=(key==='a'?'Întrerupător 1':'Întrerupător 2')+' · '+(lampState[key]?'PORNIT':'OPRIT');}});
+   const explanation=document.getElementById('lamp3dExplanation');if(explanation)explanation.textContent=on?'Becul virtual este aprins: ambele comenzi sunt pornite.':'Becul virtual este stins: pornește ambele comenzi pentru a-l aprinde.';
   }
+  lampController={toggle(key){lampState[key]=!lampState[key];updateLamp();},reset(){lampState.a=false;lampState.b=false;updateLamp();}};
   const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
   renderer.domElement.addEventListener('pointerup',event=>{
    const rect=renderer.domElement.getBoundingClientRect();pointer.x=((event.clientX-rect.left)/rect.width)*2-1;pointer.y=-((event.clientY-rect.top)/rect.height)*2+1;
@@ -1682,8 +1696,10 @@ function initInteractive3D(){
  atoms:['Structură atomică','Model atomic didactic cu nucleu și învelișuri electronice stilizate; nu este la scară.'],
  lamp:['Bec și două comenzi','Dioramă tridimensională cu două întrerupătoare virtuale și un bec. Componentele sunt independente și nu reprezintă conexiuni electrice reale.']
  };
- function select(mode){active=mode;clearWorld();animated.length=0;models[mode]();document.querySelectorAll('[data-model]').forEach(b=>b.classList.toggle('primary',b.dataset.model===mode));$('model3dTitle').textContent=info[mode][0];$('model3dDescription').textContent=info[mode][1];}
+ function select(mode){active=mode;clearWorld();animated.length=0;models[mode]();const remote=$('lamp3dRemote');if(remote)remote.hidden=mode!=='lamp';document.querySelectorAll('[data-model]').forEach(b=>b.classList.toggle('primary',b.dataset.model===mode));$('model3dTitle').textContent=info[mode][0];$('model3dDescription').textContent=info[mode][1];}
  document.querySelectorAll('[data-model]').forEach(b=>b.addEventListener('click',()=>select(b.dataset.model)));
+ ['a','b'].forEach(key=>{const button=$(key==='a'?'lamp3dA':'lamp3dB');if(button)button.addEventListener('click',()=>lampController?.toggle(key));});
+ const lampReset=$('lamp3dReset');if(lampReset)lampReset.addEventListener('click',()=>lampController?.reset());
  $('model3dMinus').onclick=()=>{camera.position.multiplyScalar(1.12);controls.update();};
  $('model3dPlus').onclick=()=>{camera.position.multiplyScalar(.89);controls.update();};
  $('model3dReset').onclick=()=>{camera.position.set(4.4,3.2,6.4);controls.target.set(0,0,0);controls.update();};
