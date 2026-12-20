@@ -219,6 +219,11 @@ window.filterFeatureTiles=function(query){var q=String(query||'').trim().toLocal
  <div class="model3d-controls"><button class="btn primary" id="babylonAnimationToggle" type="button" aria-pressed="false">Pornește animația</button><button class="btn" id="babylonAnimationReset" type="button">Resetează animația</button></div>
  <label class="muted">Viteza animației <input class="field" id="babylonAnimationSpeed" type="range" min=".25" max="2.5" step=".05" value="1"><output id="babylonAnimationSpeedVal">1.00×</output></label>
  <p id="babylonAnimationStatus" class="muted" role="status">Animația este oprită. Alege un model și pornește redarea.</p></div>
+ <div class="panel" style="margin-top:12px" id="babylonLessonPanel"><div class="sectionHead"><div><div class="eyebrow">Ghid de învățare în scenă</div><h3>Lecție interactivă pas cu pas</h3></div><span class="tag">Mod educațional</span></div>
+ <p class="muted">Alege modelul 3D, apoi parcurge explicațiile. Fiecare pas indică ce să observi în reprezentarea virtuală.</p>
+ <div class="model3d-controls"><button class="btn" id="babylonLessonPrev" type="button" disabled>Pasul anterior</button><button class="btn primary" id="babylonLessonNext" type="button">Următorul pas</button><span class="tag" id="babylonLessonCount">Pasul 1 din 3</span></div>
+ <h4 id="babylonLessonTitle">Observă modelul</h4><p id="babylonLessonText" class="muted" aria-live="polite">Selectează o componentă pentru a începe explorarea.</p>
+ <p class="muted" id="babylonLessonTask">Sarcină: rotește scena și identifică elementele principale.</p></div>
  <div class="panel" style="margin-top:12px"><div class="sectionHead"><div><div class="eyebrow">Iluminare și atmosferă</div><h3>Configurează lumina scenei</h3></div><span class="tag">Randare 3D</span></div>
  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px">
  <label class="muted">Lumină ambientală <input class="field" id="babylonAmbient" type="range" min="0.1" max="1.8" step=".05" value=".9"><output id="babylonAmbientVal">0.90</output></label>
@@ -1834,6 +1839,28 @@ function initBabylonStudio(){
   animationSpeedInput.addEventListener('input',()=>{animationSpeed=Number(animationSpeedInput.value);document.getElementById('babylonAnimationSpeedVal').textContent=animationSpeed.toFixed(2)+'×';});
   document.getElementById('babylonAnimationReset').addEventListener('click',()=>{animationClock=0;animateModel(0);animationActive=false;updateAnimationButton();});
   function animateModel(t){if(!root)return;const meshes=root.getChildMeshes();if(active==='atom'){meshes.forEach((m,i)=>{if(m.name.startsWith('Electron')){const n=Number(m.name.split(' ').pop())||1;const a=t*(.8+n*.22)+(n-1)*2.1;m.position.set(Math.cos(a)*(1.05+n*.16),Math.sin(a*.73)*(.42+n*.1),Math.sin(a)*(.72+n*.12));}});}else if(active==='transformer'){meshes.forEach((m,i)=>{if(m.name.startsWith('Bobină')){const n=Number(m.name.split(' ').pop())||i;m.rotation.z=Math.sin(t*1.2+n*.18)*.035;}});}else if(active==='magnet'){meshes.forEach((m,i)=>{if(m.name.startsWith('Linie de câmp')){const pulse=1+Math.sin(t*2+i*.3)*.045;m.scaling.set(pulse,pulse,pulse);}});}}
+  const lessonContent={
+   transformer:[
+    ['Recunoaște forma','Observă miezul magnetic stilizat și cele două grupuri de înfășurări. Modelul este schematic și nu prezintă borne sau conexiuni.','Sarcină: rotește camera și găsește cele două grupuri de bobine.'],
+    ['Miezul magnetic','Miezul este reprezentat printr-un material albastru. Într-un transformator real, materialul magnetic ajută la ghidarea fluxului magnetic variabil.','Sarcină: selectează miezul și citește explicația din inspector.'],
+    ['Rolul înfășurărilor','Înfășurările sunt desenate în culori diferite pentru a fi ușor de distins. Transferul de energie se explică prin inducție electromagnetică, nu printr-o legătură electrică desenată aici.','Sarcină: selectează câte o bobină și compară descrierile.']
+   ],
+   atom:[
+    ['Nucleul','În centrul modelului se află nucleul atomic stilizat. Dimensiunile și distanțele nu sunt la scară.','Sarcină: rotește scena pentru a observa nucleul din mai multe unghiuri.'],
+    ['Învelișuri electronice','Inelele colorate reprezintă învelișuri electronice într-o schemă simplificată. Ele nu sunt orbite planetare exacte.','Sarcină: selectează un înveliș și observă numele lui în inspector.'],
+    ['Electronii','Sferele mici ilustrează electronii. Pornește animația pentru a vedea mișcarea didactică, fără a o interpreta ca traiectorie fizică reală.','Sarcină: pornește și oprește animația și descrie ce se schimbă.']
+   ],
+   magnet:[
+    ['Polii magnetici','Modelul arată doi poli etichetați nord și sud. Culorile sunt convenții vizuale pentru a-i deosebi.','Sarcină: selectează fiecare pol și citește explicația.'],
+    ['Liniile de câmp','Liniile curbe reprezintă schematic câmpul magnetic. Ele ajută la vizualizarea orientării câmpului.','Sarcină: rotește modelul și urmărește forma liniilor.'],
+    ['Interpretarea modelului','Desenul este o reprezentare conceptuală, nu o hartă de măsurare a câmpului magnetic.','Sarcină: pornește animația și observă pulsarea liniilor ilustrative.']
+   ]
+  };
+  let lessonStep=0;
+  function renderLesson(){const steps=lessonContent[active]||lessonContent.transformer,step=steps[lessonStep];document.getElementById('babylonLessonTitle').textContent=step[0];document.getElementById('babylonLessonText').textContent=step[1];document.getElementById('babylonLessonTask').textContent=step[2];document.getElementById('babylonLessonCount').textContent='Pasul '+(lessonStep+1)+' din '+steps.length;document.getElementById('babylonLessonPrev').disabled=lessonStep===0;document.getElementById('babylonLessonNext').textContent=lessonStep===steps.length-1?'Reia lecția':'Următorul pas';}
+  document.getElementById('babylonLessonPrev').addEventListener('click',()=>{lessonStep=Math.max(0,lessonStep-1);renderLesson();});
+  document.getElementById('babylonLessonNext').addEventListener('click',()=>{const n=(lessonContent[active]||lessonContent.transformer).length;lessonStep=lessonStep===n-1?0:lessonStep+1;renderLesson();});
+  renderLesson();
   document.querySelectorAll('[data-babylon-model]').forEach(b=>b.addEventListener('click',()=>select(b.dataset.babylonModel)));
   document.getElementById('babylonReset').onclick=()=>{camera.alpha=-Math.PI/2.2;camera.beta=Math.PI/2.55;camera.radius=active==='transformer'?8:6.5;camera.setTarget(B.Vector3.Zero());};
   document.getElementById('babylonWire').onclick=()=>applyWire(!wire);
