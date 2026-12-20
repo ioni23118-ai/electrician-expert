@@ -884,12 +884,16 @@ montaj sau intervenție.</li></ol></div></section>
   if(bulb)bulb.classList.toggle('is-on',on);
   if(status){status.textContent=on?'BECUL ESTE APRINS!':'BECUL ESTE STINS';status.style.color=on?'#9cffb5':'#ffdc76';}
   document.querySelectorAll('[data-fallback-switch]').forEach(function(btn){var key=btn.getAttribute('data-fallback-switch'),active=state[key];btn.setAttribute('aria-pressed',String(active));btn.querySelector('span').textContent=active?'PORNIT':'OPRIT';});
+  ['a','b'].forEach(function(key){var btn=document.getElementById(key==='a'?'lamp3dA':'lamp3dB');if(btn){btn.setAttribute('aria-pressed',String(state[key]));btn.textContent=(key==='a'?'Întrerupător 1':'Întrerupător 2')+' · '+(state[key]?'PORNIT':'OPRIT');}});
+  var explanation=document.getElementById('lamp3dExplanation');if(explanation)explanation.textContent=on?'Becul virtual este aprins: ambele comenzi sunt pornite.':'Becul virtual este stins: pornește ambele comenzi pentru a-l aprinde.';
  }
- document.querySelectorAll('[data-fallback-switch]').forEach(function(btn){btn.addEventListener('click',function(){var key=btn.getAttribute('data-fallback-switch');state[key]=!state[key];paint();});});
+ document.querySelectorAll('[data-fallback-switch]').forEach(function(btn){btn.addEventListener('click',function(){if(window.__ee3dReady)return;var key=btn.getAttribute('data-fallback-switch');state[key]=!state[key];paint();});});
+ ['a','b'].forEach(function(key){var btn=document.getElementById(key==='a'?'lamp3dA':'lamp3dB');if(btn)btn.addEventListener('click',function(){if(window.__ee3dReady)return;state[key]=!state[key];paint();});});
+ var reset=document.getElementById('lamp3dReset');if(reset)reset.addEventListener('click',function(){if(window.__ee3dReady)return;state.a=false;state.b=false;paint();});
 
  var title=document.getElementById('model3dTitle'),description=document.getElementById('model3dDescription');
  var modelButtons=document.querySelectorAll('[data-model]');
- function chooseLamp(){modelButtons.forEach(function(b){var active=b.getAttribute('data-model')==='lamp';b.classList.toggle('primary',active);});if(title)title.textContent='Bec și două comenzi';if(description)description.textContent='Model tridimensional conceptual cu două comenzi virtuale și un bec. Activează ambele comenzi pentru a aprinde becul.';var fallback=document.getElementById('model3dFallback');if(fallback)fallback.hidden=false;}
+ function chooseLamp(){modelButtons.forEach(function(b){var active=b.getAttribute('data-model')==='lamp';b.classList.toggle('primary',active);});if(title)title.textContent='Bec și două comenzi';if(description)description.textContent='Model 3D conceptual cu două comenzi virtuale și un bec. Activează ambele comenzi pentru a aprinde becul.';var fallback=document.getElementById('model3dFallback'),remote=document.getElementById('lamp3dRemote');if(fallback)fallback.hidden=!!window.__ee3dReady;if(remote)remote.hidden=false;}
  modelButtons.forEach(function(b){b.addEventListener('click',function(){if(b.getAttribute('data-model')==='lamp'){chooseLamp();}else{var fallback=document.getElementById('model3dFallback');if(fallback)fallback.hidden=true;}});});
  chooseLamp();
  paint();
@@ -1708,7 +1712,7 @@ function initInteractive3D(){
  if('ResizeObserver' in window)new ResizeObserver(resize).observe(stage);else window.addEventListener('resize',resize);
  const clock=new THREE.Clock();
  function animate(){raf=requestAnimationFrame(animate);const t=clock.getElapsedTime();if(!paused){world.rotation.y+=.0015;animated.forEach(a=>{if(a.kind==='orbit'){const angle=t*a.speed+a.phase;a.object.position.set(a.radius*Math.cos(angle),0,a.radius*Math.sin(angle));}else if(a.kind==='glow'){a.object.material.opacity=.65+.25*Math.sin(t*2+a.phase);a.object.material.transparent=true;}else if(a.kind==='coil'){a.object.rotation.y=Math.sin(t+a.phase)*.025;}else if(a.kind==='flow'){a.object.material.opacity=.45+.45*Math.sin(t*2+a.phase);a.object.material.transparent=true;}else if(a.kind==='bulbGlow'){a.object.material.emissiveIntensity=.18+.22*(.5+.5*Math.sin(t*2));}else if(a.kind==='lampLight'){a.object.intensity=5+2*(.5+.5*Math.sin(t*2));}});}controls.update();renderer.render(scene,camera);}
- select('lamp');resize();animate();const fallback=document.getElementById('model3dFallback');if(fallback)fallback.hidden=true;stage.addEventListener('model3d-ready',()=>{if(fallback)fallback.hidden=true;});stage.dispatchEvent(new Event('model3d-ready'));
+ select('lamp');resize();animate();window.__ee3dReady=true;const fallback=document.getElementById('model3dFallback');if(fallback)fallback.hidden=true;stage.addEventListener('model3d-ready',()=>{if(fallback)fallback.hidden=true;});stage.dispatchEvent(new Event('model3d-ready'));
 }
 
 
