@@ -231,6 +231,17 @@
 .apartment-full-course{margin:18px 0}.apartment-full-course-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}.apartment-full-course-grid article{padding:16px;border:1px solid var(--line, #ddd);border-radius:14px;background:var(--card,rgba(127,127,127,.05))}.apartment-full-course-grid h4{margin:8px 0}.apartment-full-course-grid p{margin:0;line-height:1.55}@media(max-width:680px){.apartment-full-course-grid{grid-template-columns:1fr}}
 
 .house-step-guide{margin:16px 0;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card,var(--panel))}.house-step-guide h4{margin:6px 0}.house-step-buttons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.house-step-buttons button{padding:10px 8px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);font:inherit;font-size:13px;cursor:pointer}.house-step-buttons button[aria-pressed=true]{background:#dff7ef;border-color:#0f766e;color:#115e59;font-weight:800}.house-step-info{padding:14px;border-radius:10px;background:rgba(15,118,110,.08);line-height:1.6}.house-step-info p{margin:7px 0 0}@media(max-width:600px){.house-step-buttons{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<style>
+/* Vizualizare foto HD în ecran mare */
+#photoZoomModal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:18px;background:#020812f2;backdrop-filter:blur(8px)}
+#photoZoomModal.open{display:flex}
+#photoZoomModal .photoZoomShell{width:min(1200px,100%);max-height:100%;display:flex;flex-direction:column;gap:10px}
+#photoZoomModal .photoZoomBar{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#eef5ff}
+#photoZoomModal img{display:block;max-width:100%;max-height:calc(100vh - 105px);width:auto;height:auto;object-fit:contain;margin:auto;border-radius:12px;transition:transform .2s;cursor:zoom-in}
+#photoZoomModal img.zoomed{transform:scale(1.45);cursor:zoom-out;max-height:calc(100vh - 105px)}
+#photoZoomModal .photoZoomCaption{color:#c5d6e9;font-size:13px;text-align:center}
+.real-project-gallery img{cursor:zoom-in}
 </style></head>
 <body><div id="splash" role="status" aria-label="Se încarcă ELECTRICIAN-EXPERT"><div class="splashInner"><img class="splashLogo" src="./icon.svg" alt="Logo ELECTRICIAN-EXPERT"><div class="splashName">ELECTRICIAN-EXPERT</div><div class="splashSub">ÎNVĂȚARE • TEHNOLOGIE • SIGURANȚĂ</div></div></div><script>
 /* Ecranul de pornire nu trebuie să depindă de încărcarea bibliotecilor externe. */
@@ -2921,5 +2932,26 @@ await loadData();await refreshUser();await loadQuiz();
  const a=document.createElement('textarea');a.className='field';a.rows=3;a.style.width='100%';a.placeholder='Scrie răspunsul cu propriile cuvinte…';
  const b=document.createElement('button');b.className='btn primary';b.type='button';b.textContent='Verifică răspunsul';b.addEventListener('click',()=>{$('course1000Feedback').textContent=a.value.trim().length>20?'Ai formulat un răspuns. Compară-l cu definiția și verifică termenii în materialele de curs.':'Adaugă o explicație în cuvintele tale, apoi verifică dacă ai menționat sensul și o sursă de informații.';});
  body.append(p,h,g,mediaBox,n,q,qp,a,b);$('course1000Feedback').textContent='';
-}$('course1000Prev').addEventListener('click',()=>{page=Math.max(0,page-1);render();});$('course1000Next').addEventListener('click',()=>{page++;render();});search.addEventListener('input',()=>{page=0;render();});group.addEventListener('change',()=>{page=0;render();});render();open(items[0]);})();</script></body>
+}$('course1000Prev').addEventListener('click',()=>{page=Math.max(0,page-1);render();});$('course1000Next').addEventListener('click',()=>{page++;render();});search.addEventListener('input',()=>{page=0;render();});group.addEventListener('change',()=>{page=0;render();});render();open(items[0]);})();</script>
+<div id="photoZoomModal" role="dialog" aria-modal="true" aria-label="Fotografie mărită">
+ <div class="photoZoomShell">
+  <div class="photoZoomBar"><strong>Fotografie HD · Electrician Expert</strong><button class="btn" type="button" id="photoZoomClose">Închide ✕</button></div>
+  <img id="photoZoomImage" alt="">
+  <div class="photoZoomCaption" id="photoZoomCaption">Atinge fotografia pentru zoom.</div>
+ </div>
+</div>
+<script>
+(function(){
+ const modal=document.getElementById('photoZoomModal'),image=document.getElementById('photoZoomImage'),caption=document.getElementById('photoZoomCaption');
+ if(!modal||!image)return;
+ function close(){modal.classList.remove('open');image.classList.remove('zoomed');image.removeAttribute('src');}
+ document.addEventListener('click',function(e){
+  const photo=e.target.closest('.real-project-gallery img');
+  if(photo){e.preventDefault();e.stopPropagation();image.src=photo.currentSrc||photo.src;image.alt=photo.alt||'Fotografie educațională';caption.textContent=(photo.alt||'Fotografie educațională')+' · Atinge imaginea pentru mărire.';modal.classList.add('open');return;}
+  if(e.target===image){image.classList.toggle('zoomed');caption.textContent=image.classList.contains('zoomed')?'Zoom activ · atinge din nou pentru revenire.':'Atinge fotografia pentru zoom.';}
+  if(e.target===modal||e.target.closest('#photoZoomClose'))close();
+ });
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+})();
+</script></body>
 </html>
