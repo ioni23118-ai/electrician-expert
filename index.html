@@ -268,8 +268,36 @@ window.filterFeatureTiles=function(query){var q=String(query||'').trim().toLocal
 <button class="stat statButton" type="button" onclick="go('courses')"><b id="lessonStat">0</b><span>Lecții disponibile</span><small>Vezi lecțiile din toate cursurile</small></button>
 <button class="stat statButton" type="button" onclick="go('progress')"><b id="progressStat">0</b><span>Lecții finalizate</span><small>Vezi progresul tău</small></button>
 </div>
-<nav class="nav" aria-label="Navigare principală"><button class="active" data-view="home">⌂ Acasă</button><button data-view="apartmentCourse">🏠 Instalație apartament A–Z</button><button data-view="courses">▤ Cursuri</button><button data-view="visualParts">🧩 Componente vizuale</button><button data-view="homeExplorer">🏠 Explorator locuință</button><button data-view="workPrepCourse">🧰 Pregătire practică</button><button data-view="course1000">🎓 1000 de lecții A–Z</button><button data-view="lab">∿ Simulator virtual</button><button data-view="quiz">✓ Teste</button><button data-view="library">▣ Bibliotecă</button><button data-view="progress">◷ Progres</button><button data-view="aiTutor">✦ Profesor AI</button><button data-view="admin" id="adminNav" hidden>⚙ Administrare</button><button data-view="projects">📷 Fotografii HD</button><details class="navMore"><summary>Mai multe instrumente ▾</summary><div class="navMoreItems"><button data-view="symbols">⌗ Simboluri</button><button data-view="safety">⛨ Siguranță</button><button data-view="videos">▤ Video</button><button data-view="projects">▦ Proiecte</button><button data-view="plans">⌑ Citire proiecte</button><button data-view="solarDesigner">☀ Proiectare solară</button><button data-view="model3d">◈ Modele 3D</button><button data-view="model3d" id="solar3dNav">☀ Proiect fotovoltaic 3D</button><button data-view="babylonStudio">✧ Studio 3D Pro</button><button data-view="academy">⚡ Academia</button><button data-view="workshop">▧ Atelier</button><button data-view="flashcards">▤ Flashcard-uri</button><button data-view="exam">★ Examen</button><button data-view="achievements">◆ Realizări</button><button data-view="dictionary">A–Z Dicționar</button><button data-view="about">ⓘ Despre</button></div></details></nav>
+<nav class="nav" aria-label="Navigare principală"><button class="active" data-view="home">⌂ Acasă</button><button data-view="apartmentCourse">🏠 Instalație apartament A–Z</button><button data-view="courses">▤ Cursuri</button><button data-view="visualParts">🧩 Componente vizuale</button><button data-view="homeExplorer">🏠 Explorator locuință</button><button data-view="workPrepCourse">🧰 Pregătire practică</button><button data-view="course1000">🎓 1000 de lecții A–Z</button><button data-view="lab">∿ Simulator virtual</button><button data-view="electric3dLab">⚡ Laborator electric 3D</button><button data-view="quiz">✓ Teste</button><button data-view="library">▣ Bibliotecă</button><button data-view="progress">◷ Progres</button><button data-view="aiTutor">✦ Profesor AI</button><button data-view="admin" id="adminNav" hidden>⚙ Administrare</button><button data-view="projects">📷 Fotografii HD</button><details class="navMore"><summary>Mai multe instrumente ▾</summary><div class="navMoreItems"><button data-view="symbols">⌗ Simboluri</button><button data-view="safety">⛨ Siguranță</button><button data-view="videos">▤ Video</button><button data-view="projects">▦ Proiecte</button><button data-view="plans">⌑ Citire proiecte</button><button data-view="solarDesigner">☀ Proiectare solară</button><button data-view="model3d">◈ Modele 3D</button><button data-view="model3d" id="solar3dNav">☀ Proiect fotovoltaic 3D</button><button data-view="babylonStudio">✧ Studio 3D Pro</button><button data-view="academy">⚡ Academia</button><button data-view="workshop">▧ Atelier</button><button data-view="flashcards">▤ Flashcard-uri</button><button data-view="exam">★ Examen</button><button data-view="achievements">◆ Realizări</button><button data-view="dictionary">A–Z Dicționar</button><button data-view="about">ⓘ Despre</button></div></details></nav>
 <main>
+<section id="electric3dLab" class="view">
+ <div class="sectionHead"><div><div class="eyebrow">LABORATOR INTERACTIV · SIMULARE</div><h2>⚡ Laborator electric 3D</h2><p class="muted">Un circuit didactic virtual, cu tensiune joasă simulată. Comută întrerupătorul și observă ce se schimbă.</p></div><span class="tag">SIMULARE</span></div>
+ <div class="panel">
+  <div class="notice">Acesta este un model educațional animat, nu o instalație reală și nu un ghid de cablare. Nu conecta și nu testa nimic la prize sau fire reale.</div>
+  <div class="electric3d-scene" role="img" aria-label="Diagramă animată a unui circuit virtual cu sursă, întrerupător și bec">
+   <div class="electric3d-top"><span>MODEL VIRTUAL · CIRCUIT SIMPLIFICAT</span><span id="electric3dState" class="tag">CIRCUIT DESCHIS</span></div>
+   <svg class="electric3d-svg" viewBox="0 0 760 350" aria-hidden="true">
+    <defs><radialGradient id="e3bulbGlow"><stop offset="0" stop-color="#fff5a8" stop-opacity=".95"/><stop offset="1" stop-color="#ffc94a" stop-opacity="0"/></radialGradient><linearGradient id="e3wire" x1="0" x2="1"><stop stop-color="#37baff"/><stop offset="1" stop-color="#7de2ff"/></linearGradient></defs>
+    <path class="e3wire" d="M150 100 H610 V250 H150 V100"/>
+    <path class="e3wire" d="M330 100 H410"/>
+    <path id="electric3dFlow" class="e3flow" d="M150 100 H610 V250 H150 V100"/>
+    <rect x="68" y="145" width="125" height="65" rx="13" fill="#142d46" stroke="#4d82aa" stroke-width="3"/>
+    <text x="130" y="172" text-anchor="middle" fill="#dceeff" font-size="15" font-weight="700">SURSĂ</text><text x="130" y="192" text-anchor="middle" fill="#91b5d4" font-size="12">joasă tensiune</text>
+    <circle cx="515" cy="100" r="48" fill="url(#e3bulbGlow)" id="electric3dGlow" opacity="0"/>
+    <circle cx="515" cy="100" r="25" fill="#24364a" stroke="#9bb5cb" stroke-width="4" id="electric3dBulb"/>
+    <path d="M504 91 L526 109 M526 91 L504 109" stroke="#c9d8e6" stroke-width="4" stroke-linecap="round"/>
+    <text x="515" y="55" text-anchor="middle" fill="#dceeff" font-size="14">BEC VIRTUAL</text>
+    <rect x="342" y="75" width="68" height="50" rx="9" fill="#172e45" stroke="#6c91ae" stroke-width="3"/>
+    <path id="electric3dLever" d="M354 100 L395 100" stroke="#ffca72" stroke-width="7" stroke-linecap="round"/>
+    <text x="376" y="151" text-anchor="middle" fill="#dceeff" font-size="13">ÎNTRERUPĂTOR</text>
+    <text x="130" y="238" text-anchor="middle" fill="#91b5d4" font-size="12">model conceptual</text>
+    <circle cx="150" cy="100" r="7" fill="#8bdcff"/><circle cx="610" cy="100" r="7" fill="#8bdcff"/>
+   </svg>
+   <div class="electric3d-bottom"><div><strong id="electric3dMessage">Becul este stins</strong><small id="electric3dExplain">Circuitul este deschis, animația este oprită.</small></div><button class="btn primary" id="electric3dSwitch" type="button" aria-pressed="false">Pornește întrerupătorul</button></div>
+  </div>
+  <div class="electric3d-facts"><div><b>Ce observi?</b><p id="electric3dFact">Când întrerupătorul este deschis, modelul arată un circuit întrerupt.</p></div><div><b>De reținut</b><p>Animația reprezintă schematic deplasarea sarcinilor într-un circuit idealizat; nu arată electroni individuali în timp real.</p></div></div>
+ </div>
+</section>
 <section id="visualParts" class="view">
  <div class="sectionHead"><div><div class="eyebrow">Galerie ilustrată · învățare vizuală</div><h2>Componente electrice – recunoaștere vizuală</h2></div><span class="tag">6 fișe ilustrate</span></div>
  <p class="muted">Explorează forma și rolul general al componentelor. Ilustrațiile sunt simbolice, nu reprezintă modele pentru cumpărare, montaj sau intervenții.</p>
@@ -3088,5 +3116,27 @@ await loadData();await refreshUser();await loadQuiz();
  });
  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
 })();
-</script></body>
+</script><style>
+.electric3d-scene{border:1px solid #31506e;border-radius:18px;background:radial-gradient(ellipse at 50% 35%,#173b5b,#071321 75%);padding:clamp(12px,3vw,22px);overflow:hidden}
+.electric3d-top,.electric3d-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.electric3d-top{font-size:10px;letter-spacing:.13em;color:#a8c9e5}.electric3d-svg{display:block;width:100%;max-height:390px;margin:6px auto}.e3wire{fill:none;stroke:url(#e3wire);stroke-width:8;stroke-linecap:round;stroke-linejoin:round}.e3flow{fill:none;stroke:#fff2a6;stroke-width:4;stroke-dasharray:5 19;stroke-linecap:round;opacity:0}.electric3d-scene.is-on .e3flow{opacity:1;animation:e3move 1s linear infinite}.electric3d-scene.is-on #electric3dGlow{opacity:1}.electric3d-scene.is-on #electric3dBulb{fill:#ffe58a;stroke:#fff0b0;filter:drop-shadow(0 0 9px #ffcf5b)}.electric3d-scene.is-on #electric3dLever{stroke:#65dca9;transform:rotate(-23deg);transform-origin:354px 100px}.electric3d-bottom{border-top:1px solid #31506e;padding-top:15px}.electric3d-bottom strong,.electric3d-bottom small{display:block}.electric3d-bottom small{color:#9eb0c6;margin-top:4px}.electric3d-facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.electric3d-facts>div{padding:14px;border:1px solid #29425b;border-radius:12px;background:#0b1929}.electric3d-facts p{color:#b9cbe0;font-size:13px;margin:6px 0 0}@keyframes e3move{to{stroke-dashoffset:-48}}@media(max-width:600px){.electric3d-facts{grid-template-columns:1fr}.electric3d-svg{min-height:190px}}
+</style>
+<script>
+(function(){
+ const scene=document.querySelector('.electric3d-scene'),button=document.getElementById('electric3dSwitch');
+ if(!scene||!button)return;
+ let on=false;
+ function paint(){
+  scene.classList.toggle('is-on',on);
+  button.setAttribute('aria-pressed',String(on));
+  button.textContent=on?'Oprește întrerupătorul':'Pornește întrerupătorul';
+  document.getElementById('electric3dState').textContent=on?'CIRCUIT ÎNCHIS':'CIRCUIT DESCHIS';
+  document.getElementById('electric3dMessage').textContent=on?'Becul virtual este aprins':'Becul este stins';
+  document.getElementById('electric3dExplain').textContent=on?'Animația arată schematic un circuit închis.':'Circuitul este deschis, animația este oprită.';
+  document.getElementById('electric3dFact').textContent=on?'În modelul idealizat, circuitul este închis și becul virtual luminează.':'Când întrerupătorul este deschis, modelul arată un circuit întrerupt.';
+ }
+ button.addEventListener('click',function(){on=!on;paint();});
+ paint();
+})();
+</script>
+</body>
 </html>
